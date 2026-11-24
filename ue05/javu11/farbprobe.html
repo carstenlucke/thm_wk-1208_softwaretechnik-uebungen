@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farbprobe — Corporate Design der THM</title>
+<style>
+  :root {
+    --thm-gruen: #80BA24;
+    --thm-grau: #4A5C66;
+    --thm-rot: #9C132E;
+    --thm-gelb: #F4AA00;
+    --thm-hellblau: #00B8E4;
+    --thm-blau: #002878;
+
+    --text: var(--thm-grau);
+    --flaeche: #ffffff;
+    --linie: #d9e0e4;
+    --zeile: #f4f7f8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { font-size: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--flaeche);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+  }
+
+  /* Dekorative Farbleiste: die sechs THM-Farben */
+  .farbleiste {
+    display: flex;
+    height: 8px;
+  }
+  .farbleiste span { flex: 1; }
+
+  .seite {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3rem;
+  }
+
+  h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
+    line-height: 1.2;
+    color: var(--thm-grau);
+    border-left: 6px solid var(--thm-gruen);
+    padding-left: 0.75rem;
+  }
+
+  .untertitel {
+    margin: 0 0 1.5rem;
+    color: var(--thm-rot);
+    font-weight: 600;
+  }
+
+  p { margin: 0 0 1.25rem; max-width: 42rem; }
+
+  a {
+    color: var(--thm-blau);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  a:hover { color: var(--thm-rot); }
+  a:focus-visible {
+    outline: 3px solid var(--thm-hellblau);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .schaltflaeche {
+    display: inline-block;
+    margin: 0 0 2rem;
+    padding: 0.7rem 1.4rem;
+    font: inherit;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--thm-grau);
+    border: 0;
+    border-bottom: 4px solid var(--thm-gruen);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .schaltflaeche:hover { background: #3b4a53; }
+  .schaltflaeche:focus-visible {
+    outline: 3px solid var(--thm-hellblau);
+    outline-offset: 3px;
+  }
+
+  .tabelle-rahmen { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    padding: 0 0 0.6rem;
+  }
+
+  th, td {
+    padding: 0.55rem 0.7rem;
+    text-align: left;
+    border-bottom: 1px solid var(--linie);
+  }
+
+  thead th {
+    background: var(--thm-grau);
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  tbody tr:nth-child(even) { background: var(--zeile); }
+
+  .farbe {
+    display: inline-block;
+    width: 2.5rem;
+    height: 1.1rem;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    border-radius: 3px;
+    vertical-align: middle;
+  }
+
+  code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.95em;
+  }
+
+  footer {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--linie);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="farbleiste" aria-hidden="true">
+  <span style="background: #80BA24"></span>
+  <span style="background: #4A5C66"></span>
+  <span style="background: #9C132E"></span>
+  <span style="background: #F4AA00"></span>
+  <span style="background: #00B8E4"></span>
+  <span style="background: #002878"></span>
+</div>
+
+<main class="seite">
+
+  <h1>Farbprobe: Corporate Design der THM</h1>
+  <p class="untertitel">Zwei Hauptfarben, vier Sekundärfarben</p>
+
+  <p>
+    Diese Seite zeigt die Farben des Corporate Designs der Technischen Hochschule
+    Mittelhessen im Zusammenspiel. Das Erscheinungsbild wird von den beiden
+    Hauptfarben THM Grün und THM Grau geprägt; die Sekundärfarben heben einzelne
+    Informationen hervor. Für Fließtext ist THM Grün auf Weiß zu hell (Kontrast
+    rund 2,3 : 1 statt der nötigen 4,5 : 1), deshalb steht der Text in THM Grau
+    (rund 7 : 1) und Grün bleibt Zierlinie. Alle Angaben stammen aus dem
+    <a href="https://www.thm.de">Internetauftritt der THM</a>.
+  </p>
+
+  <button class="schaltflaeche" type="button">Farben ansehen</button>
+
+  <div class="tabelle-rahmen">
+    <table>
+      <caption>Die Farben der THM</caption>
+      <thead>
+        <tr>
+          <th scope="col">Farbe</th>
+          <th scope="col">Name</th>
+          <th scope="col">Hex</th>
+          <th scope="col">RGB</th>
+          <th scope="col">Rolle</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="farbe" style="background: #80BA24" aria-hidden="true"></span></td>
+          <th scope="row">THM Grün</th>
+          <td><code>#80BA24</code></td>
+          <td>128 / 186 / 36</td>
+          <td>Hauptfarbe</td>
+        </tr>
+        <tr>
+          <td><span class="farbe" style="background: #4A5C66" aria-hidden="true"></span></td>
+          <th scope="row">THM Grau</th>
+          <td><code>#4A5C66</code></td>
+          <td>74 / 92 / 102</td>
+          <td>Hauptfarbe</td>
+        </tr>
+        <tr>
+          <td><span class="farbe" style="background: #9C132E" aria-hidden="true"></span></td>
+          <th scope="row">THM Rot</th>
+          <td><code>#9C132E</code></td>
+          <td>156 / 19 / 46</td>
+          <td>Sekundärfarbe</td>
+        </tr>
+        <tr>
+          <td><span class="farbe" style="background: #F4AA00" aria-hidden="true"></span></td>
+          <th scope="row">THM Gelb</th>
+          <td><code>#F4AA00</code></td>
+          <td>244 / 170 / 0</td>
+          <td>Sekundärfarbe</td>
+        </tr>
+        <tr>
+          <td><span class="farbe" style="background: #00B8E4" aria-hidden="true"></span></td>
+          <th scope="row">THM Hellblau</th>
+          <td><code>#00B8E4</code></td>
+          <td>0 / 184 / 228</td>
+          <td>Sekundärfarbe</td>
+        </tr>
+        <tr>
+          <td><span class="farbe" style="background: #002878" aria-hidden="true"></span></td>
+          <th scope="row">THM Blau</th>
+          <td><code>#002878</code></td>
+          <td>0 / 40 / 120</td>
+          <td>Sekundärfarbe</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    Farbprobe zur Übung 5 — erstellt mit dem Skill zum Corporate Design der THM.
+  </footer>
+
+</main>
+
+</body>
+</html>
