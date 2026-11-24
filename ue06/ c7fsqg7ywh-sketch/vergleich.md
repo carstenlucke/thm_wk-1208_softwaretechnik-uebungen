@@ -36,20 +36,22 @@
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | 0 |
+| technische statt fachlicher Datentypen | 0 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | 0 |
+| fehlende oder abweichende Multiplizitäten | 1 | 0 |
+| Assoziation statt Komposition | 0 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:** Die Regeln haben die fehlende beziehungsweise zu allgemeine Multiplizität bei der Betreuung korrigiert: Das Sekretariat betreut keine Lehrperson oder mehrere, also `0..*` auf Seiten der Lehrperson. Die Komposition zwischen Sprechstunde und Zeitfenster war bereits richtig und wurde beibehalten. Es wurden weder künstliche Schlüssel noch erfundene Elemente oder technische Datentypen eingefügt.
 
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
-
-- …
+- Verwende nur Klassen, Attribute und Assoziationen, die in der Aufgabenbeschreibung genannt sind.
+- Verwende keine künstlichen Schlüssel wie `id` oder `nummer`, wenn die Beschreibung keinen solchen Schlüssel nennt.
+- Verwende für Attribute fachliche Datentypen wie `Kennung`, `Name`, `Datum`, `Uhrzeit`, `Raum` oder `Zeitpunkt`; verwende keine technischen Datentypen wie `string`, `int` oder `date`.
+- Verwende keine Operationen in einem Datenmodell.
+- Gib jede Assoziation mit korrekten Multiplizitäten an beiden Enden an.
+- Modelle die Zugehörigkeit eines Zeitfensters zu einer Sprechstunde als Komposition, da das Zeitfenster mit der Sprechstunde gelöscht wird.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
