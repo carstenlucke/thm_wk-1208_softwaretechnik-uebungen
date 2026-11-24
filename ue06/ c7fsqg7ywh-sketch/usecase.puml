@@ -33,7 +33,7 @@ AuthService -- Authenticate : Anmeldung prüfen
 CreateOfficeHour ..> CreateSlots : <<include>>
 CancelOfficeHour ..> NotifyStudents : <<include>>
 CancelBooking ..> NotifyLecturer : <<include>>
-JoinWaitlist ..> BookSlot : <<extend>>\n[ausgebucht]
+JoinWaitlist <.. BookSlot : <<extend>>\n[ausgebucht]
 
 note right of Authenticate
   Vor dem Anlegen oder Absagen einer Sprechstunde

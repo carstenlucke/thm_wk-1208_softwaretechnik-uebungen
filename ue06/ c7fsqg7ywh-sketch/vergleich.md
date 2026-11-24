@@ -11,9 +11,9 @@
      Erfundenes und Fehlendes, Use-Case oder Schritt, «include» und
      «extend», den Anmeldedienst. -->
 
-- …
+- Bei mir fehlen die Akteure "Sekreteriat" und "Anmeldedienst des Rechenzentrums". Alle Assoziationen dieser Akteure fehlen somit. Bei "Studierende" fehlt die Assoziationen um sich mit dem Hochschulkonton anzumelden. Bei den Lehreden fehlt, dass sie selber Termine anlegen können und auch dass sie sich anmelden. Der Agent hat das Zeitenster von 15 min anders verstanden als ich. Der Extends Pfeil des Agenten zeigt in die falsche Richtung. Bei mir ist der Anmeldedienst ein Use-Case, bei ihm ein Akteur.
 
-**Meine Korrektur in `usecase.puml`:** …
+**Meine Korrektur in `usecase.puml`:** Ich habe JoinWaitlist <.. BookSlot : <<extend>>\n[ausgebucht] verändert, damit der Pfeil in die andere Richtung zeigt.
 
 <!-- Schritt 6: was Sie selbst im Text geändert haben und warum. -->
 
@@ -22,7 +22,7 @@
 <!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
      Sie verbessert? -->
 
-- …
+- Die Spaltung der Pfade nachdem geprüft wurde ob der Termin noch frei ist wurde falsch zusammengefühgt und muss bei "Buchung eintragen" wieder zusammengefügt werden und nicht danach.
 
 **Die Änderung um die Warteliste:** …
 
