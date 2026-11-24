@@ -24,7 +24,7 @@
 
 - Die Spaltung der Pfade nachdem geprüft wurde ob der Termin noch frei ist wurde falsch zusammengefühgt und muss bei "Buchung eintragen" wieder zusammengefügt werden und nicht danach.
 
-**Die Änderung um die Warteliste:** …
+**Die Änderung um die Warteliste:** Der Agent hat alles passend umgesetzt.
 
 <!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
      Verzweigung richtig eingefügt? -->
