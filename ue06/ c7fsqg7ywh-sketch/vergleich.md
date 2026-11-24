@@ -60,7 +60,7 @@
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Absagen ist auch im Zustand „verfallen“ möglich. | Berechtigt | Eine Sprechstunde kann nur abgesagt werden, solange das Zeitfenster frei, gebucht oder gesperrt ist; „verfallen“ gehört nicht dazu. |
 
 ## Ein System, vier Sichten
 
