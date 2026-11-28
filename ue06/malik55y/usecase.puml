@@ -1,0 +1,55 @@
+@startuml
+title Use-Case-Diagramm — Terminplaner (Beschreibung 1)
+
+left to right direction
+
+actor "Lehrende(r)" as Lehrende
+actor "Studierende(r)" as Studierende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as UC_Anlegen
+  usecase "Zeitfenster buchen" as UC_Buchen
+  usecase "Buchung stornieren" as UC_Stornieren
+  usecase "Auf Warteliste setzen" as UC_Warteliste
+  usecase "Sprechstunde absagen" as UC_Absagen
+  usecase "Benachrichtigen" as UC_Benachrichtigen
+  usecase "iCal-Datei herunterladen" as UC_ICAL
+  usecase "Mit Hochschulkonto anmelden" as UC_Anmelden
+}
+
+Lehrende --> UC_Anlegen
+Sekretariat --> UC_Anlegen : für betreute Lehrende
+Studierende --> UC_Buchen
+Studierende --> UC_Stornieren
+Studierende --> UC_ICAL
+Lehrende --> UC_Absagen
+
+Anmeldedienst --> UC_Anmelden : prüft Anmeldung
+
+UC_Anlegen ..> UC_Anmelden : <<include>>
+UC_Buchen ..> UC_Anmelden : <<include>>
+UC_Stornieren ..> UC_Anmelden : <<include>>
+UC_Absagen ..> UC_Anmelden : <<include>>
+
+UC_Absagen ..> UC_Benachrichtigen : <<include>>
+UC_Stornieren ..> UC_Benachrichtigen : <<include>>
+
+UC_Warteliste ..> UC_Buchen : <<extend>>
+
+note bottom of UC_Anlegen
+  Datum, Beginn, Ende und Ort;
+  Unterteilung in 15-Minuten-Zeitfenster
+end note
+
+note bottom of UC_Buchen
+  Erweiterungspunkt: Sprechstunde ausgebucht
+end note
+
+note right of UC_Benachrichtigen
+  Bei Absage: alle, die ein Zeitfenster gebucht haben
+  Bei Storno: die Lehrperson
+end note
+
+@enduml
