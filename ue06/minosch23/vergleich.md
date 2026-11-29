@@ -28,7 +28,10 @@ Ich habe beim Use-Case „Zeitfenster buchen“ den Erweiterungspunkt „Verfüg
 <!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
      Sie verbessert? -->
 
-- …
+- - In meiner Handzeichnung habe ich „Freie Zeitfenster ansehen“ zusätzlich eingezeichnet. Beim Agenten gibt es nur „Freie Zeitfenster anzeigen“.
+- Ich habe „Zeitfenster erneut auswählen“ als eigene Aktion dargestellt. Der Agent führt stattdessen direkt zur Anzeige der freien Zeitfenster zurück.
+- Die drei Aktionen am Ende sind in beiden Diagrammen parallel dargestellt.
+- Ich habe beim Agentendiagramm keine Fehler gefunden und deshalb nichts geändert.
 
 **Die Änderung um die Warteliste:** …
 

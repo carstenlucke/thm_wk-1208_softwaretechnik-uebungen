@@ -1,0 +1,31 @@
+@startuml
+title Ein Zeitfenster buchen
+
+|Studentin|
+start
+:Sprechstunde auswählen;
+if (Bereits angemeldet?) then (nein)
+  :Mit dem Hochschulkonto anmelden;
+else (ja)
+endif
+
+|Terminplaner|
+repeat
+  :Freie Zeitfenster der Sprechstunde anzeigen;
+  |Studentin|
+  :Zeitfenster auswählen;
+  :Anliegen eintragen;
+  |Terminplaner|
+  :Verfügbarkeit des gewählten Zeitfensters prüfen;
+repeat while (Zeitfenster inzwischen vergeben?) is (ja) not (nein)
+
+:Buchung eintragen;
+fork
+  :Bestätigung mit iCal-Datei an die Studentin senden;
+fork again
+  :Lehrperson benachrichtigen;
+fork again
+  :Zeitfenster als gebucht vermerken;
+end fork
+stop
+@enduml
