@@ -11,24 +11,42 @@
      Erfundenes und Fehlendes, Use-Case oder Schritt, «include» und
      «extend», den Anmeldedienst. -->
 
-- …
+- Mein handgezeichnetes Diagramm enthält vier Akteure: Lehrende, Sekretariat, Studierende und den Anmeldedienst.
+- Beide Diagramme enthalten die wichtigsten Use Cases wie Sprechstunde anlegen, buchen, stornieren und absagen.
+- OpenCode hat die beiden Benachrichtigungs-Use-Cases nicht berücksichtigt.
+- In meinem Diagramm gibt es die Use Cases „Lehrperson benachrichtigen“ und „Gebuchte Personen benachrichtigen“.
+- Beide Diagramme enthalten die Anmeldung über das Hochschulkonto.
+- Die Warteliste ist eine optionale Erweiterung, wenn alle Zeitfenster ausgebucht sind. Deshalb ist `extend` sinnvoll.
+- Das PlantUML-Diagramm von OpenCode ist übersichtlicher, aber mein Diagramm enthält mehr Details.
 
 **Meine Korrektur in `usecase.puml`:** …
 
-<!-- Schritt 6: was Sie selbst im Text geändert haben und warum. -->
+Ich habe die beiden fehlenden Benachrichtigungs-Use-Cases ergänzt.
+Außerdem habe ich die Extend-Beziehung zwischen „Auf Warteliste setzen“
+und „Sprechstunde buchen“ hinzugefügt.
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
 <!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
      Sie verbessert? -->
 
-- …
+- OpenCode hat die drei Aktionen zunächst nacheinander statt gleichzeitig dargestellt.
+- Ich habe erkannt, dass eine Gabelung (Fork) und eine Vereinigung (Join) notwendig sind.
+- OpenCode hat die drei parallelen Aktionen mit `fork`, `fork again` und `end fork` ergänzt.
+- Der Rückweg bei einem bereits vergebenen Zeitfenster führt zurück zur Auswahl eines neuen Zeitfensters.
+- Die unnötige Entscheidung „Buchung abgeschlossen?“ wurde entfernt.
+- Mit `git diff` konnte ich sehen, welche Zeilen hinzugefügt und welche entfernt wurden.
 
 **Die Änderung um die Warteliste:** …
 
 <!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
      Verzweigung richtig eingefügt? -->
-
+- OpenCode hat die Wartelisten-Erweiterung ergänzt.
+- Wenn keine freien Zeitfenster mehr vorhanden sind, bietet der Terminplaner der Studentin die Warteliste an.
+- Wenn die Studentin zustimmt, wird sie auf die Warteliste gesetzt und der Ablauf endet.
+- Wenn sie ablehnt, endet der Ablauf ebenfalls.
+- Mit `git diff` konnte ich sehen, welche Änderungen OpenCode am Aktivitätsdiagramm vorgenommen hat.
+- Ich habe die Bedingung für die Warteliste angepasst, damit sie nur angeboten wird, wenn keine freien Zeitfenster mehr vorhanden sind.
 ## Aufgabe 3 — Klassendiagramm
 
 <!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren

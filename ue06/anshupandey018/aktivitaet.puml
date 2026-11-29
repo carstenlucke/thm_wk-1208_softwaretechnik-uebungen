@@ -4,7 +4,7 @@ start
 
 :Studentin wählt eine Sprechstunde aus;
 
-if (Ist sie noch nicht angemeldet?) then (nein)
+if (Ist sie noch nicht angemeldet?) then (ja)
   :Meldet sich mit dem Hochschulkonto an;
 endif
 
@@ -29,9 +29,19 @@ repeat
     :Buchung ist abgeschlossen;
     stop
   else (nein)
-    :Terminplaner zeigt erneut freie Zeitfenster an;
+    :Terminplaner zeigt erneut freien Zeitfenster an;
+    if (Gibt es keine freie Zeitfenster mehr?) then (ja)
+      :Terminplaner bietet der Studentin die Warteliste an;
+      if (nimmt die Studentin die Warteliste an?) then (ja)
+        :Terminplaner setzt die Studentin auf die Warteliste;
+        stop
+      else (nein)
+        stop
+      endif
+    endif
   endif
-repeat
+repeat while (Gibt es noch freie Zeitfenster?) is (ja)
+
 
 stop
 
