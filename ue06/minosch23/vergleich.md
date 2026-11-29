@@ -33,7 +33,8 @@ Ich habe beim Use-Case „Zeitfenster buchen“ den Erweiterungspunkt „Verfüg
 - Die drei Aktionen am Ende sind in beiden Diagrammen parallel dargestellt.
 - Ich habe beim Agentendiagramm keine Fehler gefunden und deshalb nichts geändert.
 
-**Die Änderung um die Warteliste:** …
+**Die Änderung um die Warteliste:** 
+Der Agent hat die Warteliste an der richtigen Stelle ergänzt. Wenn beim Anzeigen kein freies Zeitfenster vorhanden ist, wird der Studentin die Warteliste angeboten. Nimmt sie das Angebot an, wird sie auf die Warteliste gesetzt. Lehnt sie ab, endet der Ablauf ebenfalls. Mit `git diff` habe ich überprüft, dass der Agent nur den neuen Wartelisten-Zweig ergänzt und nichts vom bisherigen Ablauf entfernt hat.
 
 <!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
      Verzweigung richtig eingefügt? -->
