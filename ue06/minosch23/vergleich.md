@@ -46,20 +46,28 @@ Der Agent hat die Warteliste an der richtigen Stelle ergänzt. Wenn beim Anzeige
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | 0 |
+| technische statt fachlicher Datentypen | 9 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | 0 |
+| fehlende oder abweichende Multiplizitäten | 0 | 0 |
+| Assoziation statt Komposition | 0 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:** 
+
+Durch meine Regeln hat der Agent die technischen Datentypen durch fachliche Datentypen ersetzt. Die Anzahl dieser Verstöße ist dadurch von 9 auf 0 gesunken. Bei den anderen geprüften Verstoßarten gab es keine Veränderung. Die Regeln haben also vor allem bei den Datentypen geholfen.
 
 ### Meine Regeln für Datenmodelle
 
 <!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
      Abschnitt in Schritt 6. -->
 
-- …
+- - Verwende nur Klassen und Attribute, die in der Beschreibung stehen.
+- Verwende fachliche Datentypen wie Kennung, Uhrzeit oder Raum statt technischer Datentypen wie String oder int.
+- Füge keine künstlichen Schlüssel wie id hinzu, wenn sie nicht beschrieben sind.
+- Übernimm alle Multiplizitäten genau aus der Beschreibung und trage sie an beiden Enden ein.
+- Verwende eine Komposition, wenn Teile mit dem Ganzen gelöscht werden.
+- Verwende Generalisierung, wenn Klassen gemeinsame Eigenschaften haben.
+- Stelle nur das Datenmodell dar und füge keine Operationen hinzu.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
