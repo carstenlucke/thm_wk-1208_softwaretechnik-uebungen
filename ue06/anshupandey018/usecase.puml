@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+
+actor "Student" as Student
+actor "Lehrender" as Lehrender
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des Rechenzentrums" as Anmeldedienst
+
+package "Terminplaner" {
+    usecase "Anmelden" as UC_Anmelden
+    usecase "Sprechstunde anlegen" as UC_Anlegen
+    usecase "Sprechstunde buchen" as UC_Buchen
+    usecase "Buchung stornieren" as UC_Stornieren
+    usecase "Auf Warteliste setzen" as UC_Warteliste
+    usecase "Sprechstunde absagen" as UC_Absagen
+    usecase "iCal-Datei herunterladen" as UC_Ical
+}
+
+Student --> UC_Buchen
+Student --> UC_Stornieren
+Student --> UC_Warteliste
+Student --> UC_Ical
+
+Lehrender --> UC_Anlegen
+Sekretariat --> UC_Anlegen
+Lehrender --> UC_Absagen
+
+Student --> UC_Anmelden
+Lehrender --> UC_Anmelden
+Sekretariat --> UC_Anmelden
+Anmeldedienst --> UC_Anmelden
+
+UC_Buchen ..> UC_Anmelden : <<include>>
+UC_Stornieren ..> UC_Anmelden : <<include>>
+UC_Anlegen ..> UC_Anmelden : <<include>>
+UC_Absagen ..> UC_Anmelden : <<include>>
+
+@enduml
