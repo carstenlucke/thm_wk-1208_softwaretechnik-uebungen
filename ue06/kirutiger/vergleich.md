@@ -16,11 +16,7 @@ In meiner Skizze habe ich keine Pfeile, aber im Agenten Diagramm gibt es Pfeile 
 Ich hab die gerichtete Assoziation von Anmeldung mit Hochschulkonto zu Anmeldung prüfen zu einer binäre Assoziation geändert, weil bei einer gerichtete Assoziation kann Anmeldung prüfen das Ergebnis der Prüfung nicht zurück an Anmeldung mit Hochschukkonto schicken. Jetzt kann eine korrekte Anmeldung zurück gemeldet werden.
 
 ## Aufgabe 2 — Aktivitätsdiagramm
-
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
-
-- …
+In meiner Skizze wird die Verzweigung "Angemeldet" nicht wieder zusammengeführt, sprich der "Nein" Pfad endet somit beim "Hochschulkonto" in die Sackgasse. Die letzten drei Schritte nutzen den falschen Kreis und laufen dirket ins Ziel, stattdessen müsste man einen schwarzen Balken vorne und hinter verwenden, sodass die drei Schritte gleichzeitig passieren können.
 
 **Die Änderung um die Warteliste:** …
 
