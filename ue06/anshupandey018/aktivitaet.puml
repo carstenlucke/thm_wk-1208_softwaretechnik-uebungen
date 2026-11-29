@@ -1,0 +1,32 @@
+@startuml
+start
+
+|Studentin|
+:Studentin wählt eine Sprechstunde aus;
+
+if (Ist sie noch nicht angemeldet?) then (nein)
+  :Meldet sich mit dem Hochschulkonto an;
+endif
+
+|Terminplanner|
+:Terminplaner zeigt die freien Zeitfenster an;
+
+|Studentin|
+:Studentin wählt ein Zeitfenster aus und trägt ihr Anliegen ein;
+
+repeat
+  :Terminplaner prüft, ob das Zeitfenster noch frei ist;
+  if (Ist das Zeitfenster noch frei?) then (ja)
+    :Terminplaner trägt die Buchung ein;
+    :Terminplaner sendet der Studentin eine Bestätigung mit iCal-Datei;
+    :Terminplaner benachrichtigt die Lehrperson;
+    :Terminplaner vermerkt das Zeitfenster als gebucht;
+    :Buchung ist abgeschlossen;
+  else (nein)
+    :Terminplaner zeigt erneut freie Zeitfenster an;
+  endif
+repeat while (Buchung abgeschlossen?) is (nein)
+
+stop
+
+@enduml
