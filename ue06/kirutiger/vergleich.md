@@ -19,9 +19,7 @@ Ich hab die gerichtete Assoziation von Anmeldung mit Hochschulkonto zu Anmeldung
 In meiner Skizze wird die Verzweigung "Angemeldet" nicht wieder zusammengeführt, sprich der "Nein" Pfad endet somit beim "Hochschulkonto" in die Sackgasse. Die letzten drei Schritte nutzen den falschen Kreis und laufen dirket ins Ziel, stattdessen müsste man einen schwarzen Balken vorne und hinter verwenden, sodass die drei Schritte gleichzeitig passieren können.
 
 **Die Änderung um die Warteliste:** …
-
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+Der Agent hat nur das eingetragen was verlangt wurde. Die Verzweigung ist korrekt 
 
 ## Aufgabe 3 — Klassendiagramm
 
