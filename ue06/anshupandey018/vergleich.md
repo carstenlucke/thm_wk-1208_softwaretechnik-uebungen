@@ -54,20 +54,31 @@ und „Sprechstunde buchen“ hinzugefügt.
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | 0 |
+| technische statt fachlicher Datentypen | 14 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | 0 |
+| fehlende oder abweichende Multiplizitäten | 2 | 2 |
+| Assoziation statt Komposition | 0 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** …
-
+**Was die Regeln behoben haben und was nicht:** 
+- Die Regeln haben die technischen Datentypen durch fachliche Datentypen ersetzt.
+- Es wurden keine künstlichen Schlüssel oder zusätzlichen Attribute hinzugefügt.
+- Die Generalisierung und Komposition wurden korrekt dargestellt.
+- Die Multiplizitäten der Beziehung zwischen Sekretariat und Lehrenden waren weiterhin falsch.
+- Die Regel für Multiplizitäten wurde also nicht vollständig befolgt.
 ### Meine Regeln für Datenmodelle
 
 <!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
      Abschnitt in Schritt 6. -->
 
-- …
+- Verwende nur Klassen, die in der Beschreibung genannt werden.
+- Verwende nur Attribute, die in der Beschreibung genannt werden.
+- Verwende fachliche Datentypen statt technischer Typen wie String oder DateTime.
+- Füge keine künstlichen Schlüssel wie id hinzu.
+- Gib bei jeder Assoziation die korrekten Multiplizitäten an beiden Enden an.
+- Verwende eine Komposition, wenn Teile mit dem Ganzen gelöscht werden.
+- Verwende Generalisierung für gemeinsame Eigenschaften mehrerer Klassen.
+- Füge keine Operationen hinzu.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
