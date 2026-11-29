@@ -76,7 +76,7 @@ Durch meine Regeln hat der Agent die technischen Datentypen durch fachliche Date
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Öffnende Klammer `{` in eigener Zeile | berechtigt | Laut OpenCode muss `state Angeboten {` zusammen in einer Zeile stehen. Die Schreibweise wurde entsprechend angepasst. |
 
 ## Ein System, vier Sichten
 
@@ -86,15 +86,27 @@ Durch meine Regeln hat der Agent die technischen Datentypen durch fachliche Date
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Buchung | Zeitfenster buchen | Buchung eintragen | Buchung | Gebucht |
+| Zeitfenster | Zeitfenster buchen | Freie Zeitfenster anzeigen | Zeitfenster | Frei, Gebucht, Gesperrt |
+| Sprechstunde | Sprechstunden anlegen | Sprechstunde auswählen | Sprechstunde | Angeboten, Abgesagt |
+| Anmeldung | Mit Hochschulkonto anmelden | Mit Hochschulkonto anmelden | – | – |
+| Stornierung | Buchung stornieren | – | Buchung | Gebucht → Frei |
+| Absage | Sprechstunde absagen | – | Sprechstunde | Abgesagt |
+
 
 <!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
      vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
 
 ### Wo passt es nicht zusammen?
 
-- …
+- Im Use-Case-Diagramm gibt es eine Warteliste, aber im Klassen- und Zustandsdiagramm wird sie nicht dargestellt.
+- Im Aktivitätsdiagramm wird die Lehrperson bei einer Buchung benachrichtigt. Im Use-Case-Diagramm ist eine Benachrichtigung der Lehrperson dagegen bei einer Stornierung vorgesehen.
+- Im Klassendiagramm gibt es eine Klasse Buchung. Im Zustandsdiagramm wird stattdessen der Zustand Gebucht eines Zeitfensters gezeigt. Das ist kein Widerspruch, sondern eine andere Sicht.
+
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+
+**Stellen:** Der Begriff „Zeitfenster“ kommt in `usecase.puml`, `aktivitaet.puml`, `klassen.md` und `klassen-regeln.md` vor. In `zustand.md` wird er nicht ausdrücklich verwendet.
+
+**Auswirkung:** Wenn „Zeitfenster“ überall in „Termin“ umbenannt wird, müssen die Bezeichnungen in diesen Dateien angepasst werden. Dabei muss darauf geachtet werden, dass überall dasselbe gemeint ist und keine unterschiedlichen Begriffe für dieselbe Sache verwendet werden.
