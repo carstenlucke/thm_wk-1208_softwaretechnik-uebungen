@@ -7,11 +7,8 @@
 
 ## Aufgabe 1 — Use-Case-Diagramm
 
-<!-- Schritt 5: Was hat der Agent anders gemacht als Sie? Achten Sie auf
-     Erfundenes und Fehlendes, Use-Case oder Schritt, «include» und
-     «extend», den Anmeldedienst. -->
 
-- …
+- Keine Änderungen nötig gewesen
 
 **Meine Korrektur in `usecase.puml`:** …
 
@@ -36,11 +33,11 @@
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | Nein| … |
+| technische statt fachlicher Datentypen | Nein | … |
+| Erfundenes (Attribute, Klassen, Operationen) | Nein | … |
+| fehlende oder abweichende Multiplizitäten | Ja | … |
+| Assoziation statt Komposition | Ja | … |
 
 **Was die Regeln behoben haben und was nicht:** …
 
@@ -49,7 +46,7 @@
 <!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
      Abschnitt in Schritt 6. -->
 
-- …
+- Erfinde keine Künstliche schlüssel wie id,erfinde keine opaeranden attribute oder klassen die keine beschreibung haben ,Multiplizitäten, die fehlen oder vom Text abweichen,eine einfache Assoziation, wo die Beschreibung ein Ganzes und seine Teile nennt, die mit ihm gelöscht werden.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
