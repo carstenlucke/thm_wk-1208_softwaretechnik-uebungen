@@ -1,16 +1,11 @@
 # Von Hand und mit dem Agenten — Terminplaner für die THM
 
-<!-- Aufgaben 1 bis 4 des Übungsblatts und „Vor der nächsten Vorlesung“.
-     Ersetzen Sie jedes „…“ durch Ihre Angabe und fügen Sie so viele
-     Zeilen hinzu, wie Sie benötigen. Löschen Sie die Kommentare, sobald
-     Sie fertig sind. -->
-
 ## Aufgabe 1 — Use-Case-Diagramm
 In meiner Skizze hatte ich ein Use Case mit der Bezeichnung "15min Zeitfenster" und im Agenten Diagramm fehlt dies bzw taucht nicht als eigener Use Case auf. Dafür gibt es im Agenten Diagramm einen zusätzlichen Use Case mit "Anmeldung prüfen".
 Anmeldedienst ist ein Akteuer.
 In meiner Skizze habe ich keine Pfeile, aber im Agenten Diagramm gibt es Pfeile bis auf Anmeldedienst
 
-- …
+- 
 
 **Meine Korrektur in `usecase.puml`:** …
 Ich hab die gerichtete Assoziation von Anmeldung mit Hochschulkonto zu Anmeldung prüfen zu einer binäre Assoziation geändert, weil bei einer gerichtete Assoziation kann Anmeldung prüfen das Ergebnis der Prüfung nicht zurück an Anmeldung mit Hochschukkonto schicken. Jetzt kann eine korrekte Anmeldung zurück gemeldet werden.
@@ -23,8 +18,6 @@ Der Agent hat nur das eingetragen was verlangt wurde. Die Verzweigung ist korrek
 
 ## Aufgabe 3 — Klassendiagramm
 
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
@@ -65,21 +58,32 @@ Der Agent hat nur das eingetragen was verlangt wurde. Die Verzweigung ist korrek
 
 ## Ein System, vier Sichten
 
-<!-- Vor der nächsten Vorlesung. -->
 
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
+### Was kommt mehrfach vor?
 
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
+| Element | Use-Case-Diagramm | Aktivitätsdiagramm | Klassendiagramm | Zustandsdiagramm |
+| :--- | :--- | :--- | :--- | :--- |
+| **Zeitfenster** | Teil von Use-Cases (15 min Zeitfenster, freies Zeitfenster buchen) | Aktionen & Bedingung (freies Zeitfenster der Sprechstunde, Zeitfenster wählen & Anliegen schreiben, Zeitfenster frei?, Zeitfenster als gebucht markieren) | Klasse Zeitfenster (ohne eigene Attribute) | Subjekt der gesamten Zustandsmaschine (im Diagramm selbst nicht namentlich genannt) |
+| **Sprechstunde** | Use-Case (Sprechstunde, Sprechstunde anlegen, Sprechstunde absagen) | Aktion (Sprechstunde) | Klasse Sprechstunde (mit Datum, Beginn, Ende, Ort) | – |
+| **Lehrende / Lehrperson** | Akteur Lehrende & Use-Case Lehrperson Benachrichtigung | Aktion Lehrperson | Klasse Lehrende (erbt von Person) | – |
+| **Studierende** | Akteur Studierende & Use-Case Studierende Benachrichtigung | – (nur indirekt über Hochschulkonto) | Klasse Studierende (erbt von Person) & Attribut Student/in in Buchung | – |
+| **Buchung** | Teil von Use-Case (Buchung stornieren, freies Zeitfenster buchen) | Aktion (Buchung eingetragen) | Klasse Buchung (mit Student/in, Zeitpunkt buchung, Anliegen) | Übergang buchen (in Zustand Gebucht) |
+| **Anmeldung / Hochschulkonto** | Akteur Anmeldedienst & Use-Case Anmeldung | Bedingung Angemeldet & Aktion Hochschulkonto | Attribut Hochschulkonto in der Klasse Person | – |
+| **iCal-Datei** | Use-Case iCal-Datei herunterladen | Aktion Bestätigung mit iCal-Datei | – | – |
+| **Sekretariat** | Akteur Sekretariat | – | Klasse Sekretariat (mit Bezeichnung, Raum) | – |
 
 ### Wo passt es nicht zusammen?
 
-- …
+- Der Klasse Zeitfenster fehlt im Klassendiagramm, ein Attribut für die Zustände aus dem Zustandsdiagramm.
+- Die Begriffe für Lehrende und Studierende wechseln zwischen den Diagrammen (Lehrperson, Student/in).
+- Der Use-Case freies Zeitfenster buchen ist im Aktivitätsdiagramm in mehrere Schritte aufgeteilt.
+- Der Anmeldedienst aus dem Use-Case-Diagramm wird im Aktivitätsdiagramm nur als Angemeldet oder Hochschulkonto genannt.
+- Die Warteliste fehlt im Klassen- und Aktivitätsdiagramm, das Sekretariat hat keinen eigenen Ablauf.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 7 in 3 Dateien
