@@ -45,12 +45,23 @@ Der Agent hat nur das eingetragen was verlangt wurde. Die Verzweigung ist korrek
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
-
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| 1. Falsches Subjekt (Sprechstunde statt Zeitfenster) | Berechtigt | Der Text beschreibt die Zustände eines Zeitfensters, nicht der Sprechstunde. |
+| 2. Startzustand ist nicht frei | Berechtigt | Ein Zeitfenster ist nach dem Anlegen sofort frei. |
+| 3. anlegen ist kein Zustand | Berechtigt | Anlegen ist nur ein Start-Ereignis und kein eigener Zustand. |
+| 4. Zustand abgesagt fehlt | Berechtigt | Bei einer Absage wechselt das Zeitfenster in diesen Zustand. |
+| 5. Zustand verfallen fehlt | Berechtigt | Ungebuchte Zeitfenster verfallen bei Beginn. |
+| 6. Übergänge nach abgesagt fehlen | Berechtigt | Jedes offene Zeitfenster kann jederzeit abgesagt werden. |
+| 7. Übergang frei --> verfallen fehlt | Berechtigt | Ein freies Zeitfenster verfällt laut Text bei Beginn. |
+| 8. Übergang gesperrt --> verfallen fehlt | Berechtigt | Auch ein gesperrtes Zeitfenster verfällt bei Beginn. |
+| 9. gebucht --> wahrgenommen ohne Zeitauslöser | Berechtigt | Ohne Zeitauslöser schaltet der Übergang sofort statt erst bei Beginn. |
+| 10. Guard ist keine boolesche Bedingung | Berechtigt | Eine Bedingung muss wahr oder falsch sein, keine reine Zeitspanne. |
+| 11. Finalzustand widerspricht Beschreibung | Teilweise berechtigt | Ein Finalzustand löscht das Objekt, es bleibt aber nur unverändert. |
+| 12. Übergang Sprechstunde --> [*] unerreichbar | Berechtigt | Ohne inneren Endzustand löst dieser Übergang nach UML-Regeln nie aus. |
+
+
+
 
 ## Ein System, vier Sichten
 
