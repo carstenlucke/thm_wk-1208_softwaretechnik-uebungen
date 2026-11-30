@@ -9,20 +9,12 @@
 
 Der Agent hat den Anmeldungsschritt weniger ausführlich dargestellt, was besser ist. Bei den Studierenden hat der Agent das Benachrichtigen von Lehrpersonen mit einem include zur Buchung hinzugefügt, was jedoch nicht die Aufgabe der Studierenden, sondern des System ist. Des Weiteren steht das Herunterladen der Buchung als iCal-Datei einzeln, was jedoch ohne vorherige Buchung keinen Sinne rgibt. Beim Sekretariat und den Lehrenden wird nicht klar, dass das Sekretariat für die Lehrenden agiert.
 
-- …
-
 **Meine Korrektur in `usecase.puml`:** …
-
-<!-- Schritt 6: was Sie selbst im Text geändert haben und warum. -->
 Runterladen der iCal-Datei als extend, da dies nur bei bestehender Buchung möglich ist.
 Lehrperson/ Teilnehmende benachrichten gelöscht, da dies Aufgabe des Programmes ist. 
 
 ## Aufgabe 2 — Aktivitätsdiagramm
-
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
-
-- …
+Das Diagramm war akkurat, ändern musste ich nichts.
 
 **Die Änderung um die Warteliste:** …
 
