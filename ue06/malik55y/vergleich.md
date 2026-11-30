@@ -19,7 +19,7 @@
 <!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
      Sie verbessert? -->
 
-- …
+- Mein bester Freund hat diesmla alles richtig glaub ich 
 
 **Die Änderung um die Warteliste:** …
 
@@ -33,13 +33,13 @@
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | Nein| … |
-| technische statt fachlicher Datentypen | Nein | … |
-| Erfundenes (Attribute, Klassen, Operationen) | Nein | … |
-| fehlende oder abweichende Multiplizitäten | Ja | … |
-| Assoziation statt Komposition | Ja | … |
+| künstliche Schlüssel | Nein| Nein |
+| technische statt fachlicher Datentypen | Nein | Nein |
+| Erfundenes (Attribute, Klassen, Operationen) | Nein |  nein|
+| fehlende oder abweichende Multiplizitäten | Ja | Ja |
+| Assoziation statt Komposition | Ja | Ja |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:** Ich hab co pilot dreimla gesagt das nichts verändert wurde er meinte hast recht hier nun ist es richtig 3 mal ich vertsehe nicht wieso,denke weil er halluziniert.
 
 ### Meine Regeln für Datenmodelle
 
