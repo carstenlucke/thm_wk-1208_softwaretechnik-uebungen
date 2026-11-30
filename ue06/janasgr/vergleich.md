@@ -29,7 +29,7 @@ Der Agent hat nur das geändert, was gefragt wurde. Der Weg über die Warteliste
 | Assoziation statt Komposition | 0 | 0 |
 
 **Was die Regeln behoben haben und was nicht:** …
-Die Regeln habe den Fehler in der Multiplizitäten verbessert. Außerdem wurde Person in Nutzer umgewandelt und passender implementiert. Leider werden immer noch die Datentypen angegeben.
+Die Regeln habe den Fehler in der Multiplizitäten verbessert. Außerdem wurde Person in Nutzer umgewandelt und passender implementiert. 
 
 ### Meine Regeln für Datenmodelle
 - **Aufbau:** Benutze die Informationen, die im Text gegeben sind. Füge nichts hinzu.
@@ -43,7 +43,12 @@ Die Regeln habe den Fehler in der Multiplizitäten verbessert. Außerdem wurde P
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Zustand storniert ist erfunden | Berechtigt | Der Zustand storniert ist nicht wichtig |
+| Zustand freigegeben ist erfunden | Berechtigt | Der Zustand ist unwichtig |
+| Transition ohne Ereignis, Wächterbedingung nicht in eckigen Klammern (gebucht->storniert) | Berechtigt | Die Bedingung hätte anders dargestellt werden sollen |
+| Transition ohne Beschriftung (freigegeben-->frei) | Berechtigt | Der Zustand ist ohenhin überflüssig. |
+| Zeitereignisse nicht als Zeitereignis notiert | Berechtigt | Dies hätte besser dargestellt werden können. |
+| EInstieg in den zusammengesetzten Zustand fehlt | Berechtigt | Der Start ist im Inneren, was nicht richtig ist. |
 
 ## Ein System, vier Sichten
 
