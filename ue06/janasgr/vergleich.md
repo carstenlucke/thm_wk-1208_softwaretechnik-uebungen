@@ -1,10 +1,5 @@
 # Von Hand und mit dem Agenten — Terminplaner für die THM
 
-<!-- Aufgaben 1 bis 4 des Übungsblatts und „Vor der nächsten Vorlesung“.
-     Ersetzen Sie jedes „…“ durch Ihre Angabe und fügen Sie so viele
-     Zeilen hinzu, wie Sie benötigen. Löschen Sie die Kommentare, sobald
-     Sie fertig sind. -->
-
 ## Aufgabe 1 — Use-Case-Diagramm
 
 Der Agent hat den Anmeldungsschritt weniger ausführlich dargestellt, was besser ist. Bei den Studierenden hat der Agent das Benachrichtigen von Lehrpersonen mit einem include zur Buchung hinzugefügt, was jedoch nicht die Aufgabe der Studierenden, sondern des System ist. Des Weiteren steht das Herunterladen der Buchung als iCal-Datei einzeln, was jedoch ohne vorherige Buchung keinen Sinne rgibt. Beim Sekretariat und den Lehrenden wird nicht klar, dass das Sekretariat für die Lehrenden agiert.
@@ -52,21 +47,21 @@ Die Regeln habe den Fehler in der Multiplizitäten verbessert. Außerdem wurde P
 
 ## Ein System, vier Sichten
 
-<!-- Vor der nächsten Vorlesung. -->
-
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Lehrende | Akteur | in Aktion | Klasse | in Zustandsübergang |
+| Studierende | Akteur | Spalte | Klasse | in Zustandsübergang |
+| Sekretariat | Akteur | - | Klasse | - |
+| Sprechstunde | - | in Aktion | Klasse | - |
+| Zeitfenster | - | in Aktion | Klasse | in Zustandsübergang |
+| Buchung | (als Aktivität) | in Aktion | Klasse | (in Zustandsübergang) |
 
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
 
 ### Wo passt es nicht zusammen?
-
-- …
+Im Aktivitätsdiagramm und Klassendiagramm wird eine Buchung beschrieben, im Zustandsdiagramm steht es als Verb. Im Zustandsdiagramm sowie dem Aktivitätsdiagramm fehlt das Sekretariat. Im Aktivitätsdiagramm fehlt das Verfallen der Zeitfenster
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 4 Mal in 3 Dateien
