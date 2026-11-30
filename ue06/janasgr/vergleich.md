@@ -17,31 +17,24 @@ Lehrperson/ Teilnehmende benachrichten gelöscht, da dies Aufgabe des Programmes
 Das Diagramm war akkurat, ändern musste ich nichts.
 
 **Die Änderung um die Warteliste:** …
-
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+Der Agent hat nur das geändert, was gefragt wurde. Der Weg über die Warteliste endet in einem Endknoten. 
 
 ## Aufgabe 3 — Klassendiagramm
-
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
-
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | 0 |
+| technische statt fachlicher Datentypen | 12 | (12) |
+| Erfundenes (Attribute, Klassen, Operationen) | 1 | 0 |
+| fehlende oder abweichende Multiplizitäten | 2 | 0 |
+| Assoziation statt Komposition | 0 | 0 |
 
 **Was die Regeln behoben haben und was nicht:** …
+Die Regeln habe den Fehler in der Multiplizitäten verbessert. Außerdem wurde Person in Nutzer umgewandelt und passender implementiert. Leider werden immer noch die Datentypen angegeben.
 
 ### Meine Regeln für Datenmodelle
+- **Aufbau:** Benutze die Informationen, die im Text gegeben sind. Füge nichts hinzu.
+- **Darstellung** Nutze keine technischen Typen wie string, int, oder date. Nutze stattsdessen die dazu passenden alltäglichen, deutsche Begriffe.
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
-
-- …
 
 ## Aufgabe 4 — Zustandsdiagramm
 
