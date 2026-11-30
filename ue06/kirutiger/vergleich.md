@@ -28,20 +28,20 @@ Der Agent hat nur das eingetragen was verlangt wurde. Die Verzweigung ist korrek
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | 0 |
+| technische statt fachlicher Datentypen | 0 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 2 | 2|
+| fehlende oder abweichende Multiplizitäten | 0 | 0 |
+| Assoziation statt Komposition |0| 0 |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:** Er hat Klassen erfunden 
 
 ### Meine Regeln für Datenmodelle
+ - Nutze Attribute, die nur im Text stehen und erfinde keine künstliche IDs
+ - Verwende für alle Attribute passende Datentypen
+ - Schreib die genaue Muliplizität am Ende jeder Verbindungslinie
+ - Zeichne nur Klassen und Verbindungen , die wieklich in der Beschreibung genannt wurden 
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
-
-- …
 
 ## Aufgabe 4 — Zustandsdiagramm
 
