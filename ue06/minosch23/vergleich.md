@@ -110,3 +110,5 @@ Durch meine Regeln hat der Agent die technischen Datentypen durch fachliche Date
 **Stellen:** Der Begriff „Zeitfenster“ kommt in `usecase.puml`, `aktivitaet.puml`, `klassen.md` und `klassen-regeln.md` vor. In `zustand.md` wird er nicht ausdrücklich verwendet.
 
 **Auswirkung:** Wenn „Zeitfenster“ überall in „Termin“ umbenannt wird, müssen die Bezeichnungen in diesen Dateien angepasst werden. Dabei muss darauf geachtet werden, dass überall dasselbe gemeint ist und keine unterschiedlichen Begriffe für dieselbe Sache verwendet werden.
+
+Bei einer Umbenennung von „Zeitfenster“ in „Termin“ müssten insgesamt 12 Stellen in 3 Dateien angepasst werden: 7 in `aktivitaet.puml`, 3 in `klassen.md` und 2 in `usecase.puml`. In `zustand.md` kommt der Begriff nicht vor.
