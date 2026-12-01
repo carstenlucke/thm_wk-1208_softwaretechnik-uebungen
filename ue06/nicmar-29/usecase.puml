@@ -1,0 +1,71 @@
+@startuml
+' Use-Case-Diagramm des Terminplaners
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam usecase {
+BackgroundColor #F5F9FF
+BorderColor #3B6EA5
+}
+skinparam actor {
+BackgroundColor #FFFFFF
+BorderColor #3B6EA5
+}
+skinparam rectangle {
+BackgroundColor #FFFFFF
+BorderColor #3B6EA5
+}
+
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+
+usecase "Zeitfenster buchen" as Buchen
+usecase "Auf Warteliste setzen" as Warteliste
+usecase "Buchung stornieren" as Stornieren
+usecase "Sprechstunde anlegen" as Anlegen
+usecase "Sprechstunde absagen" as Absagen
+usecase "Buchung als iCal-Datei\nherunterladen" as ICal
+usecase "Anmelden" as Anmelden
+usecase "Benachrichtigung erhalten" as Benachrichtigen
+
+}
+
+' Akteure und ihre Use-Cases
+Studierende -- Buchen
+Studierende -- Warteliste
+Studierende -- Stornieren
+Studierende -- ICal
+Studierende -- Benachrichtigen
+
+Lehrende -- Anlegen
+Lehrende -- Absagen
+Lehrende -- Benachrichtigen
+
+Sekretariat -- Anlegen
+
+' Anmeldung ist bei allen vier schreibenden Use-Cases Pflicht
+Buchen ..> Anmelden : <<include>>
+Stornieren ..> Anmelden : <<include>>
+Anlegen ..> Anmelden : <<include>>
+Absagen ..> Anmelden : <<include>>
+
+' Die Warteliste ist eine optionale Erweiterung des Buchens
+Warteliste .> Buchen : <<extend>>
+note bottom of Warteliste
+{Sprechstunde ist ausgebucht}
+end note
+
+' Benachrichtigungen gehören fest zu Absagen bzw. Stornieren
+Absagen ..> Benachrichtigen : <<include>>
+Stornieren ..> Benachrichtigen : <<include>>
+
+' Gültigkeit der Anmeldung prüft der Anmeldedienst des Rechenzentrums
+Anmelden -- Anmeldedienst
+
+@enduml
