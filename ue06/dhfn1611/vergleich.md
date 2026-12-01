@@ -47,12 +47,12 @@ Benutze ausschließlich fachlicher Datentypen und erstelle keine Ids oder Attrib
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
-
+<
 | Abweichung laut Agent | Urteil | Begründung |
-|---|---|---|
-| … | … | … |
+|Start Zustand "frei"|ist gemacht|Habe eigentlich einen Start festgelegt|
+|Übergang bei bucehn fehlt| hoffentlich gemacht| Ist auf Papaier eingetragen und so wie ich es lese in Zustand.md auch|
+|2 Studnen vorher als in eckigen klammern|fehler|ist auf papier gemacht und nicht richtig notiert worden, wird korrigiert|
+|sperren und freigeben nicht in abgesagt|falsch erkannt|Wurde auf Papier und dort gemacht|
 
 ## Ein System, vier Sichten
 
