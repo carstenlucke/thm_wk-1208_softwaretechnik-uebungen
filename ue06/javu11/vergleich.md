@@ -31,20 +31,28 @@ Ja der Agenthat nur das ergänzt, was beschrieben war. Auffällig ist nur, dass 
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | … |
+| technische statt fachlicher Datentypen | 8 | … |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | … |
+| fehlende oder abweichende Multiplizitäten | 1 | … |
+| Assoziation statt Komposition | 0 | … |
 
 **Was die Regeln behoben haben und was nicht:** …
 
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
+### Meine Regeln für Datenmodelle
 
-- …
+- Verwende nur Klassen, Attribute und Beziehungen, die in der fachlichen Beschreibung genannt werden.
+- Verwende keine künstlichen Schlüssel wie `id`, wenn sie nicht ausdrücklich in der Beschreibung vorkommen.
+- Verwende fachliche Datentypen wie `Kennung`, `Name`, `Datum`, `Uhrzeit`, `Raum` und `Zeitpunkt` statt technischer Typen wie `String`, `int` oder `date`.
+- Übernimm alle beschriebenen Attribute mit ihren fachlichen Datentypen.
+- Stelle alle Beziehungen zwischen Klassen entsprechend der Beschreibung dar.
+- Gib jeder Beziehung die korrekten Multiplizitäten gemäß der fachlichen Beschreibung.
+- Verwende eine Komposition, wenn ein Objekt aus Teilen besteht, die mit dem Ganzen gelöscht werden.
+- Stelle Vererbungen nur dann dar, wenn sie fachlich beschrieben sind.
+- Füge keine nicht beschriebenen Operationen hinzu.
+
 
 ## Aufgabe 4 — Zustandsdiagramm
 
