@@ -34,8 +34,8 @@
 
 **Die Änderung um die Warteliste:** …
 
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+Der Agent hat nur ergänzt und sonst nichts geändert, im git diff gibt es keine gelöschten Zeilen. Die neue Verzweigung kommt richtig direkt nach „Freie Zeitfenster anzeigen“ und der Weg über die Warteliste endet mit einem Endknoten. Was passiert, wenn sie die Warteliste ablehnt, stand nicht im Auftrag, da hat der Agent den Ablauf einfach auch enden lassen.
+
 ## Aufgabe 3 — Klassendiagramm
 
 <!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
