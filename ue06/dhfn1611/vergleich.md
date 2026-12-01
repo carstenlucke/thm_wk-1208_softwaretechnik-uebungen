@@ -16,8 +16,7 @@ usecase "beinhaltet Datum,Ort,Beginn,Ende" as UC_Inhalt
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
+Außer andere Beschriftungen und anderen Design, wurde die gleiche modellierung gewählt. jede verzweigung führt zum ende und es gibt keinen "toten" Zweig. Vereinigungen wurden fall nützlich gewählt.
 
 - …
 
