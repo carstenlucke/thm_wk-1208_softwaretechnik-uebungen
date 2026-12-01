@@ -1,28 +1,24 @@
 # Von Hand und mit dem Agenten — Terminplaner für die THM
 
-<!-- Aufgaben 1 bis 4 des Übungsblatts und „Vor der nächsten Vorlesung“.
-     Ersetzen Sie jedes „…“ durch Ihre Angabe und fügen Sie so viele
-     Zeilen hinzu, wie Sie benötigen. Löschen Sie die Kommentare, sobald
-     Sie fertig sind. -->
 
 ## Aufgabe 1 — Use-Case-Diagramm
 
-<!-- Schritt 5: Was hat der Agent anders gemacht als Sie? Achten Sie auf
-     Erfundenes und Fehlendes, Use-Case oder Schritt, «include» und
-     «extend», den Anmeldedienst. -->
+### Erfundenes/ Fehlendes
+- Der Agent hat mehr AKteure und Use Cases aufegführt, wobei das das Meiste übereinstimmt. Die Ergänzungen des Agenten sind sinnvoll
 
-- …
+### indlude & extend
+- die Funktionen wurde richtig genutzt, ebenso gibt es einen extension point, wobei dieser als sprechblase neben dem Use Case modellliert ist.
+
+### Anmeldediesnt als Akteur oder Use Case
+- der Anmeldedienst wurde asl Akteur modelliert
+
 
 **Meine Korrektur in `usecase.puml`:** …
-
-<!-- Schritt 6: was Sie selbst im Text geändert haben und warum. -->
+- Die Notiz für den extension point soll unter dem Use Case aufgeführt werden.
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
-
-- …
+- Der Agent nutzt nach der Anmeldung zwei Gateways verwendet. Ich habe beide in einem Gateway zusammengeführt.
 
 **Die Änderung um die Warteliste:** …
 
