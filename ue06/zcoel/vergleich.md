@@ -38,25 +38,23 @@ Der Agent hat nur ergänzt und sonst nichts geändert, im git diff gibt es keine
 
 ## Aufgabe 3 — Klassendiagramm
 
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
-
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | … |
+| technische statt fachlicher Datentypen | 12 | … |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | … |
+| fehlende oder abweichende Multiplizitäten | 1 | … |
+| Assoziation statt Komposition | 0 | … |
 
 **Was die Regeln behoben haben und was nicht:** …
 
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
-
-- …
+- Verwende keine künstlichen Schlüssel wie id, nur Attribute, die in der Beschreibung stehen.
+- Verwende fachliche Datentypen statt technischer, also zum Beispiel Kennung, Name, Titel, Studiengang, Raum, Datum, Uhrzeit, Zeitpunkt oder Text statt String, int, Date oder Time.
+- Erfinde keine Klassen, Attribute oder Operationen, die nicht in der Beschreibung stehen, und schreib keine Operationen ins Datenmodell.
+- Schreib an beide Enden jeder Assoziation eine Multiplizität, genau nach dem Text: „genau eine“ = 1, „höchstens eine“ = 0..1, „mindestens eine“ und „mehrere“ = 1..*, „beliebig viele“ = 0..*.
+- Wenn Teile mit dem Ganzen gelöscht werden, benutze eine Komposition.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
