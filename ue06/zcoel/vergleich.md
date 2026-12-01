@@ -76,15 +76,21 @@ Der Agent hat nur ergänzt und sonst nichts geändert, im git diff gibt es keine
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
-
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
+| Zeitfenster | im Use-Case „Zeitfenster buchen“ | in Aktionen „Freie Zeitfenster anzeigen“, „Zeitfenster auswählen“ | Klasse „Zeitfenster“ | das ganze Diagramm, aber das Wort selbst kommt nicht vor |
+| Lehrperson | Akteur „Lehrende“ | in Aktion „Lehrperson benachrichtigen“ | Klasse „Lehrperson“ | — |
+| Studierende | Akteur „Studierende“ | Bahn „Studentin“ | Klasse „Studierende“ | — |
+| Sprechstunde | Use-Cases „Sprechstunde anlegen“ und „absagen“ | Aktion „Sprechstunde auswählen“ | Klasse „Sprechstunde“ | Übergang „absagen“ |
+| Buchung | Use-Case „Buchung stornieren“ | Aktion „Buchung eintragen“ | Klasse „Buchung“ | Zustand „gebucht“, Übergänge „buchen“ und „stornieren“ |
+| Warteliste | Use-Case „Auf Warteliste setzen lassen“ | Aktion „Studentin auf die Warteliste setzen“ | — | — |
+| Terminplaner | Systemgrenze | Bahn „Terminplaner“ | — | — |
 
 ### Wo passt es nicht zusammen?
 
-- …
+- Die Namen sind nicht einheitlich: im Use-Case „Lehrende“, sonst „Lehrperson“, und im Aktivitätsdiagramm „Studentin“ statt „Studierende“.
+- Die Warteliste gibt es im Use-Case und im Aktivitätsdiagramm, aber im Klassendiagramm gibt es keinen Ort, wo sie gespeichert wird.
+- Die Zustände frei, gebucht, gesperrt usw. haben im Klassendiagramm keinen Platz, die Klasse Zeitfenster hat gar keine Attribute.
+- Sperren und Freigeben gibt es im Zustandsdiagramm, aber im Use-Case-Diagramm gibt es dafür keinen Use-Case.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 14 in 3 Dateien. Im Zustandsdiagramm kommt das Wort gar nicht vor, obwohl es da nur um das Zeitfenster geht. Das sieht man also beim Umbenennen leicht nicht.
