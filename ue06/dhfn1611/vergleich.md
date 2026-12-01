@@ -31,18 +31,17 @@ Das Diagramm prüft nach dem Anzeigen, ob noch Zeitfenster frei sind. Wenn nicht
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel 0 | 0 |
+| technische statt fachlicher Datentypen |0| 0 |
+| Erfundenes (Attribute, Klassen, Operationen) |0| 0 |
+| fehlende oder abweichende Multiplizitäten | o | 0 |
+| Assoziation statt Komposition | 0 | 0 |
 
 **Was die Regeln behoben haben und was nicht:** …
 
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
+Benutze ausschließlich fachlicher Datentypen und erstelle keine Ids oder Attribute welche nicht explizit genannt werden. Achte auf Multiplizotäten und Assosiatzionen.
 
 - …
 
