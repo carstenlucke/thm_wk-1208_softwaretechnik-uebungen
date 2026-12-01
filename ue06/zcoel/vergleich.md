@@ -15,22 +15,27 @@
 - Das «extend» bei der Warteliste haben wir beide gleich und auch richtig gemacht. Er schreibt die Bedingung aber nur an den Pfeil, ich habe sie als Erweiterungspunkt direkt in „buchen“ geschrieben.
 - Ehrlich gesagt hab ich auch ein paar Sachen vergessen. Bei mir fehlt der Name vom System am Kasten und mein Anmeldedienst ist mit nichts verbunden. Seine Notizen mit dem 15-Minuten-Zeitfenster usw. hatte ich nicht, das sind aber so Zusatzinfos, die man in einem Use-Case-Diagramm nicht unbedingt braucht.
 
+<!-- Schritt 6: was Sie selbst im Text geändert haben und warum. -->
+
 **Meine Korrektur in `usecase.puml`:** Ich habe den Use Case „Mit Hochschulkonto anmelden“ gelöscht und den Anmeldedienst direkt mit den Use Cases verbunden, für die man sich anmelden muss, weil Anmelden kein eigener Use Case ist.
 
-<!-- Schritt 6: was Sie selbst im Text geändert haben und warum. -->
+
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
 <!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
      Sie verbessert? -->
 
-- …
+- Fork und Join haben wir beide gleich. Der Agent hat aber die zwei Bahnen „Studentin“ und „Terminplaner“, die hatte ich nicht.
+- Beim Anmelden hab ich mich an den Folien orientiert und einen Weg „nicht anmelden“ gemacht, der zum Ende führt. Das steht aber gar nicht in der Beschreibung, da meldet sie sich einfach an und es geht weiter. Der Agent hat das richtig mit Verzweigung und Zusammenführung gelöst.
+- „Anliegen eintragen“ hatte ich gar nicht als Aktion.
+- Bei „vergeben“ geht es beim Agenten richtig zurück zu „Freie Zeitfenster anzeigen“. Mein „Buchung beenden“ und „weiteres Vorgehen“ sind erfunden.
+- Am Diagramm vom Agenten musste ich kaum was verbessern. „Buchung abgeschlossen“ als eigene Aktion bräuchte es eigentlich nicht, das ist ja einfach das Ende.
 
 **Die Änderung um die Warteliste:** …
 
 <!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
      Verzweigung richtig eingefügt? -->
-
 ## Aufgabe 3 — Klassendiagramm
 
 <!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
