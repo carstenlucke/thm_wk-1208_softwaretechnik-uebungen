@@ -18,12 +18,11 @@
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-- Der Agent nutzt nach der Anmeldung zwei Gateways verwendet. Ich habe beide in einem Gateway zusammengeführt.
+- Ich konnte keiner Fehler entdecken. Der Agent hat nahc der Anmeldung ein weiteres Gateway hinzugefügt, das ich vergessen habe.
 
 **Die Änderung um die Warteliste:** …
 
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+Ja der Agenthat nur das ergänzt, was beschrieben war. Auffällig ist nur, dass der Prozess nachdem ein Student auf der Warteliste steht, beendet wird. Der Termin kann dadurch nie als gebucht angezeigt werden.
 
 ## Aufgabe 3 — Klassendiagramm
 
