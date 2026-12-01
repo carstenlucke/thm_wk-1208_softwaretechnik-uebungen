@@ -1,21 +1,14 @@
 # Von Hand und mit dem Agenten — Terminplaner für die THM
 
-<!-- Aufgaben 1 bis 4 des Übungsblatts und „Vor der nächsten Vorlesung“.
-     Ersetzen Sie jedes „…“ durch Ihre Angabe und fügen Sie so viele
-     Zeilen hinzu, wie Sie benötigen. Löschen Sie die Kommentare, sobald
-     Sie fertig sind. -->
+
 
 ## Aufgabe 1 — Use-Case-Diagramm
 
-<!-- Schritt 5: Was hat der Agent anders gemacht als Sie? Achten Sie auf
-     Erfundenes und Fehlendes, Use-Case oder Schritt, «include» und
-     «extend», den Anmeldedienst. -->
 
 - Auf den ersten Blick sieht das Diagramm vom Agenten echt ordentlicher aus als meins, aber wenn man genauer hinschaut, hat er sich einen Use Case ausgedacht, nämlich „Mit Hochschulkonto anmelden“. Das ist aber eigentlich kein Use Case, sondern nur ein Schritt, den man vorm Buchen, Anlegen usw. machen muss. Dadurch zeigen bei ihm auch alle «include»-Pfeile auf Anmelden. Bei mir zeigen die auf „Betroffene benachrichtigen“, so wie es auch in der Beschreibung steht. Der Agent hat Benachrichtigen nur als Notiz drin.
 - Das «extend» bei der Warteliste haben wir beide gleich und auch richtig gemacht. Er schreibt die Bedingung aber nur an den Pfeil, ich habe sie als Erweiterungspunkt direkt in „buchen“ geschrieben.
 - Ehrlich gesagt hab ich auch ein paar Sachen vergessen. Bei mir fehlt der Name vom System am Kasten und mein Anmeldedienst ist mit nichts verbunden. Seine Notizen mit dem 15-Minuten-Zeitfenster usw. hatte ich nicht, das sind aber so Zusatzinfos, die man in einem Use-Case-Diagramm nicht unbedingt braucht.
 
-<!-- Schritt 6: was Sie selbst im Text geändert haben und warum. -->
 
 **Meine Korrektur in `usecase.puml`:** Ich habe den Use Case „Mit Hochschulkonto anmelden“ gelöscht und den Anmeldedienst direkt mit den Use Cases verbunden, für die man sich anmelden muss, weil Anmelden kein eigener Use Case ist.
 
@@ -23,18 +16,14 @@
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
 
 - Fork und Join haben wir beide gleich. Der Agent hat aber die zwei Bahnen „Studentin“ und „Terminplaner“, die hatte ich nicht.
 - Beim Anmelden hab ich mich an den Folien orientiert und einen Weg „nicht anmelden“ gemacht, der zum Ende führt. Das steht aber gar nicht in der Beschreibung, da meldet sie sich einfach an und es geht weiter. Der Agent hat das richtig mit Verzweigung und Zusammenführung gelöst.
 - „Anliegen eintragen“ hatte ich gar nicht als Aktion.
 - Bei „vergeben“ geht es beim Agenten richtig zurück zu „Freie Zeitfenster anzeigen“. Mein „Buchung beenden“ und „weiteres Vorgehen“ sind erfunden.
-- Am Diagramm vom Agenten musste ich kaum was verbessern. „Buchung abgeschlossen“ als eigene Aktion bräuchte es eigentlich nicht, das ist ja einfach das Ende.
+- Am Diagramm vom Agenten hab ich nichts geändert. „Buchung abgeschlossen“ als eigene Aktion bräuchte es eigentlich nicht, das ist ja einfach das Ende.
 
-**Die Änderung um die Warteliste:** …
-
-Der Agent hat nur ergänzt und sonst nichts geändert, im git diff gibt es keine gelöschten Zeilen. Die neue Verzweigung kommt richtig direkt nach „Freie Zeitfenster anzeigen“ und der Weg über die Warteliste endet mit einem Endknoten. Was passiert, wenn sie die Warteliste ablehnt, stand nicht im Auftrag, da hat der Agent den Ablauf einfach auch enden lassen.
+**Die Änderung um die Warteliste:** Der Agent hat nur ergänzt und sonst nichts geändert, im git diff gibt es keine gelöschten Zeilen. Die neue Verzweigung kommt richtig direkt nach „Freie Zeitfenster anzeigen“ und der Weg über die Warteliste endet mit einem Endknoten. Was passiert, wenn sie die Warteliste ablehnt, stand nicht im Auftrag, da hat der Agent den Ablauf einfach auch enden lassen.
 
 ## Aufgabe 3 — Klassendiagramm
 
@@ -58,8 +47,6 @@ Der Agent hat nur ergänzt und sonst nichts geändert, im git diff gibt es keine
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
@@ -68,9 +55,10 @@ Der Agent hat nur ergänzt und sonst nichts geändert, im git diff gibt es keine
 | gebucht → wahrgenommen ohne Auslöser | berechtigt | Auch hier fehlte „Beginn erreicht“. |
 | Keine Endknoten | berechtigt | Abgesagt, wahrgenommen und verfallen ändern sich nicht mehr, also gehören sie an einen Endknoten. |
 | „anlegen“ am Pfeil vom Startknoten | berechtigt | Der Pfeil vom Startknoten darf in UML keinen Auslöser haben. |
+
 ## Ein System, vier Sichten
 
-<!-- Vor der nächsten Vorlesung. -->
+
 
 ### Was kommt mehrfach vor?
 
