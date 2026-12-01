@@ -31,11 +31,11 @@ Ja der Agenthat nur das ergänzt, was beschrieben war. Auffällig ist nur, dass 
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | 0 | … |
-| technische statt fachlicher Datentypen | 8 | … |
-| Erfundenes (Attribute, Klassen, Operationen) | 0 | … |
-| fehlende oder abweichende Multiplizitäten | 1 | … |
-| Assoziation statt Komposition | 0 | … |
+| künstliche Schlüssel | 0 | 0 |
+| technische statt fachlicher Datentypen | 8 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | 0 |
+| fehlende oder abweichende Multiplizitäten | 1 | 0 |
+| Assoziation statt Komposition | 0 | 0 |
 
 **Was die Regeln behoben haben und was nicht:** …
 
@@ -56,12 +56,12 @@ Ja der Agenthat nur das ergänzt, was beschrieben war. Auffällig ist nur, dass 
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
+- Multiplizität von Lehrende zu Skereteriat angepasst: Stimmt jetzt so, da mind jeder Lehrende betreut wird.
+- tehnische Typen mit den fachlichen Bezeichnungen angepasst: Stimmt so
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| / | / | Der Agent hat die Regeln direkt befolgt und korrekt angewendet |
 
 ## Ein System, vier Sichten
 
