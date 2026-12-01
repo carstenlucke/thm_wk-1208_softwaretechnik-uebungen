@@ -40,13 +40,13 @@ Der Agent hat nur ergänzt und sonst nichts geändert, im git diff gibt es keine
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | 0 | … |
-| technische statt fachlicher Datentypen | 12 | … |
-| Erfundenes (Attribute, Klassen, Operationen) | 0 | … |
-| fehlende oder abweichende Multiplizitäten | 1 | … |
-| Assoziation statt Komposition | 0 | … |
+| künstliche Schlüssel | 0 | 0 |
+| technische statt fachlicher Datentypen | 12 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | 0 |
+| fehlende oder abweichende Multiplizitäten | 1 | 0 |
+| Assoziation statt Komposition | 0 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:** Die Regeln haben alle Verstöße behoben, vor allem die technischen Datentypen wie String und Date, die jetzt fachlich sind, und die falsche Multiplizität beim Sekretariat. Was geblieben ist, sind die „+“ vor den Attributen, die braucht man im Datenmodell eigentlich nicht, aber dazu hatte ich keine Regel geschrieben.
 
 ### Meine Regeln für Datenmodelle
 
@@ -63,8 +63,11 @@ Der Agent hat nur ergänzt und sonst nichts geändert, im git diff gibt es keine
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
-
+| Übergang gesperrt → verfallen fehlt | berechtigt | In der Beschreibung steht, dass auch ein gesperrtes Zeitfenster verfällt, den Pfeil hatte ich vergessen. |
+| frei → verfallen ohne Auslöser | berechtigt | Das Ereignis „Beginn erreicht“ fehlte am Pfeil. |
+| gebucht → wahrgenommen ohne Auslöser | berechtigt | Auch hier fehlte „Beginn erreicht“. |
+| Keine Endknoten | berechtigt | Abgesagt, wahrgenommen und verfallen ändern sich nicht mehr, also gehören sie an einen Endknoten. |
+| „anlegen“ am Pfeil vom Startknoten | berechtigt | Der Pfeil vom Startknoten darf in UML keinen Auslöser haben. |
 ## Ein System, vier Sichten
 
 <!-- Vor der nächsten Vorlesung. -->
