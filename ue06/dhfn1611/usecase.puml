@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+
+actor Lehrende
+actor Studierende
+actor Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as UC_Anlegen
+  usecase "Sprechstunde in\n15-Minuten-Zeitfenster aufteilen" as UC_Aufteilen
+  usecase "Freies Zeitfenster buchen" as UC_Buchen
+  usecase "Auf Warteliste setzen" as UC_Warteliste
+  usecase "Buchung stornieren" as UC_Stornieren
+  usecase "Lehrperson benachrichtigen" as UC_BenachrichtigenLP
+  usecase "Sprechstunde absagen" as UC_Absagen
+  usecase "Gebuchte Studierende\nbenachrichtigen" as UC_BenachrichtigenStud
+  usecase "Buchung als iCal-Datei\nherunterladen" as UC_iCal
+  usecase "Mit Hochschulkonto anmelden" as UC_Anmelden
+  usecase "beinhaltet Datum,Ort,Beginn,Ende" as UC_Inhalt
+}
+
+Lehrende -- UC_Anlegen
+Lehrende -- UC_Absagen
+Lehrende -- UC_BenachrichtigenLP
+Studierende -- UC_Buchen
+Studierende -- UC_Warteliste
+Studierende -- UC_Stornieren
+Studierende -- UC_iCal
+Sekretariat -- UC_Anlegen
+Anmeldedienst -- UC_Anmelden
+
+UC_Anlegen ..> UC_Aufteilen : <<include>>
+UC_Anlegen ..> UC_Anmelden : <<include>>
+UC_Buchen ..> UC_Anmelden : <<include>>
+UC_Stornieren ..> UC_Anmelden : <<include>>
+UC_Absagen ..> UC_Anmelden : <<include>>
+UC_Warteliste ..> UC_Buchen : <<extend>>\n(Sprechstunde ausgebucht)
+UC_Stornieren ..> UC_BenachrichtigenLP : <<include>>
+UC_Absagen ..> UC_BenachrichtigenStud : <<include>>
+UC_Anlegen ..> UC_Inhalt : <<include>>
+note right of Sekretariat
+  Legt Sprechstunden für die
+  Lehrenden an, die es betreut.
+end note
+
+@enduml
