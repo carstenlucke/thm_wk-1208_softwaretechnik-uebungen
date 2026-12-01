@@ -20,10 +20,9 @@ Außer andere Beschriftungen und anderen Design, wurde die gleiche modellierung 
 
 - …
 
-**Die Änderung um die Warteliste:** …
+**Die Änderung um die Warteliste:** D
 
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+Das Diagramm prüft nach dem Anzeigen, ob noch Zeitfenster frei sind. Wenn nicht, bietet der Terminplaner der Studentin die Warteliste an. Nimmt sie das Angebot an, wird sie eingetragen und der Ablauf endet. Die übrigen Buchungsschritte bleiben unverändert.
 
 ## Aufgabe 3 — Klassendiagramm
 
