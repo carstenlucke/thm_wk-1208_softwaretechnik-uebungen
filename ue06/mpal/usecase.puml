@@ -1,0 +1,60 @@
+@startuml
+' Use-Case-Diagramm für den Terminplaner
+' Grundlage: Beschreibung 1 in ue06/fall.md
+
+left to right direction
+
+skinparam usecaseFontSize 12
+skinparam actorFontSize 12
+skinparam rectangleFontSize 13
+skinparam noteFontSize 11
+
+actor "Lehrende(r)" as DOZ
+actor "Studierende(r)" as STU
+actor "Sekretariat" as SEK
+actor "Anmeldedienst des\nRechenzentrums" as AD <<system>>
+
+rectangle "Terminplaner" {
+
+  usecase "Sprechstunde anlegen\n(Datum, Beginn, Ende, Ort)" as UC_ANL
+  usecase "Mit Hochschulkonto\nanmelden" as UC_LOGIN
+  usecase "Anmeldung prüfen" as UC_CHECK
+  usecase "Zeitfenster buchen \n extension points: \n wenn Zeitfenster augebucht" as UC_BUCH
+  usecase "Auf Warteliste setzen" as UC_WART
+  usecase "Buchung stornieren" as UC_STO
+  usecase "Sprechstunde absagen" as UC_ABS
+  usecase "Gebuchte Personen\nbenachrichtigen" as UC_INFO
+  usecase "Lehrperson benachrichtigen" as UC_DOZI
+  usecase "Buchung als iCal-Datei\nherunterladen" as UC_ICAL
+
+  note right of UC_ANL
+    Beim Anlegen teilt der Terminplaner
+    die Sprechstunde automatisch in
+    Zeitfenster zu 15 Minuten.
+  end note
+}
+
+' Akteure und ihre Use Cases
+DOZ -- UC_ANL
+SEK -- UC_ANL
+DOZ -- UC_ABS
+STU -- UC_BUCH
+STU -- UC_STO
+STU -- UC_ICAL
+AD -- UC_CHECK
+
+' Vor jeder dieser Tätigkeiten ist eine Anmeldung nötig
+UC_ANL ..> UC_LOGIN : <<include>>
+UC_BUCH ..> UC_LOGIN : <<include>>
+UC_STO ..> UC_LOGIN : <<include>>
+UC_ABS ..> UC_LOGIN : <<include>>
+UC_LOGIN ..> UC_CHECK : <<include>>
+
+' Warteliste als Sonderfall des Buchens
+UC_WART ..> UC_BUCH : <<extend>>
+
+' Benachrichtigungen
+UC_ABS ..> UC_INFO : <<include>>
+UC_STO ..> UC_DOZI : <<include>>
+
+@enduml
