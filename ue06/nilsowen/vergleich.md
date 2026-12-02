@@ -87,23 +87,30 @@
 | stornieren ohne Bedingung | berechtigt | Geht nur bis zwei Stunden vor Beginn, also [bis 2 Std. vor Beginn] ergänzt. |
 | Endzustand fehlt | berechtigt | Abgesagt, wahrgenommen, verfallen ändern sich nicht mehr, also Pfeil zu [*]. |
 
-## Ein System, vier Sichten
-
-<!-- Vor der nächsten Vorlesung. -->
+### Ein System, vier Sichten
 
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
-
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
+| Zeitfenster | im Use-Case „Zeitfenster buchen“ | in Aktionen wie „Freies Zeitfenster auswählen“ | Klasse Zeitfenster | das ganze Diagramm sind die Zustände eines Zeitfensters |
+| Lehrperson | Akteur „Lehrende“ | nur in der Aktion „Lehrperson benachrichtigen“ | Klasse Lehrperson | — |
+| Studierende | Akteur „Studierende“ | Bahn „Studentin“ | Klasse Studierende | — |
+| Sprechstunde | Use-Cases „Sprechstunde anlegen/absagen“ | Aktion „Sprechstunde auswählen“ | Klasse Sprechstunde | Ereignis „Sprechstunde absagen“ |
+| Buchung | Use-Cases „Zeitfenster buchen“, „Buchung stornieren“ | Aktion „Buchung eintragen“ | Klasse Buchung | Zustand „gebucht“ |
+| Anmeldung | Use-Case „Mit Hochschulkonto anmelden“, Akteur Anmeldedienst | Aktion „Mit Hochschulkonto anmelden“ | — (nur Kennung bei Person) | — |
+| Warteliste | Use-Case „Auf Warteliste setzen lassen“ | Aktion „Studentin auf die Warteliste setzen“ | — | — |
 
 ### Wo passt es nicht zusammen?
 
-- …
+- Gleiche Sachen heißen überall anders: Lehrende vs. Lehrperson, Studierende vs. Studentin.
+- Die Warteliste gibt es im Use-Case- und Aktivitätsdiagramm, aber im Klassendiagramm nicht. Wo wird die dann gespeichert?
+- Das Zeitfenster hat im Zustandsdiagramm Zustände (frei, gebucht, gesperrt …), aber im Klassendiagramm kein Attribut dafür.
+- Sperren und Freigeben gibt’s im Zustandsdiagramm, aber keinen Use-Case dafür.
+- Das Hochschulkonto ist im Use-Case-Diagramm wichtig, im Klassendiagramm aber keine eigene Klasse.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 15 in 4 Dateien
+
+Im Zustandsdiagramm steht das Wort gar nicht, obwohl’s komplett ums Zeitfenster geht. Würde man beim Umbenennen leicht vergessen.
