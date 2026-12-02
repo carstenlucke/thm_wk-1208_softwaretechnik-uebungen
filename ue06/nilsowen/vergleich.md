@@ -25,9 +25,12 @@
 <!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
      Sie verbessert? -->
 
-- …
+- Zusammenführungen nach den Rauten waren beim Agenten ok, die Gabelung für „zugleich“ auch.
+- Rückweg war falsch: Der Agent hat zweimal dasselbe geprüft („frei?“ und „vergeben?“) und statt zurückzuspringen eine doppelte Aktion „erneut anzeigen“ erfunden. Hab ich selbst korrigiert, jetzt geht [nein] zurück zu „Freie Zeitfenster anzeigen“.
+- „Buchung abgeschlossen“ war als eigene Aktion drin, ist aber eigentlich nur das Ende. Hab ich rausgenommen.
+- Verzweigungen waren als Sechseck mit der Frage drin gezeichnet statt als Raute mit [ja]/[nein] an den Pfeilen, und bei „angemeldet?“ fehlte [ja] ganz. Hab ich angepasst.
 
-**Die Änderung um die Warteliste:** …
+**Die Änderung um die Warteliste:** Laut git diff hat der Agent nur Zeilen hinzugefügt und nichts anderes geändert, passt also. Der Warteliste-Weg endet richtig in einem Endknoten. Bei „Warteliste annehmen?“ fehlt aber die Beschriftung [nein], und die neue Raute heißt genauso wie die spätere Prüfung („Zeitfenster frei?“), obwohl was anderes gemeint ist. Ist etwas verwirrend.
 
 <!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
      Verzweigung richtig eingefügt? -->
