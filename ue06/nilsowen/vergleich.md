@@ -69,7 +69,23 @@
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Zustand gesperrt fehlt | berechtigt | Steht drin: Lehrende können sperren und freigeben. |
+| Zustand abgesagt fehlt | berechtigt | Steht drin: „das Zeitfenster ist dann abgesagt“. |
+| Zustand wahrgenommen fehlt | berechtigt | Steht drin, gebuchtes Zeitfenster bei Beginn. |
+| Zustand verfallen fehlt | berechtigt | Steht drin, freies oder gesperrtes bei Beginn. |
+| frei → gesperrt : sperren fehlt | berechtigt | Steht so im Text. |
+| gesperrt → frei : freigeben fehlt | berechtigt | Steht so im Text. |
+| frei → abgesagt fehlt | berechtigt | Absagen geht aus frei, gebucht und gesperrt. Hab ich mit Oberzustand „angeboten“ gelöst, ein Pfeil statt drei. |
+| gebucht → abgesagt fehlt | berechtigt | Wie oben, über „angeboten“ gelöst. |
+| gesperrt → abgesagt fehlt | berechtigt | Wie oben, über „angeboten“ gelöst. |
+| gebucht → wahrgenommen fehlt | berechtigt | Steht so im Text. |
+| frei → verfallen fehlt | berechtigt | Steht so im Text. |
+| gesperrt → verfallen fehlt | berechtigt | Steht so im Text. |
+| Lehrende als Ausgangszustand falsch | berechtigt | Lehrende sind die Person, die absagt, kein Zustand vom Zeitfenster. |
+| Lehrende ist kein gültiger Zustand | berechtigt | Gleicher Fehler wie oben, hab Personen und Zustände verwechselt. |
+| absagen führt zu Frei statt abgesagt | berechtigt | Laut Text ist es danach abgesagt, nicht frei. |
+| stornieren ohne Bedingung | berechtigt | Geht nur bis zwei Stunden vor Beginn, also [bis 2 Std. vor Beginn] ergänzt. |
+| Endzustand fehlt | berechtigt | Abgesagt, wahrgenommen, verfallen ändern sich nicht mehr, also Pfeil zu [*]. |
 
 ## Ein System, vier Sichten
 
