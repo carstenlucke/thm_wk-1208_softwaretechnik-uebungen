@@ -42,20 +42,25 @@
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | 0 |
+| technische statt fachlicher Datentypen | 0 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 2 | 0 |
+| fehlende oder abweichende Multiplizitäten | 0 | 0 |
+| Assoziation statt Komposition | 0 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:** Der Agent war schon ohne Regeln ziemlich gut. Einziges Problem: + vor allen Attributen und <<abstract>> bei Person, beides steht nicht im Text und ist eher Programmierung. Mit den Regeln war beides weg, sonst hat sich nichts geändert. Er hat alle Regeln befolgt. Was beide Male gleich ist: Das Hochschulkonto ist keine eigene Klasse, Kennung und Name stehen direkt bei Person.
 
 ### Meine Regeln für Datenmodelle
 
 <!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
      Abschnitt in Schritt 6. -->
 
-- …
+- Verwende fachliche Datentypen wie Kennung, Uhrzeit oder Raum, keine technischen wie string, int, date oder SQL-Typen.
+- Nimm nur Dinge auf, die im Text stehen, auch wenn sie eine gute Ergänzung wären. Keine Operationen.
+- Verwende keine künstlichen Schlüssel wie id.
+- Jede Assoziation bekommt an beiden Enden die richtige Multiplizität aus dem Text.
+- Wenn Teile mit dem Ganzen gelöscht werden, verwende eine Komposition statt einer einfachen Assoziation.
+- Schreibe keine Programmier-Details: keine Sichtbarkeiten wie + oder -, kein <<abstract>>, wenn es nicht im Text steht.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
