@@ -34,6 +34,8 @@ UC_Absagen ..> UC_Anmelden : <<include>>
 
 ' Die Warteliste erweitert das Buchen nur fuer den Fall einer ausgebuchten Sprechstunde.
 UC_Warteliste .> UC_Buchen : <<extend>>\n(Sprechstunde ausgebucht)
+UC_Ical .> UC_Buchen : <<extend>>\n(optional)
+UC_Ical .> UC_Anlegen : <<extend>>\n(optional)
 
 ' Der Anmeldedienst prueft, ob die Anmeldung gilt.
 UC_Anmelden -- Anmeldedienst

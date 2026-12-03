@@ -1,10 +1,5 @@
 # Von Hand und mit dem Agenten — Terminplaner für die THM
 
-<!-- Aufgaben 1 bis 4 des Übungsblatts und „Vor der nächsten Vorlesung“.
-     Ersetzen Sie jedes „…“ durch Ihre Angabe und fügen Sie so viele
-     Zeilen hinzu, wie Sie benötigen. Löschen Sie die Kommentare, sobald
-     Sie fertig sind. -->
-
 ## Aufgabe 1 — Use-Case-Diagramm
 
 - Per se gibt wird im Text nicht vorgeschrieben, dass es einen Akteur "Anmeldedienst" gibt. Logisch gesehen steckt ja aber eine Person dahinter.
@@ -28,34 +23,27 @@
 
 ## Aufgabe 3 — Klassendiagramm
 
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
-
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | - |
+| technische statt fachlicher Datentypen | 0 | - |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | - |
+| fehlende oder abweichende Multiplizitäten | 0 | - |
+| Assoziation statt Komposition | 0 | - |
 
 **Was die Regeln behoben haben und was nicht:** …
 
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
-
-- …
+- Überflüssig, da keine Fehler gefunden und dem vorgegebenen Text entsprechend. Meine Skizze enthält mehr Fehler...
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
-
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Zustand "angelegt" ist erfunden | legitim | Wie viele Informationen man aus einem Satz liest, ist vom Leser abhängig. Die Beschreibung ist nicht genau genug. |
+| [BEGINN] als Ereignis, nicht als Bedingung | legitim | Zeitereignisse sollte man anders notieren. |
+| [>2h vor BEGINN] kein boolescher Ausdruck | legitim | Tatsache |
 
 ## Ein System, vier Sichten
 
