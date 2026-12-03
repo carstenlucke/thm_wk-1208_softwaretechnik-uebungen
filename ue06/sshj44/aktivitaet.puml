@@ -1,0 +1,34 @@
+@startuml aktivitaet-buchung
+' Aktivitaetsdiagramm des Terminplaners nach Beschreibung 2 in fall.md.
+skinparam shadowing false
+
+|Studentin|
+start
+:Sprechstunde auswählen;
+if (bereits angemeldet?) then (ja)
+else (nein)
+  :Mit dem Hochschulkonto anmelden;
+endif
+
+|Terminplaner|
+repeat
+  :Freie Zeitfenster anzeigen;
+  |Studentin|
+  :Zeitfenster auswählen;
+  :Anliegen eintragen;
+  |Terminplaner|
+  :Prüfen, ob das Zeitfenster noch frei ist;
+repeat while (Zeitfenster vergeben?) is (ja) not (nein)
+:Buchung eintragen;
+
+' Nach dem Eintragen laufen drei Schritte gleichzeitig.
+fork
+  :Bestätigung mit iCal-Datei\nan die Studentin senden;
+fork again
+  :Lehrperson benachrichtigen;
+fork again
+  :Zeitfenster als gebucht vermerken;
+end fork
+:Buchung abgeschlossen;
+stop
+@enduml
