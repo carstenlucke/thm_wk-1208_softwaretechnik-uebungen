@@ -1,0 +1,88 @@
+@startuml usecase-terminplaner
+' Use-Case-Diagramm des Terminplaners zu Beschreibung 1 aus ue06/fall.md
+' ("Was der Terminplaner leistet").
+
+title Terminplaner der THM — Use-Case-Diagramm (Beschreibung 1)
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+' --- Akteure ---
+actor "Studierende" as Stud
+actor "Lehrende" as Lehr
+actor "Sekretariat" as Sekr
+
+' Der Anmeldedienst gehört nicht zum Terminplaner, sondern zum
+' Rechenzentrum; er ist deshalb ein sekundärer Akteur.
+actor "Anmeldedienst des\nRechenzentrums" as RZ
+
+rectangle "Terminplaner" {
+
+  ' "Eine Sprechstunde legen sie mit Datum, Beginn, Ende und Ort an;
+  '  der Terminplaner teilt sie dabei in Zeitfenster zu 15 Minuten."
+  usecase "Sprechstunde anlegen" as UC_Anlegen
+  usecase "Zeitfenster buchen" as UC_Buchen
+  usecase "Buchung stornieren" as UC_Stornieren
+  usecase "Sprechstunde absagen" as UC_Absagen
+
+  ' "Ist eine Sprechstunde ausgebucht, können sie sich beim Buchen
+  '  auf eine Warteliste setzen lassen."
+  usecase "Auf Warteliste setzen" as UC_Warteliste
+
+  ' "Jede Buchung lässt sich als iCal-Datei herunterladen."
+  usecase "Buchung als iCal-Datei\nherunterladen" as UC_ICal
+
+  ' "Wer bucht, storniert, anlegt oder absagt, meldet sich zuvor mit
+  '  dem Hochschulkonto an; ob die Anmeldung gilt, prüft der
+  '  Anmeldedienst des Rechenzentrums."
+  usecase "Anmelden" as UC_Anmelden
+  usecase "Anmeldung prüfen" as UC_Pruefen
+
+  ' "der Terminplaner benachrichtigt dann alle, die ein Zeitfenster
+  '  gebucht haben" bzw. "benachrichtigt er die Lehrperson".
+  usecase "Gebuchte\nbenachrichtigen" as UC_Benachrichtigen
+  usecase "Lehrperson\nbenachrichtigen" as UC_LehrInfo
+
+  note right of UC_Anlegen
+    Mit Datum, Beginn, Ende und Ort;
+    der Terminplaner teilt die
+    Sprechstunde in Zeitfenster
+    zu 15 Minuten.
+  end note
+
+  note HyperlinkUnderline of UC_Warteliste
+    Wird angeboten, wenn eine
+    Sprechstunde ausgebucht ist.
+  end note
+
+}
+
+' --- primäre Akteure ---
+Stud -- UC_Buchen
+Stud -- UC_Stornieren
+Stud -- UC_ICal
+
+Lehr -- UC_Anlegen
+Lehr -- UC_Absagen
+
+' "Sekretariate legen Sprechstunden für die Lehrenden an."
+Sekr -- UC_Anlegen
+
+' --- sekundärer Akteur ---
+RZ -- UC_Pruefen
+
+' --- Beziehungen zwischen den Use Cases ---
+UC_Buchen     ..> UC_Anmelden : <<include>>
+UC_Stornieren ..> UC_Anmelden : <<include>>
+UC_Anlegen    ..> UC_Anmelden : <<include>>
+UC_Absagen    ..> UC_Anmelden : <<include>>
+
+UC_Anmelden ..> UC_Pruefen : <<include>>
+
+UC_Warteliste ..> UC_Buchen : <<extend>>
+
+UC_Absagen ..> UC_Benachrichtigen : <<include>>
+UC_Stornieren ..> UC_LehrInfo : <<include>>
+
+@enduml
