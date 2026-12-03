@@ -47,21 +47,21 @@
 
 ## Ein System, vier Sichten
 
-<!-- Vor der nächsten Vorlesung. -->
-
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Buchung | Use-Case | ganzes Diagramm | Klasse, Assoziation | Zustandsübergang |
+| Studi | Akteur | Teil einer Partition | Klasse | Zustandsübergänge |
+| Angebot | Use-Case | fehlt (wenn dann Aktivität) | Assoziation | Startzustand |
 
 <!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
      vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
 
 ### Wo passt es nicht zusammen?
 
-- …
+- Benachrichtigung beim eintragen einer Buchung an die Lehrkraft wird im Aktivitätsdiagramm dargestellt und scheint sinnvoll. In keinem anderen Diagrammen ist dies zu erkennen.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 7 oder 8 in allen Dateien (je nach dem, wie der Zustandsdiagramm benannt wird.)
