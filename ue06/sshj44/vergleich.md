@@ -18,15 +18,13 @@
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
-
-- …
+- Alles sauber.
+- Partitionen werden in den Vorlesungsfolien nicht erklärt.
 
 **Die Änderung um die Warteliste:** …
 
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+- Ebenfalls sauber gelöst.
+- Der Mangel am Prompt wurde ebenfalls berücksichtigt: Was soll passieren, wenn die Warteliste abgelehnt wird? Logischerweise wird in diesem Fall ein neuer Termin vorgeschlagen. Im Prompt steht aber nichts darüber und der Agent hat die Lücke befriedigend gefüllt.
 
 ## Aufgabe 3 — Klassendiagramm
 
