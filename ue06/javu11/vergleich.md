@@ -26,8 +26,6 @@ Ja der Agenthat nur das ergänzt, was beschrieben war. Auffällig ist nur, dass 
 
 ## Aufgabe 3 — Klassendiagramm
 
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
@@ -38,8 +36,8 @@ Ja der Agenthat nur das ergänzt, was beschrieben war. Auffällig ist nur, dass 
 | Assoziation statt Komposition | 0 | 0 |
 
 **Was die Regeln behoben haben und was nicht:** …
-
-### Meine Regeln für Datenmodelle
+- Multiplizität von Lehrende zu Skereteriat angepasst: Stimmt jetzt so, da mind jeder Lehrende betreut wird.
+- tehnische Typen mit den fachlichen Bezeichnungen angepasst: Stimmt so
 
 ### Meine Regeln für Datenmodelle
 
@@ -56,30 +54,35 @@ Ja der Agenthat nur das ergänzt, was beschrieben war. Auffällig ist nur, dass 
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-- Multiplizität von Lehrende zu Skereteriat angepasst: Stimmt jetzt so, da mind jeder Lehrende betreut wird.
-- tehnische Typen mit den fachlichen Bezeichnungen angepasst: Stimmt so
-
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| / | / | Der Agent hat die Regeln direkt befolgt und korrekt angewendet |
+| Guard am Übergang gebucht -> frei : stornieren fehlt | berechtigt | Die Bedingung, dass man nur zwei Stunden vorher buchen kann, hat in der Grafik gefehlt |
+| Übergang gesperrt -> frei mit dem Ereignis freigegeben fehlt| berechtigt | Der Rückweg von gesperrt nach frei hat in der Grafik gefehlt |
+| Übergang gesperrt -> verfallen : Beginn erreicht fehlt | berechtigt | Der Prozessschritt hat in der Grafik gefehlt |
+
 
 ## Ein System, vier Sichten
 
-<!-- Vor der nächsten Vorlesung. -->
 
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Zeitfenster | Use Case | Aktivität | Klasse | System |
+| Lehrperson | Akteur | - | Klasse | - |
+| Schüler | Akteur | Partition | Klasse | - |
+| Buchung | Use Case | Aktivität | Klasse | indirekt als Zustand |
 
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
 
 ### Wo passt es nicht zusammen?
 
-- …
+- Die Lehrperson wird im AKtivitätsdiagramm nicht genannt
+- Das Zustandsdiagramm lässt die Aktuere (Schüler, Lehrende) und das Hochschulkonto weg
+- Das Zeitfenster ist im Zustanddiagramm ein übergeordnetes System und wird im USe Case Diagramm al Teil einzelner USe Cases genannt
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 1 in Zustand
+**Stellen:** 3 in Use Case
+**Stellen:** 3 in Aktivität
+**Stellen:** 1 in Zustandsdiagramm
