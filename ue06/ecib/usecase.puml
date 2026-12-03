@@ -1,0 +1,41 @@
+@startuml
+
+left to right direction
+
+actor "Lehrperson" as lehrperson
+actor "Studierende" as studierende
+actor "Sekretariat" as sekretariat
+actor "Anmeldedienst des Rechenzentrums" as anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as anlegen
+  usecase "Zeitfenster zu 15 Minuten einteilen" as einteilen
+  usecase "Zeitfenster buchen" as buchen
+  usecase "Auf Warteliste setzen" as warteliste
+  usecase "Buchung stornieren" as stornieren
+  usecase "Lehrperson benachrichtigen" as benachrichtigen
+  usecase "Sprechstunde absagen" as absagen
+  usecase "Gebuchte Personen benachrichtigen" as absageinfo
+  usecase "Buchung als iCal-Datei herunterladen" as ical
+  usecase "Mit Hochschulkonto anmelden" as anmelden
+}
+
+lehrperson -- anlegen
+sekretariat -- anlegen
+lehrperson -- absagen
+studierende -- buchen
+studierende -- stornieren
+studierende -- ical
+anmeldedienst -- anmelden
+
+anlegen ..> einteilen : <<include>>
+buchen ..> anmelden : <<include>>
+stornieren ..> anmelden : <<include>>
+anlegen ..> anmelden : <<include>>
+absagen ..> anmelden : <<include>>
+
+warteliste ..> buchen : <<extend>>
+stornieren ..> benachrichtigen : <<include>>
+absagen ..> absageinfo : <<include>>
+
+@enduml

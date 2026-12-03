@@ -11,18 +11,18 @@
      Erfundenes und Fehlendes, Use-Case oder Schritt, «include» und
      «extend», den Anmeldedienst. -->
 
-- …
-
+- Meine Zeichnung hat vier Akteure: Student, Lehrer, Sekretariat und Anmeldedienst. Der Agent hat auch diese vier Akteure benutzt, aber andere Bezeichnungen dafür genommen.
+- Ich habe „Zeitfenster buchen“ geschrieben und der Agent hatte zuerst „Sprechstunde buchen“ geschrieben. Das habe ich geändert, weil man laut Beschreibung ein Zeitfenster bucht und nicht die ganze Sprechstunde.
+- Der Agent hat auch das Einteilen der Sprechstunde in 15-Minuten-Zeitfenster als eigenen Punkt dargestellt.
+- Außerdem hat er die Benachrichtigungen bei einer Stornierung und bei einer Absage getrennt dargestellt.
+- Die Warteliste, den iCal-Download und die Anmeldung mit dem Hochschulkonto sind in beiden Diagrammen vorhanden.
 **Meine Korrektur in `usecase.puml`:** …
 
 <!-- Schritt 6: was Sie selbst im Text geändert haben und warum. -->
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
-
-- …
+- In der ersten Version des Agenten waren einige Abläufe doppelt vorhanden. Außerdem wurden unterschiedliche Schreibweisen für die Swimlanes vermischt. Dadurch gab es doppelte Startpunkte und doppelte Aktivitäten. In der überarbeiteten Version wurden diese Fehler beseitigt. Die Swimlanes wurden einheitlich dargestellt und die parallelen Aktionen mit Fork und Join verbunden.
 
 **Die Änderung um die Warteliste:** …
 
