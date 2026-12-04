@@ -33,7 +33,7 @@
 
 Der Agent hat schon ohne Regeln ein gutes Klassendiagramm erstellt. Durch Regel 4 wurde die Multiplizität bei „mehrere Lehrende“ korrigiert, da dort genauer festgelegt wurde, wie „mehrere“ zu verstehen ist. Wie viele Buchungen eine Studentin haben kann, steht nicht eindeutig in der Beschreibung. Das konnten auch die Regeln nicht klären. Insgesamt haben die Regeln nur wenig verändert, da vieles vorher schon richtig war.
 
-#### Meine Regeln für Datenmodelle
+### Meine Regeln für Datenmodelle
 
 - Verwende nur Schlüssel und Attribute, die in der Beschreibung genannt werden.
 - Verwende fachliche Datentypen wie `Datum`, `Uhrzeit` oder `Name` statt technischer wie `String`, `int` oder `DateTime`.
@@ -48,6 +48,7 @@ Der Agent hat schon ohne Regeln ein gutes Klassendiagramm erstellt. Durch Regel 
 |---|---|---|
 | `at(Beginn)` ist keine UML-Notation für Zeitereignisse (Zeilen 20–22) | berechtigt | `at(…)` gibt es weder in der UML noch in den Folien zu V04; dort werden Übergänge mit „Ereignis [Bedingung] / Effekt“ beschriftet, daher habe ich es durch „Beginn erreicht“ ersetzt. |
 | Bedingung `[mindestens 2h vor Beginn]` ist umgangssprachlich (Zeile 12) | nicht berechtigt | Auch in den Folien stehen Bedingungen in natürlicher Sprache (z. B. `[Kunde entleihberechtigt]`), und die Bedingung gibt Beschreibung 4 („nur bis zwei Stunden vor Beginn“) korrekt wieder. |
+
 ## Ein System, vier Sichten
 
 
