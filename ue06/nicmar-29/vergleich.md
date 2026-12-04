@@ -38,20 +38,26 @@
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0| 0 |
+| technische statt fachlicher Datentypen | 0 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | 0 |
+| fehlende oder abweichende Multiplizitäten | 0 | 1 |
+| Assoziation statt Komposition | 0 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:** 
+
+da das Diagramm ohne Regeln fast perfekt erstellt wurde, gab es danach nicht viele Änderungen. 
 
 ### Meine Regeln für Datenmodelle
 
 <!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
      Abschnitt in Schritt 6. -->
 
-- …
+- Entitätstypen: Zentrale Begriffe der Anwendung
+- Beziehungstypen: Verknüpfen Entitätstypen mit Kardinalitäten
+- Attribute beschreiben Entitätstypen
+- pro Attribut einen fachlichen Datentyp
+- 
 
 ## Aufgabe 4 — Zustandsdiagramm
 
