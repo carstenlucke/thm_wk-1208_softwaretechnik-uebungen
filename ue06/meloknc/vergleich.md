@@ -33,23 +33,20 @@ Die Warteliste wird angeboten, sobald kein Zeitfenster mehr verfügbar ist, nimm
 
 ## Aufgabe 3 — Klassendiagramm
 
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
+
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel |0 | 0 |
+| technische statt fachlicher Datentypen |12 |0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 |  0|
+| fehlende oder abweichende Multiplizitäten | 0| 0 |
+| Assoziation statt Komposition | 0 | 0 |
 
 **Was die Regeln behoben haben und was nicht:** …
+Die Regel hat die Datentypen der Attribute richtig eingesetzt. Den Rest der Regeln hat der Agent korrekt bearbeitet.
 
 ### Meine Regeln für Datenmodelle
-
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
 
 - Die Attribute einer Klasse besitzen Datentypen. Diese Datentypen müssen technisch sein. Zum Beispiel hat das Attribut Name den Datentyp String.
 
