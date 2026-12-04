@@ -26,7 +26,9 @@ Meine Korrektur in usecase.puml: Ich habe den fehlenden Erweiterungspunkt (`exte
 <!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
      Sie verbessert? -->
 
-- …
+- **Swimlanes & Parallelität:** Beide Diagramme nutzen zwei Swimlanes (`Studentin` und `Terminplaner`). Die drei gleichzeitigen Aktionen am Ende (iCal-Bestätigung senden, Lehrperson benachrichtigen, Zeitfenster als gebucht vermerken) sind im generierten Diagramm korrekt als Gabelung (Fork) und Vereinigung (Join) modelliert.
+- **Verzweigungen & Rückweg:** Jede Verzweigung wird über Merge-Rauten sauber zusammengeführt. Der Rückweg bei „Zeitfenster inzwischen vergeben“ führt richtig zurück zu *„Freie Zeitfenster der Sprechstunde anzeigen“*.
+- **Unterschiede zur Handzeichnung & Bewertung:** In meiner Handzeichnung prüft der `Terminplaner` explizit den Anmeldestatus und hat eine eigene Aktivität *„Erneut freie Zeitfenster anzeigen“* beim Rücksprung. OpenCode prüft die Anmeldung direkt in der Swimlane `Studentin` und nutzt eine `repeat`-Schleife. Da das generierte Diagramm logisch und syntaktisch korrekt ist, musste ich vor der Erweiterung nichts manuell ändern.
 
 **Die Änderung um die Warteliste:** …
 
