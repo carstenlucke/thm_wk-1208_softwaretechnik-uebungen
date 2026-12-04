@@ -1,9 +1,5 @@
 # Von Hand und mit dem Agenten — Terminplaner für die THM
 
-<!-- Aufgaben 1 bis 4 des Übungsblatts und „Vor der nächsten Vorlesung“.
-     Ersetzen Sie jedes „…“ durch Ihre Angabe und fügen Sie so viele
-     Zeilen hinzu, wie Sie benötigen. Löschen Sie die Kommentare, sobald
-     Sie fertig sind. -->
 
 ## Aufgabe 1 — Use-Case-Diagramm
 
@@ -54,21 +50,28 @@ Der Agent hat schon ohne Regeln ein gutes Klassendiagramm erstellt. Durch Regel 
 | Bedingung `[mindestens 2h vor Beginn]` ist umgangssprachlich (Zeile 12) | nicht berechtigt | Auch in den Folien stehen Bedingungen in natürlicher Sprache (z. B. `[Kunde entleihberechtigt]`), und die Bedingung gibt Beschreibung 4 („nur bis zwei Stunden vor Beginn“) korrekt wieder. |
 ## Ein System, vier Sichten
 
-<!-- Vor der nächsten Vorlesung. -->
+
 
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Zeitfenster | im Use-Case-Namen „Zeitfenster buchen“ | in Aktionen („Freie Zeitfenster anzeigen“, „Zeitfenster als gebucht vermerken“) | Klasse „Zeitfenster“ | Gegenstand des ganzen Diagramms, Zustände frei/gebucht/gesperrt … |
+| Lehrperson | Akteur „Lehrende“ | in Aktion „Lehrperson benachrichtigen“ | Klasse „Lehrende“ bzw. „Lehrperson“ | — |
+| Studentin | Akteur „Studierende“ | Bahn „Studentin“ | Klasse „Studierende“ | — |
+| Buchung | Use-Cases „Buchung stornieren“, „Buchung als iCal-Datei herunterladen“ | Aktion „Buchung eintragen“ | Klasse „Buchung“ | nur indirekt als Zustand „Gebucht“ |
+| Sprechstunde | Use-Cases „Sprechstunde anlegen/absagen“ | Aktion „Sprechstunde auswählen“ | Klasse „Sprechstunde“ | Ereignis „Sprechstunde absagen“ |
+| Warteliste | Use-Case „Auf Warteliste setzen“ | Aktionen „Warteliste anbieten“, „auf die Warteliste setzen“ | — | — |
 
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
 
 ### Wo passt es nicht zusammen?
 
-- …
+- In den Diagrammen werden unterschiedliche Namen für dieselben Personen verwendet, zum Beispiel Lehrende und Lehrperson oder Studierende und Studentin.
+- Die Warteliste fehlt im Klassendiagramm. Dadurch ist nicht klar, wo die Personen auf der Warteliste gespeichert werden.
+- Im Klassendiagramm fehlt ein Attribut für den aktuellen Zustand eines Zeitfensters.
+- Das Sperren und Freigeben von Zeitfenstern kommt im Zustandsdiagramm vor, fehlt aber im Use-Case-Diagramm.
+- Das Benachrichtigen wird im Use-Case-Diagramm als eigener Use-Case dargestellt, während es im Aktivitätsdiagramm nur eine Aktion ist.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 25 in 5 Dateien
