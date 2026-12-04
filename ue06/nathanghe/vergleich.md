@@ -50,8 +50,8 @@ Der Agent hat schon ohne Regeln ein gutes Klassendiagramm erstellt. Durch Regel 
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
-
+| `at(Beginn)` ist keine UML-Notation für Zeitereignisse (Zeilen 20–22) | berechtigt | `at(…)` gibt es weder in der UML noch in den Folien zu V04; dort werden Übergänge mit „Ereignis [Bedingung] / Effekt“ beschriftet, daher habe ich es durch „Beginn erreicht“ ersetzt. |
+| Bedingung `[mindestens 2h vor Beginn]` ist umgangssprachlich (Zeile 12) | nicht berechtigt | Auch in den Folien stehen Bedingungen in natürlicher Sprache (z. B. `[Kunde entleihberechtigt]`), und die Bedingung gibt Beschreibung 4 („nur bis zwei Stunden vor Beginn“) korrekt wieder. |
 ## Ein System, vier Sichten
 
 <!-- Vor der nächsten Vorlesung. -->
