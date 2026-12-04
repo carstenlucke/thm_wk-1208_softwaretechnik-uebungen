@@ -19,7 +19,10 @@
 <!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
      Sie verbessert? -->
 
-- …
+- der code hat nach dem Joinen die Buchung nicht abgeschlossen
+  - nach der Änderung wurde eine neue Aktionen nach dem Join eigeführt mit "Buchung abschließen"
+- Bei jeder Verzweigung wurde die Bedingung in der Raute geschrieben und nicht auf den Pfeilen selbst
+  - nach der Änderung stehen die Bedingungen auf den Pfeilen in eckigen Klammern
 
 **Die Änderung um die Warteliste:** …
 
