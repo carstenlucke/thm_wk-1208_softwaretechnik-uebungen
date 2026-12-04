@@ -1,9 +1,5 @@
 # Von Hand und mit dem Agenten — Terminplaner für die THM
 
-<!-- Aufgaben 1 bis 4 des Übungsblatts und „Vor der nächsten Vorlesung“.
-     Ersetzen Sie jedes „…“ durch Ihre Angabe und fügen Sie so viele
-     Zeilen hinzu, wie Sie benötigen. Löschen Sie die Kommentare, sobald
-     Sie fertig sind. -->
 
 ## Aufgabe 1 — Use-Case-Diagramm
 
@@ -12,12 +8,11 @@
 
 **Meine Korrektur in `usecase.puml`:** …
 
-<!-- Schritt 6: was Sie selbst im Text geändert haben und warum. -->
+
 - nach der Korrektur gibt es nur noch einen Use Case für alle Benachrichtigungen
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
+
 
 - der code hat nach dem Joinen die Buchung nicht abgeschlossen
   - nach der Änderung wurde eine neue Aktionen nach dem Join eigeführt mit "Buchung abschließen"
@@ -26,15 +21,12 @@
 
 **Die Änderung um die Warteliste:** …
 
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+
 - Der Agent hat was verlangt war hinzugefügt, aber zuerst hatte es einige Fehler
 - die Verzweigung annehmen und nicht annehmen war falsch und bei nicht annehmen war es danach nicht mit einem Endknoten verknüft. 
 - Diese Fehler wurde am Ende verbessert und jetzt ist die Verzweigung richtig und nicht annehmen ist mit einem Endknoten verknüpft
 ## Aufgabe 3 — Klassendiagramm
 
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
@@ -50,9 +42,6 @@ da das Diagramm ohne Regeln fast perfekt erstellt wurde, gab es danach nicht vie
 
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
-
 - Entitätstypen: Zentrale Begriffe der Anwendung
 - Beziehungstypen: Verknüpfen Entitätstypen mit Kardinalitäten
 - Attribute beschreiben Entitätstypen
@@ -61,12 +50,14 @@ da das Diagramm ohne Regeln fast perfekt erstellt wurde, gab es danach nicht vie
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Startzustand soll zu frei führen nicht zu angeboten | ja | in der Beschreibung steht dass nach dem Anlegen der Fenster in den Zustand frei geht |
+|kein Startübergang im zusammengesetzen Zustand |ja |Zeilen 5-11 sind vom Start unerreichbar |
+|trigger in Zeile 12 soll freigeben heißen nicht freigegeben|ja| freigegeben ist eher ein Zustand als ein Trigger|
+|Beginn erreicht ist nicht als Zeitereignis notiert| nein| Zeitereignisse mit when(...) und after (...) sind nicht nötig
+
 
 ## Ein System, vier Sichten
 
