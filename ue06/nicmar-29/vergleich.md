@@ -28,7 +28,9 @@
 
 <!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
      Verzweigung richtig eingefügt? -->
-
+- Der Agent hat was verlangt war hinzugefügt, aber zuerst hatte es einige Fehler
+- die Verzweigung annehmen und nicht annehmen war falsch und bei nicht annehmen war es danach nicht mit einem Endknoten verknüft. 
+- Diese Fehler wurde am Ende verbessert und jetzt ist die Verzweigung richtig und nicht annehmen ist mit einem Endknoten verknüpft
 ## Aufgabe 3 — Klassendiagramm
 
 <!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
