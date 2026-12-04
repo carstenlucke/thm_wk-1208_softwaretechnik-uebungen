@@ -67,15 +67,20 @@ da das Diagramm ohne Regeln fast perfekt erstellt wurde, gab es danach nicht vie
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Zeitfenster | Zeitfenster buchen | Zeitfenster buchen | zeitfenster |  |
+|Buchung|Zeitfenster buchen|Buchung eintragen|Buchung| gebucht|
+|freie Zeitfenster||freie Fenster zeigen|| frei|
+Sekretariat| Sekretariat ||Sekretariat||
+Anmeldung| anmelden| mit Hochschulkonto anmelden|||
+ Absagen|sprechstunde absagen| | |abgesagt|
 
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
+<
 
 ### Wo passt es nicht zusammen?
 
-- …
+- im use case diagramm kommt der Anmeldediesnt vor der die Anmeldung durchführt, aber im Aktivitätsdiagramm wird dieser Akteur nicht miteinbezogen 
+- im Klassendiagramm kommt der Anmeldedienst ebenfalls nicht vor
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 9 in 3 Dateien
