@@ -51,7 +51,7 @@ Die Warteliste wird angeboten, sobald kein Zeitfenster mehr verfügbar ist, nimm
 <!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
      Abschnitt in Schritt 6. -->
 
-- …
+- Die Attribute einer Klasse besitzen Datentypen. Diese Datentypen müssen technisch sein. Zum Beispiel hat das Attribut Name den Datentyp String.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
