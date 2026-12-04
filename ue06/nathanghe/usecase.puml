@@ -21,13 +21,13 @@ rectangle "Terminplaner" {
   usecase "Buchung als iCal-Datei\nherunterladen" as UCIcal
 }
 
-Studierende --> UCBuchen
-Studierende --> UCStornieren
-Studierende --> UCIcal
+Studierende -- UCBuchen
+Studierende -- UCStornieren
+Studierende -- UCIcal
 
-Lehrende --> UCAnlegen
-Lehrende --> UCAbsagen
-Sekretariat --> UCAnlegen
+Lehrende -- UCAnlegen
+Lehrende -- UCAbsagen
+Sekretariat -- UCAnlegen
 
 UCAnlegen .> UCAnmeldung : <<include>>
 UCAbsagen .> UCAnmeldung : <<include>>
@@ -38,8 +38,8 @@ UCAbsagen .> UCBenachrichtigen : <<include>>
 UCStornieren .> UCBenachrichtigen : <<include>>
 
 UCWarteliste .> UCBuchen : <<extend>>\nErweiterungspunkt:\nSprechstunde ausgebucht
-Studierende --> UCWarteliste
+Studierende -- UCWarteliste
 
-Anmeldedienst --> UCAnmeldung
+Anmeldedienst -- UCAnmeldung
 
 @enduml
