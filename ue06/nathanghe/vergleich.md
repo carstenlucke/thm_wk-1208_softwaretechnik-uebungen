@@ -16,10 +16,9 @@
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
+* Der Agent hat „Buchung abgeschlossen“ als Aktion dargestellt. Diese ist überflüssig, da der Endknoten bereits zeigt, dass die Buchung abgeschlossen ist.
+* Die Frage „Noch nicht angemeldet?“ ist etwas verwirrend. In meinem Entwurf habe ich „Angemeldet?“ verwendet, weil es verständlicher ist.
 
-- …
 
 **Die Änderung um die Warteliste:** …
 

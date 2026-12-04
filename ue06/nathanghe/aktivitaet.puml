@@ -1,0 +1,39 @@
+@startuml
+title Aktivitätsdiagramm — Ein Zeitfenster buchen
+
+skinparam shadowing false
+
+|Studentin|
+start
+:Sprechstunde auswählen;
+
+if (Noch nicht angemeldet?) then (ja)
+  :Mit Hochschulkonto anmelden;
+else (nein)
+endif
+
+|Terminplaner|
+repeat
+  :Freie Zeitfenster der Sprechstunde anzeigen;
+
+  |Studentin|
+  :Zeitfenster auswählen\nund Anliegen eintragen;
+
+  |Terminplaner|
+  :Prüfen, ob Zeitfenster\nnoch frei ist;
+repeat while (Zeitfenster noch frei?) is (nein, inzwischen vergeben) not (ja)
+
+:Buchung eintragen;
+
+fork
+  :Bestätigung mit iCal-Datei\nan Studentin schicken;
+fork again
+  :Lehrperson benachrichtigen;
+fork again
+  :Zeitfenster als gebucht\nvermerken;
+end fork
+
+:Buchung abgeschlossen;
+stop
+
+@enduml
