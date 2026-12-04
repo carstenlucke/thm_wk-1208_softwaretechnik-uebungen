@@ -16,11 +16,22 @@ endif
 repeat
   :Freie Zeitfenster der Sprechstunde anzeigen;
 
-  |Studentin|
-  :Zeitfenster auswählen\nund Anliegen eintragen;
+  if (Zeitfenster frei?) then (ja)
+    |Studentin|
+    :Zeitfenster auswählen\nund Anliegen eintragen;
 
-  |Terminplaner|
-  :Prüfen, ob Zeitfenster\nnoch frei ist;
+    |Terminplaner|
+    :Prüfen, ob Zeitfenster\nnoch frei ist;
+  else (nein)
+    :Warteliste anbieten;
+
+    |Studentin|
+    if (Auf die Warteliste?) then (ja)
+      |Terminplaner|
+      :Studentin auf die\nWarteliste setzen;
+      stop
+    endif
+  endif
 repeat while (Zeitfenster noch frei?) is (nein, inzwischen vergeben) not (ja)
 
 :Buchung eintragen;

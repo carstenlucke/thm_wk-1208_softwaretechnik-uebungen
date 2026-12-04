@@ -20,10 +20,7 @@
 * Die Frage „Noch nicht angemeldet?“ ist etwas verwirrend. In meinem Entwurf habe ich „Angemeldet?“ verwendet, weil es verständlicher ist.
 
 
-**Die Änderung um die Warteliste:** …
-
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+**Die Änderung um die Warteliste:** Der Agent hat nur den Teil in der Schleife geändert; die bestehenden Aktionen hat er lediglich eingerückt, nicht gelöscht, und für den Weg über die Warteliste einen Endknoten gesetzt. Die neue Verzweigung ist aber nicht ganz richtig eingefügt: Lehnt die Studentin die Warteliste ab, fehlt ein Zweig, und der Ablauf läuft zur Prüfung „Zeitfenster noch frei?“ und ggf. zur Buchung, obwohl kein Zeitfenster gewählt wurde.
 
 ## Aufgabe 3 — Klassendiagramm
 
