@@ -24,30 +24,29 @@
 
 ## Aufgabe 3 — Klassendiagramm
 
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
 
-| Verstoß | ohne Regeln | mit Regeln |
-|---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| Verstoß | ohne Regeln                        | mit Regeln |
+|---|------------------------------------|------------|
+| künstliche Schlüssel | 0                                  | 0          |
+| technische statt fachlicher Datentypen | 0                                  | 0          |
+| Erfundenes (Attribute, Klassen, Operationen) | 0                                  | 0          |
+| fehlende oder abweichende Multiplizitäten | 1 (bzw. 2 mit Studierende–Buchung) | 0 (bzw. 1) |
+| Assoziation statt Komposition | 0                                  | 0          |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:**
 
-### Meine Regeln für Datenmodelle
+Der Agent hat schon ohne Regeln ein gutes Klassendiagramm erstellt. Durch Regel 4 wurde die Multiplizität bei „mehrere Lehrende“ korrigiert, da dort genauer festgelegt wurde, wie „mehrere“ zu verstehen ist. Wie viele Buchungen eine Studentin haben kann, steht nicht eindeutig in der Beschreibung. Das konnten auch die Regeln nicht klären. Insgesamt haben die Regeln nur wenig verändert, da vieles vorher schon richtig war.
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
+#### Meine Regeln für Datenmodelle
 
-- …
+- Verwende nur Schlüssel und Attribute, die in der Beschreibung genannt werden.
+- Verwende fachliche Datentypen wie `Datum`, `Uhrzeit` oder `Name` statt technischer wie `String`, `int` oder `DateTime`.
+- Übernimm nur Klassen und Attribute, die sich aus der Beschreibung ergeben; ein Datenmodell enthält keine Operationen.
+- Leite die Multiplizitäten genau aus dem Text ab, z. B. „genau einer“ → `1`, „höchstens einer“ → `0..1`, „beliebig viele“ → `0..*`, „mindestens einer“ bzw. „mehrere“ → `1..*`, und achte darauf, dass sie auf der richtigen Seite stehen.
+- Verwende eine Komposition, wenn ein Objekt von einem anderen abhängig ist und mit diesem gelöscht wird; die gefüllte Raute steht dabei am Ganzen.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
