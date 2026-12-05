@@ -37,20 +37,31 @@ Der Agent hat eine neue Verzweigung hinzugefügt, die überprüft, ob noch ein Z
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0| 0|
+| technische statt fachlicher Datentypen | 8| 0|
+| Erfundenes (Attribute, Klassen, Operationen) | 1| 1|
+| fehlende oder abweichende Multiplizitäten | 1| 0 |
+| Assoziation statt Komposition | 0 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:** Die Regeln haben die Qualität des Klassendiagramms verbessert. Der Agent verwendet jetzt fachliche Datentypen statt des allgemeinen Typs „Text“. Auch die Multiplizitäten wurden korrigiert. Die Komposition zwischen Sprechstunde und Zeitfenster ist weiterhin richtig dargestellt.
+
+Allerdings hat der Agent nicht alle Regeln befolgt. Das Sekretariat wird weiterhin fälschlich als Unterklasse von Person dargestellt. Außerdem fehlt die Vererbung zwischen Studierende und Person. Die Regel zur Generalisierung wurde somit nicht vollständig umgesetzt.
 
 ### Meine Regeln für Datenmodelle
 
 <!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
      Abschnitt in Schritt 6. -->
 
-- …
+- Verwende ausschließlich Klassen, Attribute und Beziehungen, die sich aus der Beschreibung ergeben. Erfinde keine zusätzlichen Elemente.
+- Verwende keine künstlichen Schlüssel wie id, wenn sie nicht ausdrücklich genannt werden.
+- Verwende fachliche Datentypen wie Kennung, Name, Datum, Uhrzeit, Raum und Zeitpunkt statt technischer Typen wie string, int oder date.
+- Stelle Lehrende und Studierende als Unterklassen von Person dar. Sekretariat ist keine Unterklasse von Person.
+- Gib bei jeder Assoziation die korrekten Multiplizitäten an beiden Enden an.
+- Eine Lehrperson bietet 0..* Sprechstunden an. Jede Sprechstunde gehört genau einer Lehrperson.
+- Eine Sprechstunde besteht aus 1..* Zeitfenstern. Verwende dafür eine Komposition, da Zeitfenster mit der Sprechstunde gelöscht werden.
+- Jedes Zeitfenster hat höchstens eine Buchung. Jede Buchung gehört genau einem Zeitfenster und einer studierenden Person.
+- Ein Sekretariat betreut 1..* Lehrende. Jede Lehrperson wird von höchstens einem Sekretariat betreut.
+- Verwende keine Operationen, da das Klassendiagramm ein reines Datenmodell darstellen soll.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
