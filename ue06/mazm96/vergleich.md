@@ -24,7 +24,8 @@ Beim Use-Case „Zeitfenster buchen“ habe ich den Erweiterungspunkt „ausgebu
      Sie verbessert? -->
 - Wie meine Zeichnung umfasst auch das Diagramm des Agenten die beiden Bahnen „Studentin“ und „Terminplaner“. Die Verzweigungen und der Rückweg wurden vom Agenten in einem bereits reservierten Zeitfenster klarer dargestellt. Die drei gleichzeitig ablaufenden Aktionen sind ebenfalls deutlich durch Gabelung und Vereinigung erkennbar.
 
-**Die Änderung um die Warteliste:** …
+**Die Änderung um die Warteliste:** 
+Der Agent hat eine neue Verzweigung hinzugefügt, die überprüft, ob noch ein Zeitfenster verfügbar ist. Ist kein Zeitfenster verfügbar, wird der Studentin die Warteliste angeboten. Bei Einwilligung wird sie auf die Warteliste eingetragen und der Vorgang mit `stop` beendet. Im Git-Diff sind die neuen Zeilen als Zugaben zu erkennen.
 
 <!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
      Verzweigung richtig eingefügt? -->
