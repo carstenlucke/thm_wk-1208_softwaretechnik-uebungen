@@ -33,25 +33,27 @@
 
 ## Aufgabe 3 — Klassendiagramm
 
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
-
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | 0 |
+| technische statt fachlicher Datentypen | 8 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | 0 |
+| fehlende oder abweichende Multiplizitäten | 0 | 0 |
+| Assoziation statt Komposition | 0 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:** 
+
+Die Regeln haben die technischen Datentypen behoben. Im zweiten Diagramm werden statt `String`, `Date` oder `Time` fachliche Datentypen wie `Kennung`, `Name`, `Datum`, `Uhrzeit`, `Ort`, `Zeitpunkt`, `Anliegen`, `Bezeichnung` und `Raum` verwendet. Die übrigen Punkte waren bereits im ersten Diagramm korrekt, daher gab es dort keine weiteren Änderungen.
 
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
-
-- …
+- Verwende ausschließlich Klassen und Attribute, die sich aus der fachlichen Beschreibung ableiten lassen.
+- Verwende fachliche Datentypen wie Kennung, Name, Uhrzeit oder Raum statt technischer Datentypen wie String oder int.
+- Verwende nur fachlich vorgegebene Schlüssel und ergänze keine künstlichen IDs.
+- Stelle Assoziationen mit korrekten Multiplizitäten an beiden Enden dar.
+- Verwende eine Komposition, wenn Teile mit ihrem Ganzen gelöscht werden.
+- Verwende Generalisierungen für gemeinsame Eigenschaften von Klassen.
+- Stelle ausschließlich die Daten dar und füge keine Operationen oder Methoden hinzu.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
