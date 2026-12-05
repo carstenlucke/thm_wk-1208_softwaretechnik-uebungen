@@ -30,7 +30,9 @@ Meine Korrektur in usecase.puml: Ich habe den fehlenden Erweiterungspunkt (`exte
 - **Verzweigungen & Rückweg:** Jede Verzweigung wird über Merge-Rauten sauber zusammengeführt. Der Rückweg bei „Zeitfenster inzwischen vergeben“ führt richtig zurück zu *„Freie Zeitfenster der Sprechstunde anzeigen“*.
 - **Unterschiede zur Handzeichnung & Bewertung:** In meiner Handzeichnung prüft der `Terminplaner` explizit den Anmeldestatus und hat eine eigene Aktivität *„Erneut freie Zeitfenster anzeigen“* beim Rücksprung. OpenCode prüft die Anmeldung direkt in der Swimlane `Studentin` und nutzt eine `repeat`-Schleife. Da das generierte Diagramm logisch und syntaktisch korrekt ist, musste ich vor der Erweiterung nichts manuell ändern.
 
-**Die Änderung um die Warteliste:** …
+**Die Änderung um die Warteliste:** 
+
+ Der Agent hat nur die neue Verzweigung für die Warteliste ergänzt und sonst nichts am Diagramm verändert. Der Pfad ist richtig eingefügt und endet sauber in einem Endknoten (`stop`).
 
 <!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
      Verzweigung richtig eingefügt? -->
