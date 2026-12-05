@@ -1,10 +1,5 @@
 # Von Hand und mit dem Agenten — Terminplaner für die THM
 
-<!-- Aufgaben 1 bis 4 des Übungsblatts und „Vor der nächsten Vorlesung“.
-     Ersetzen Sie jedes „…“ durch Ihre Angabe und fügen Sie so viele
-     Zeilen hinzu, wie Sie benötigen. Löschen Sie die Kommentare, sobald
-     Sie fertig sind. -->
-
 ## Aufgabe 1 — Use-Case-Diagramm
 
 - In beiden Diagrammen kommen dieselben vier Akteure vor: Studierende, Lehrende, Sekretariat und Anmeldedienst.
@@ -64,21 +59,27 @@ Die Regeln haben die technischen Datentypen behoben. Im zweiten Diagramm werden 
 
 ## Ein System, vier Sichten
 
-<!-- Vor der nächsten Vorlesung. -->
-
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Zeitfenster | Use-Case: Freies Zeitfenster buchen | Aktion: Zeitfenster auswählen | Klasse: Zeitfenster | Modelliertes Objekt |
+| Lehrperson | Akteur: Lehrende | Aktion: Lehrperson benachrichtigen | Klasse: Lehrperson | – |
+| Studierende | Akteur: Studierende | Bahn: Studentin | Klasse: Studierende | – |
+| Buchung | Use-Case: Eigene Buchung stornieren | Aktion: Buchung eintragen | Klasse: Buchung | Zustand: gebucht |
+| Sprechstunde | Use-Case: Sprechstunde anlegen | Aktion: Sprechstunde auswählen | Klasse: Sprechstunde | Ereignis: absagen |
+| Warteliste | Use-Case: Auf Warteliste setzen lassen | Aktion: Warteliste anbieten | – | – |
+| Hochschulkonto | Use-Case: Mit Hochschulkonto anmelden | Aktion: Mit Hochschulkonto anmelden | Klasse: Hochschulkonto | – |
+| Sekretariat | Akteur: Sekretariat | – | Klasse: Sekretariat | – |
 
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
 
 ### Wo passt es nicht zusammen?
 
-- …
+- Im Use-Case-Diagramm heißt der Akteur „Studierende“, im Aktivitätsdiagramm „Studentin“ und im Klassendiagramm „Studierende“.
+- Die Warteliste kommt im Use-Case- und Aktivitätsdiagramm vor, fehlt aber im Klassendiagramm.
+- Die Zustände frei, gebucht, gesperrt, abgesagt, wahrgenommen und verfallen werden im Klassendiagramm nicht durch ein Zustandsattribut des Zeitfensters abgebildet.
+- Der Use-Case „Freies Zeitfenster buchen“ heißt im Aktivitätsdiagramm „Ein Zeitfenster buchen“.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 13 in 4 Dateien
