@@ -1,0 +1,64 @@
+@startuml
+' Use-Case-Diagramm zu Beschreibung 1 aus ue06/fall.md
+title Terminplaner der THM — Use-Case-Diagramm (Beschreibung 1)
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst <<externes System>>
+
+rectangle "Terminplaner" {
+  usecase "Anmelden" as UC_Anmelden
+
+  usecase "Sprechstunde anlegen" as UC_Anlegen
+  usecase "Zeitfenster buchen\n--\nErweiterungspunkt: ausgebucht" as UC_Buchen
+  usecase "Buchung stornieren" as UC_Stornieren
+  usecase "Auf Warteliste setzen" as UC_Warteliste
+  usecase "Sprechstunde absagen" as UC_Absagen
+  usecase "Buchung als iCal-Datei\nherunterladen" as UC_iCal
+
+  usecase "Gebuchte benachrichtigen" as UC_BenachrichtigenGebuchte
+  usecase "Lehrperson benachrichtigen" as UC_BenachrichtigenLehrperson
+}
+
+' Akteure und ihre Use-Cases
+Studierende -- UC_Buchen
+Studierende -- UC_Stornieren
+Studierende -- UC_Warteliste
+Studierende -- UC_iCal
+
+Lehrende -- UC_Anlegen
+Lehrende -- UC_Absagen
+
+Sekretariat -- UC_Anlegen
+
+Anmeldedienst -- UC_Anmelden
+
+' Anmeldung ist Voraussetzung für alle verändernden Use-Cases
+UC_Anlegen ..> UC_Anmelden : <<include>>
+UC_Buchen ..> UC_Anmelden : <<include>>
+UC_Stornieren ..> UC_Anmelden : <<include>>
+UC_Absagen ..> UC_Anmelden : <<include>>
+
+' Benachrichtigungen werden beim Absagen bzw. Stornieren mit ausgelöst
+UC_Absagen ..> UC_BenachrichtigenGebuchte : <<include>>
+UC_Stornieren ..> UC_BenachrichtigenLehrperson : <<include>>
+
+' Warteliste erweitert das Buchen, wenn die Sprechstunde ausgebucht ist
+UC_Warteliste ..> UC_Buchen : <<extend>>
+
+note right of UC_Warteliste
+  «extend»: nur möglich,
+  wenn die Sprechstunde
+  ausgebucht ist.
+end note
+
+note bottom of Anmeldedienst
+  Prüft, ob die Anmeldung gilt.
+end note
+
+@enduml
