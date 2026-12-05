@@ -29,10 +29,7 @@
 - Der Agent hat zusätzlich die Aktion „Buchung abgeschlossen“ vor dem Endknoten eingefügt. In meiner Zeichnung folgt der Endknoten direkt nach der Vereinigung.
 - Ich habe keine wesentlichen Fehler im Diagramm des Agenten gefunden. Deshalb habe ich das digitale Diagramm unverändert gelassen.
 
-**Die Änderung um die Warteliste:** …
-
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+**Die Änderung um die Warteliste:** Mit `git diff` habe ich überprüft, dass der Agent die Warteliste an der richtigen Stelle ergänzt hat. Bei der Ablehnung fehlte jedoch der Verbindungspfeil zum Endknoten. Der Korrekturversuch des Agenten führte zusätzlich zu einem Fehler bei der Anmeldung. Durch das Entfernen des überflüssigen Zeichens und das Ergänzen der Aktion „Warteliste ablehnen“ wurden beide Fehler behoben. Der ursprüngliche Buchungsablauf blieb unverändert.
 
 ## Aufgabe 3 — Klassendiagramm
 
