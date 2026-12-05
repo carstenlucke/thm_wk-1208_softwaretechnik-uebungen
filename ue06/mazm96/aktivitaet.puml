@@ -1,0 +1,38 @@
+@startuml
+' Aktivitätsdiagramm zu Beschreibung 2 aus ue06/fall.md
+title Terminplaner der THM — Ein Zeitfenster buchen (Beschreibung 2)
+
+|Studentin|
+start
+:Sprechstunde auswählen;
+if (angemeldet?) then (nein)
+  :Mit dem Hochschulkonto anmelden;
+else (ja)
+endif
+
+repeat
+  |Terminplaner|
+  :Freie Zeitfenster der Sprechstunde anzeigen;
+  |Studentin|
+  :Zeitfenster auswählen;
+  :Anliegen eintragen;
+  |Terminplaner|
+  :Prüfen, ob das Zeitfenster noch frei ist;
+repeat while (inzwischen vergeben?) is (ja)
+-> nein;
+
+:Buchung eintragen;
+
+fork
+  :Bestätigung mit iCal-Datei an die Studentin senden;
+fork again
+  :Lehrperson benachrichtigen;
+fork again
+  :Zeitfenster als gebucht vermerken;
+end fork
+
+' Alle drei Zweige sind erledigt
+:Buchung abgeschlossen;
+stop
+
+@enduml

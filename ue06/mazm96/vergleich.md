@@ -13,6 +13,7 @@
 
 - Das Diagramm des Agenten weist dieselben vier Akteure auf wie meine Zeichnung. Die Use-Cases sowie die Beziehungen mit „include“ und „extend“ sind klarer dargestellt. Der Erweiterungspunkt für die ausgebuchte Sprechstunde im Agentendiagramm ist jedoch nicht explizit im erweiterten Use-Case angegeben.
 
+
 Beim Use-Case „Zeitfenster buchen“ habe ich den Erweiterungspunkt „ausgebucht“ hinzugefügt. Auf diese Weise wird deutlicher, in welchem Fall die Wartelistenfunktion den Buchungsvorgang ergänzt.
 
 <!-- Schritt 6: was Sie selbst im Text geändert haben und warum. -->
@@ -21,8 +22,7 @@ Beim Use-Case „Zeitfenster buchen“ habe ich den Erweiterungspunkt „ausgebu
 
 <!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
      Sie verbessert? -->
-
-- …
+- Wie meine Zeichnung umfasst auch das Diagramm des Agenten die beiden Bahnen „Studentin“ und „Terminplaner“. Die Verzweigungen und der Rückweg wurden vom Agenten in einem bereits reservierten Zeitfenster klarer dargestellt. Die drei gleichzeitig ablaufenden Aktionen sind ebenfalls deutlich durch Gabelung und Vereinigung erkennbar.
 
 **Die Änderung um die Warteliste:** …
 
