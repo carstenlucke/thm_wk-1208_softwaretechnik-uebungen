@@ -21,10 +21,13 @@
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
-
-- …
+- Beide Diagramme enthalten die Bahnen Studentin und Terminplaner.
+- Die Verzweigung bei der Anmeldung und die anschließende Zusammenführung wurden in beiden Diagrammen dargestellt.
+- In meiner Handzeichnung fehlt der Pfeil zwischen dem Anzeigen der freien Zeitfenster und dem Auswählen eines Zeitfensters. Der Agent hat diesen Pfeil richtig eingezeichnet.
+- Bei einem bereits vergebenen Zeitfenster führt der Agent den Ablauf über einen Zusammenführungsknoten zurück zur Anzeige der freien Zeitfenster. In meiner Zeichnung führt der Pfeil direkt zur Aktion zurück.
+- Die drei parallelen Aktionen wurden in beiden Diagrammen richtig mit einer Gabelung und einer anschließenden Vereinigung dargestellt.
+- Der Agent hat zusätzlich die Aktion „Buchung abgeschlossen“ vor dem Endknoten eingefügt. In meiner Zeichnung folgt der Endknoten direkt nach der Vereinigung.
+- Ich habe keine wesentlichen Fehler im Diagramm des Agenten gefunden. Deshalb habe ich das digitale Diagramm unverändert gelassen.
 
 **Die Änderung um die Warteliste:** …
 
