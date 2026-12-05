@@ -1,0 +1,40 @@
+@startuml
+|Studierende|
+start
+:Sprechstunde auswählen;
+if (Noch nicht angemeldet?) then (ja)
+  :Mit Hochschulkonto anmelden;
+else (nein)
+endif
+
+repeat
+  |Terminplaner|
+  :Freie Zeitfenster anzeigen;
+  if (Sprechstunde ausgebucht?) then (ja)
+    |Studierende|
+    if (Auf Warteliste setzen lassen?) then (ja)
+      |Terminplaner|
+      :Auf Warteliste setzen;
+    else (nein)
+    endif
+    stop
+  else (nein)
+  endif
+  |Studierende|
+  :Zeitfenster auswählen;
+  :Anliegen eintragen;
+  |Terminplaner|
+  :Prüfen, ob das Zeitfenster noch frei ist;
+repeat while (Zeitfenster inzwischen vergeben?) is (ja) not (nein)
+
+:Buchung eintragen;
+fork
+  :Bestätigung mit iCal-Datei senden;
+fork again
+  :Lehrperson benachrichtigen;
+fork again
+  :Zeitfenster als gebucht vermerken;
+end fork
+:Buchung abgeschlossen;
+stop
+@enduml
