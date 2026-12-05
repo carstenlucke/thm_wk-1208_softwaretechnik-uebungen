@@ -29,8 +29,17 @@ Die fachliche Bedeutung der Beziehung bleibt unverändert.
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
+**Vergleich mit meiner Zeichnung:**
+
+- **Verzweigung und Zusammenführung:** Der Agent hat die Verzweigung bei der Anmeldung und die anschließende Zusammenführung korrekt modelliert.
+- **Rückweg:** Im Gegensatz zu meiner Zeichnung enthält das Diagramm des Agenten eine Schleife. Ist das ausgewählte Zeitfenster inzwischen vergeben, werden die freien Zeitfenster erneut angezeigt.
+- **Fehlende Aktionen:** In meiner Zeichnung fehlen das Eintragen des Anliegens und die erneute Prüfung der Verfügbarkeit nach der Auswahl eines Zeitfensters.
+- **Gabelung und Vereinigung:** Der Agent hat alle drei parallelen Aktionen korrekt dargestellt und anschließend durch einen Vereinigungsknoten zusammengeführt. In meiner Zeichnung wurde die Bestätigung mit iCal-Datei versehentlich doppelt dargestellt.
+- **Zusätzliche Modellierung:** Meine Zeichnung enthält eine Prüfung der Gültigkeit der Anmeldung, die in Beschreibung 2 nicht ausdrücklich gefordert wird.
+
+**Meine Korrektur in `aktivitaet.puml`:**
+
+Eine Korrektur war nicht erforderlich, da das generierte Diagramm den in Beschreibung 2 beschriebenen Ablauf korrekt abbildet.
 
 - …
 
