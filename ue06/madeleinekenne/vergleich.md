@@ -14,7 +14,9 @@
 <!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
      Sie verbessert? -->
 
-- …
+- * *Reihenfolge und Struktur:* Im Diagramm vom Agenten stimmt die Reihenfolge genau mit dem Text überein (erst anmelden, dann freie Zeitfenster anzeigen). Auf meinem Blatt habe ich die freien Zeitfenster schon ganz oben rechts gezeichnet.
+* *Verzweigungen und Rückweg:* Der Agent schließt jede Verzweigung sauber mit einer Raute ab und führt den Pfeil bei „inzwischen vergeben“ klar zurück zu den freien Zeitfenstern. 
+* *Gleichzeitige Aktionen:* Beide Diagramme zeigen die drei Aktionen am Ende parallel (Bestätigung schicken, Lehrperson benachrichtigen, Zeitfenster vermerken). Der Agent nutzt dafür saubere Balken (Gabelung und Vereinigung) und ergänzt noch den Schritt „Die Buchung ist abgeschlossen“.
 
 **Die Änderung um die Warteliste:** …
 
