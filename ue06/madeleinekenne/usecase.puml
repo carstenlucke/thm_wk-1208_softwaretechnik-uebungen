@@ -1,0 +1,50 @@
+
+@startuml usecase-terminplaner
+' Use-Case-Diagramm des Terminplaners nach Beschreibung 1 aus ue06/fall.md
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariate" as Sekretariate
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst <<externes System>>
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as UCAnlegen
+  usecase "Zeitfenster buchen" as UCBuchen
+  usecase "Buchung stornieren" as UCStornieren
+  usecase "Auf Warteliste setzen" as UCWarteliste
+  usecase "Sprechstunde absagen" as UCAbsagen
+  usecase "Buchung als iCal-Datei\nherunterladen" as UCHerunterladen
+  usecase "Anmelden" as UCAnmelden
+}
+
+' Sprechstunden legen Lehrende an; Sekretariate tun dies für die
+' Lehrenden, die sie betreuen.
+Lehrende --> UCAnlegen
+Sekretariat --> UCAnlegen
+
+' Absagen darf laut Beschreibung 1 nur die Lehrperson.
+Lehrende --> UCAbsagen
+
+' Studierende buchen und stornieren; eine ausgebuchte Sprechstunde
+' erlaubt zusätzlich den Eintrag auf die Warteliste.
+Studierende --> UCBuchen
+Studierende --> UCStornieren
+Studierende --> UCHerunterladen
+
+' Vor dem Buchen, Stornieren, Anlegen und Absagen ist eine Anmeldung
+' nötig; deren Gültigkeit prüft der Anmeldedienst.
+UCAnlegen .> UCAnmelden : <<include>>
+UCBuchen .> UCAnmelden : <<include>>
+UCStornieren .> UCAnmelden : <<include>>
+UCAbsagen .> UCAnmelden : <<include>>
+
+' Die Warteliste ist eine optionale Erweiterung des Buchens, wenn die
+' Sprechstunde bereits ausgebucht ist.
+UCWarteliste .> UCBuchen : <<extend>>
+
+UCAnmelden --> Anmeldedienst
+
+@enduml
