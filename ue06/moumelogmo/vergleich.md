@@ -41,12 +41,16 @@ Die fachliche Bedeutung der Beziehung bleibt unverändert.
 
 Eine Korrektur war nicht erforderlich, da das generierte Diagramm den in Beschreibung 2 beschriebenen Ablauf korrekt abbildet.
 
-- …
 
-**Die Änderung um die Warteliste:** …
+**Die Änderung um die Warteliste:** 
 
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+Der Agent hat ausschließlich die für die Warteliste erforderlichen Codezeilen ergänzt. Dies ist anhand von git diff erkennbar, da keine bestehenden Codezeilen gelöscht oder verändert wurden.
+
+Die neue Verzweigung wurde unmittelbar nach dem Anzeigen der freien Zeitfenster eingefügt. Sind keine Zeitfenster verfügbar, bietet der Terminplaner der Studentin die Warteliste an. Nimmt sie das Angebot an, wird sie auf die Warteliste gesetzt. Lehnt sie es ab, endet der Ablauf ebenfalls.
+
+Beide Pfade werden vor dem Endknoten zusammengeführt. Der ursprüngliche Buchungsablauf einschließlich der Schleife sowie der Gabelung und Vereinigung bleibt unverändert.
+
+Der Agent hat selbstständig entschieden, dass der Ablauf auch bei Ablehnung der Warteliste endet, obwohl dieser Fall im Änderungsauftrag nicht ausdrücklich beschrieben wurde.
 
 ## Aufgabe 3 — Klassendiagramm
 
