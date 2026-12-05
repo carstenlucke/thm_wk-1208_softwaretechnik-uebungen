@@ -57,12 +57,10 @@ Die Regeln haben die technischen Datentypen behoben. Im zweiten Diagramm werden 
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
-
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Initialer Übergang auf oberster Ebene fehlt | berechtigt | Der äußere Startknoten fehlt, der in den Zustand angeboten führt. |
+| Ereignis am initialen Übergang | berechtigt | Ein initialer Übergang darf laut UML keinen Ereignisauslöser besitzen. |
 
 ## Ein System, vier Sichten
 
