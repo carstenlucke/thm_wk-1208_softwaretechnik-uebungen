@@ -7,12 +7,11 @@
 - *Use Cases:* Ich habe Sprechstunde anlegen, Sprechstunde absagen, Zeitfenster buchen, Buchung stornieren, Auf Warteliste setzen lassen, Buchung als iCal herunterladen und Anmeldung prüfen gezeichnet. Der Agent hat Anmelden als eigenen Use Case dazu gemacht. Nachrichten bei Absagen oder Stornierungen fehlen bei beiden als eigener Use Case.
 - *Beziehungen include / extend:* Auf meinem Blatt steht include zwischen Zeitfenster buchen und Anmeldung prüfen. Der Agent nutzt include zu Anmelden bei Anlegen, Buchen, Stornieren und Absagen und macht die Warteliste mit extend beim Buchen.
 
-*Meine Korrektur in usecase.puml:* Ich habe in usecase.puml Sekretariat zu Sekretariate geändert, weil es auf meinem Blatt und im Text so steht.
+*Meine Korrektur in usecase.puml:*
+ Ich habe in usecase.puml Sekretariat zu Sekretariate geändert, weil es auf meinem Blatt und im Text so steht.
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
 
 - * *Reihenfolge und Struktur:* Im Diagramm vom Agenten stimmt die Reihenfolge genau mit dem Text überein (erst anmelden, dann freie Zeitfenster anzeigen). Auf meinem Blatt habe ich die freien Zeitfenster schon ganz oben rechts gezeichnet.
 * *Verzweigungen und Rückweg:* Der Agent schließt jede Verzweigung sauber mit einer Raute ab und führt den Pfeil bei „inzwischen vergeben“ klar zurück zu den freien Zeitfenstern. 
@@ -20,8 +19,7 @@
 
 **Die Änderung um die Warteliste:** …
 
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+Wenn kein Zeitfenster mehr frei ist, bietet der Terminplaner die Warteliste an. Wenn die Studentin annimmt, kommt sie auf die Warteliste und der Ablauf endet.
 
 ## Aufgabe 3 — Klassendiagramm
 
