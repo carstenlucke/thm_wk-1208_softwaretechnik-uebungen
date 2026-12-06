@@ -84,12 +84,11 @@ Die Regel ist eindeutig formuliert. Der Agent hat sie zwar verstanden, aber nich
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
-
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Auslöser „anlegen“ an der Initialtransition | berechtigt | Eine Initialtransition darf keinen Auslöser besitzen. |
+| Guard „> 2h vor Beginn“ | berechtigt | Die Bedingung muss eindeutig formuliert sein und eine Stornierung genau zwei Stunden vor Beginn erlauben. |
+| „Beginn erreicht“ nicht als Zeitereignis notiert | berechtigt | Der Übergang wird durch das Erreichen eines bestimmten Zeitpunkts ausgelöst und muss als Zeitereignis modelliert werden. |
 
 ## Ein System, vier Sichten
 
