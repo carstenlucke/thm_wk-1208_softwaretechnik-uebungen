@@ -16,64 +16,55 @@ Den Kommentar beim Extend habe ich entfernt und den Kommentar für das Aufteilen
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
+Nix verbessert oder geändert. Der Agent hat alles richtig gemacht.
 
-- …
+**Die Änderung um die Warteliste:** 
 
-**Die Änderung um die Warteliste:** …
-
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+Der Agent hat nur das gemacht was er machen sollte. Alles richtig eingefügt.
 
 ## Aufgabe 3 — Klassendiagramm
 
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
-
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | kein Verstoß | kein Verstoß |
+| technische statt fachlicher Datentypen | kein Verstoß | kein Verstoß |
+| Erfundenes (Attribute, Klassen, Operationen) | kein Verstoß | kein Verstoß |
+| fehlende oder abweichende Multiplizitäten | kein Verstoß | kein Verstoß |
+| Assoziation statt Komposition | eine fehlt, eine ist da | kein Verstoß |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:**
+
+Er hat schon ohne die Regeln alles richig gemacht. Ich habe jetzt keine neue Regel hinzugefügt sondern eher nur gesagt die Buchung soll als eine Aggregation behandelt werden. Damit ich einfach die Regeln ausprobieren kann, aber an sich brauchte ich keine.
+
+Er hat aber meinen Versuch die Multiplizität zu manipulieren ignoriert und hat sich eher an die Beschreibung gehalten. Die Assoziation hat er abgeändert.
 
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
-
-- …
+Eine Buchung gehört zum Zeitfenster als Aggregation. Das Zeitfenster hat nur eine Buchung.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
-
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Bedinung soll als Event gekennzeichnet werden | Begrüdnet aber nicht für uns | Es stimmt, es ist eine Art Event welches dann dazu führt. Aber wir sollten ja die Bedinung in den Klammern eintragen. |
+Gab nur 3 Abweichungen und alle drei beziehen sich auf die Eckige Klammer.
 
 ## Ein System, vier Sichten
-
-<!-- Vor der nächsten Vorlesung. -->
 
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
-
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
+| Personen | Akteur | SwimmingLane | Klasse |  |
+| Zeitfenster | Teil der UseCases | Interaktion in Aktivitäten | Klasse | Zustand handelt drum |
+| Handlungen | Uses | Aktivitäten | Methoden in den Klassen | Zustandsübergänge |
 
 ### Wo passt es nicht zusammen?
 
-- …
+Die Endzustände sind immer etwas anders. Bei dem Zustandsdiagramm endet es mit offen stehenden Zeitfenstern. Bei der Sprechstunde geht es gar nicht so weit, da wir nur die Buchung uns anschauen. Use-Case und Klassendiagramm stellen diese gar nicht dar.
+
+An sich sind die ehere Ergänzend zueinander als austauschbar. 
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 6 in 4 Dateien
