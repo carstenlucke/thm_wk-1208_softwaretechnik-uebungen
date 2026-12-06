@@ -19,15 +19,14 @@ ich habe ein neues usecase definiert, und zwar sich auf die Warteliste setzen un
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
+- mein Aktivitaetsdiagramm und das des Agents sehen aehnlich aus.
+- Bei mir sind die Spalten Studentin und Terminplaner nicht getrennt. Da habe ich die Aufgabenstellung wahrscheinlich nicht ganz richtig verstanden.
+- Im Aktivitaetsdiagramm des Agents steht ein Usecase "freie Zeitfenster erneut anzeigen", bei mir aber nicht. Der Rueckweg bei mir fuehrt direkt zu freie Zeitfenster anzeigen. Ohne das zusatzliche Usecase.
+ 
 
-- …
+**Die Änderung um die Warteliste:** 
 
-**Die Änderung um die Warteliste:** …
-
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+Der Agent hat nur das ergaenzt, was verlagt war. Die Reihenfolge der Usecases hat sich leicht geändert und die Namen der Usecases auch. Grunsätzlich wurde aber nichts im Ablauf geändert.
 
 ## Aufgabe 3 — Klassendiagramm
 
@@ -36,20 +35,24 @@ ich habe ein neues usecase definiert, und zwar sich auf die Warteliste setzen un
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | 0 |
+| technische statt fachlicher Datentypen | 0 | 8 |
+| Erfundenes (Attribute, Klassen, Operationen) | 3 | 1 |
+| fehlende oder abweichende Multiplizitäten | 1 | 5 |
+| Assoziation statt Komposition | 1 | 1 |
 
 **Was die Regeln behoben haben und was nicht:** …
 
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
+- keine Sichtbarkeitsmodifikatoren 
+- string statt text als Typ
+- Hochschulkonto ist keine Klasse
+  
+  schritt 6 :
+Der Agent hat die Sichtbarkeitsmodifikatoren entfernt. Der Datentyp Text wurde durch String ersetzt. Und die Klasse Hochschulkonto wurde auch entfernt. Somit hat der Agent alles gamacht, was in meinen Spielregeln stand.
 
-- …
+
 
 ## Aufgabe 4 — Zustandsdiagramm
 
