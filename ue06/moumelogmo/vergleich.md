@@ -98,15 +98,27 @@ Die Regel ist eindeutig formuliert. Der Agent hat sie zwar verstanden, aber nich
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
-
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
+| Studierende | Studierende (Akteur) | Studentin (Partition) | Studierende (Klasse) | – |
+| Lehrperson | Lehrende (Akteur) | Lehrperson benachrichtigen (Aktion) | Lehrperson (Klasse) | – |
+| Sekretariat | Sekretariat (Akteur) | – | Sekretariat (Klasse) | – |
+| Sprechstunde | Sprechstunde anlegen / absagen (Use-Cases) | Sprechstunde auswählen (Aktion) | Sprechstunde (Klasse) | absagen (Ereignis) |
+| Zeitfenster | Zeitfenster buchen (Use-Case) | Freies Zeitfenster auswählen (Aktion) | Zeitfenster (Klasse) | Modelliertes Objekt |
+| Buchung | Buchung stornieren (Use-Case) | Buchung eintragen (Aktion) | Buchung (Klasse) | buchen / stornieren (Ereignisse), gebucht (Zustand) |
+| Warteliste | Auf Warteliste setzen (Use-Case) | Studentin auf die Warteliste setzen (Aktion) | – | – |
+| Hochschulkonto | Anmelden (Use-Case) | Mit dem Hochschulkonto anmelden (Aktion) | Kennung und Name in Person (Attribute) | – |
 
 ### Wo passt es nicht zusammen?
 
-- …
+- Die Bezeichnungen sind nicht einheitlich: Im Use-Case-Diagramm heißt der Akteur „Studierende“, im Aktivitätsdiagramm dagegen „Studentin“.
+
+- Im Use-Case-Diagramm wird der Akteur als „Lehrende“ bezeichnet, während im Klassendiagramm die Bezeichnung „Lehrperson“ verwendet wird.
+
+- Die Warteliste kommt im Use-Case- und im Aktivitätsdiagramm vor, wird jedoch im Klassendiagramm nicht modelliert.
+
+- Die Zustände „frei“, „gebucht“, „gesperrt“, „abgesagt“, „wahrgenommen“ und „verfallen“ werden im Zustandsdiagramm dargestellt. Die Klasse „Zeitfenster“ besitzt jedoch kein Attribut zur Speicherung des Zustands.
+
+- Das Zustandsdiagramm verwendet den Zeitpunkt „Beginn“ für zeitabhängige Übergänge. Die Klasse „Zeitfenster“ enthält jedoch kein entsprechendes Attribut.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 15 in 4 Dateien (ohne die zweite Version des Klassendiagramms). Einschließlich `klassen-regeln.md` sind es 23 Stellen in 5 Dateien.
