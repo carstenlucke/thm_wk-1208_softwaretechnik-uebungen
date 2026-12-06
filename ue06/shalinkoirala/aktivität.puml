@@ -1,0 +1,42 @@
+
+@startuml
+title Ein Zeitfenster buchen
+
+|Studentin|
+start
+:Sprechstunde auswählen;
+
+if (Bereits angemeldet?) then (Ja)
+  goto ZeitfensterAnzeigen
+else (Nein)
+  :Mit Hochschulkonto anmelden;
+  goto ZeitfensterAnzeigen
+endif
+
+label ZeitfensterAnzeigen
+|Terminplaner|
+:Freie Zeitfenster anzeigen;
+
+|Studentin|
+:Zeitfenster auswählen;
+:Anliegen eintragen;
+
+|Terminplaner|
+:Verfügbarkeit prüfen;
+
+if (Zeitfenster inzwischen vergeben?) then (Ja)
+  goto ZeitfensterAnzeigen
+else (Nein)
+  :Buchung eintragen;
+endif
+
+fork
+  :Bestätigung mit iCal-Datei senden;
+fork again
+  :Lehrperson benachrichtigen;
+fork again
+  :Zeitfenster als gebucht markieren;
+end fork
+
+stop
+@enduml
