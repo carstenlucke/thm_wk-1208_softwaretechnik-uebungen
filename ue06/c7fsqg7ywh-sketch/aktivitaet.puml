@@ -1,0 +1,39 @@
+@startuml
+title Buchung eines Zeitfensters — Beschreibung 2
+
+|Studentin|
+:Sprechstunde wählen;
+if (Ist sie noch nicht angemeldet?) then (Ja)
+  :Mit Hochschulkonto anmelden;
+endif
+|Terminplaner|
+:Freie Zeitfenster der Sprechstunde anzeigen;
+while (Freie Zeitfenster vorhanden?) is (Ja)
+  |Studentin|
+  :Wähle ein Zeitfenster;
+  :Trage das Anliegen ein;
+  |Terminplaner|
+  :Prüfe, ob das Zeitfenster noch frei ist;
+  if (Frei?) then (Ja)
+    :Buchung eintragen;
+    fork
+      :Bestätigung mit iCal-Datei\nsenden;
+    fork again
+      :Lehrperson benachrichtigen;
+    fork again
+      :Zeitfenster als gebucht vermerken;
+    end merge
+    :Buchung abgeschlossen;
+    stop
+  else (Nein)
+    :Erneut freie Zeitfenster anzeigen;
+  endif
+endwhile (Nein)
+:Warteliste anbieten;
+|Studentin|
+if (Warteliste annehmen?) then (Ja)
+  |Terminplaner|
+  :Studentin auf Warteliste setzen;
+endif
+stop
+@enduml
