@@ -19,10 +19,9 @@ Use-Case „Auf Warteliste setzen“ andockt.
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
-
-- …
+- zunächst gab es einen Syntaxfehler: |Studentin| war unter Start, aber PlantUML verlangt, dass die erste Bahn vor start definiert wird.
+- eigentlich kein Fehler, aber der Agent hat keine [] genutzt bei Entscheidungen.
+- das Diagramm hat sogar einiges was ich vergessen habe: Prüfen, ob das Zeitfenster noch frei ist und nach der Anmelde-Verzweigung laufen beide Wege in eine Raute zusammen, und vor „Freie Zeitfenster anzeigen“ sammelt eine Raute den normalen Ablauf und den Rückweg. Bei mir münden mehrere Kanten ohne Raute in dieselbe Aktion.
 
 **Die Änderung um die Warteliste:** …
 
