@@ -56,30 +56,31 @@ Der Agent hat die Sichtbarkeitsmodifikatoren entfernt. Der Datentyp Text wurde d
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Rechtschreibung | berechtigt | fehler im Text können manchmal zu Missverständnisse führen |
+|verfällt und verfallen sind zwei unterschiedliche Zustände|berechtigt| verfällt ist an sich ein Vorgang oder Übergang, während verfallen ein Zustand ist|
+
 
 ## Ein System, vier Sichten
 
-<!-- Vor der nächsten Vorlesung. -->
+
 
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| zeitfenster | use case | use case | klasse | use case |
+|lehrperson | Akteur | Aktion | klasse | Aktion |
+|Studierende | Akteur| Klasse | Aktion |
+|Sekretariat| Akteur| | Klasse| | |
 
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
 
 ### Wo passt es nicht zusammen?
 
-- …
+- Im Zustandsdiagramm wechselt ein Zeitfenster zwischen Zuständen wie Frei, Gebucht und Abgesagt,aber in Klassendiagramm besitzt Zeitfenster  weder ein Attribut status noch eigene Zeit-Attribute
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** In allen Diagrammen musste dann überall Zeitfenster durch Termin ersetzt werden. und auch in den Dateien Vergleich.md und Zustand.md
