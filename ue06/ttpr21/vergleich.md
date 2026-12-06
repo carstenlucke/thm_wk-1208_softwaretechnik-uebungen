@@ -30,25 +30,33 @@ Use-Case „Auf Warteliste setzen“ andockt.
 
 ## Aufgabe 3 — Klassendiagramm
 
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
-
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | … |
+| technische statt fachlicher Datentypen | 0 | … |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | … |
+| fehlende oder abweichende Multiplizitäten | 2 | … |
+| Assoziation statt Komposition | 0 | … |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:** 
+
+ 1. Keine Sichtbarkeitszeichen mehr (+ entfernt) — Regel 5.
+2. Attributnamen in den Begriffen der Beschreibung (Kennung, Name, Titel, … statt kennung, name, …) — Regel 2.
+3. Zwei vertauschte Multiplizitäten korrigiert:
+- Zeitfenster "1" -- "0..1" Buchung (vorher Zeitfenster "0..1" -- "1" Buchung — „höchstens eine Buchung“ steht am Zeitfenster-Ende)
+- Sekretariat "0..1" -- "1..*" Lehrende (vorher Sekretariat "1..*" -- "0..1" Lehrende — „höchstens eines“ am Sekretariat-Ende, „mehrere“ am Lehrende-Ende)
+4. Assoziations-Labels nur aus Beschreibung 3: bietet an, besteht aus, nennt, betreut; Zeitfenster–Buchung ohne Label, weil die Beschreibung dort keinen Begriff nennt.
 
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
-
-- …
+- Modelliere nur Klassen, Attribute und Beziehungen, die in der Beschreibung stehen. Wo sie etwas offenlässt, ergänze nichts, sondern frage nach.
+- Verwende die Begriffe der Beschreibung für Klassen, Attribute und Assoziationen (z. B. „Zeitfenster“, „bietet an“, „betreut“).
+- Verwende keine künstlichen Schlüssel wie `id`. Ein Attribut ist nur dann ein Schlüssel, wenn die Beschreibung es nennt.
+- Gib jedem Attribut einen fachlichen Datentyp (z. B. `Kennung`, `Uhrzeit`, `Raum`), nie einen technischen wie `string`, `int` oder `date`.
+- Schreibe keine Operationen und keine Sichtbarkeitszeichen (`+`, `-`) in das Datenmodell.
+- Gib jeder Assoziation an beiden Enden eine Multiplizität. Die Zahl steht an dem Ende, dessen Klasse sie zählt: Bei `A "x" -- "y" B` zählt `x` die A je B und `y` die B je A. Lies jede Multiplizität zur Probe als Satz in beide Richtungen.
+- Verwende eine Komposition (`*--`), wenn ein Teil laut Beschreibung mit dem Ganzen gelöscht wird. Alle anderen Beziehungen sind einfache Assoziationen.
+- Verwende eine Generalisierung (`<|--`) für gemeinsame Attribute mehrerer Klassen. Die Unterklassen führen die Attribute der Oberklasse nicht erneut auf.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
