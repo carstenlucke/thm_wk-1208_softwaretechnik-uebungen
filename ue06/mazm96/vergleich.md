@@ -79,17 +79,29 @@ Allerdings hat der Agent nicht alle Regeln befolgt. Das Sekretariat wird weiterh
 
 ### Was kommt mehrfach vor?
 
+
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Zeitfenster | Zeitfenster buchen (Use-Case) | Zeitfenster auswählen (Aktion) | Zeitfenster (Klasse) | frei, gebucht, gesperrt (Zustände) |
+| Buchung | Buchung stornieren (Use-Case) | Buchung eintragen (Aktion) | Buchung (Klasse) | gebucht (Zustand eines Zeitfensters) |
+| Sprechstunde | Sprechstunde anlegen und absagen (Use-Cases) | Sprechstunde auswählen (Aktion) | Sprechstunde (Klasse) | Sprechstunde absagen (Übergang) |
+| Lehrperson | Lehrende (Akteur) | Lehrperson benachrichtigen (Aktion) | Lehrende (Klasse) | — |
+
 
 <!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
      vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
 
 ### Wo passt es nicht zusammen?
 
-- …
+- Die Warteliste kommt im Use-Case-Diagramm und im erweiterten Aktivitätsdiagramm vor. Im Klassendiagramm fehlt jedoch eine Klasse zur Verwaltung der Warteliste. Dadurch ist nicht ersichtlich, wie die Wartelisteneinträge gespeichert werden.
+
+- Im Use-Case-Diagramm heißt die Funktion „Zeitfenster buchen“. Im Aktivitätsdiagramm wird derselbe Vorgang durch mehrere Aktionen wie „Zeitfenster auswählen“ und „Buchung eintragen“ beschrieben. Die Bezeichnungen sind unterschiedlich, beziehen sich aber auf denselben Buchungsvorgang.
+
+- Im Klassendiagramm fehlt die Vererbung zwischen Studierende und Person. Außerdem wird Sekretariat fälschlich als Unterklasse von Person dargestellt. Diese Modellierungsfehler erschweren eine einheitliche Darstellung der beteiligten Rollen.
+
+- Das Zustandsdiagramm beschreibt die Zustände eines Zeitfensters, während das Aktivitätsdiagramm den Buchungsablauf zeigt. Beide ergänzen sich, haben aber unterschiedliche Schwerpunkte. Das ist kein Widerspruch.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 11 in 4 Dateien
+
