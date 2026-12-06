@@ -70,7 +70,8 @@ Allerdings hat der Agent nicht alle Regeln befolgt. Das Sekretariat wird weiterh
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Startübergang mit Auslöser „anlegen“ | berechtigt | Ein Übergang vom UML-Startknoten darf keinen auslösenden Trigger haben. Der Anfangszustand wird automatisch betreten. |
+| Zeitereignis „Beginn erreicht“ nicht in UML-Notation | berechtigt | Der Beginn ist ein Zeitereignis und sollte mit at(Beginn) dargestellt werden. |
 
 ## Ein System, vier Sichten
 
