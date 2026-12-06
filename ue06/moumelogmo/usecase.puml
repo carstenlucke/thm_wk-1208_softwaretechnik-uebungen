@@ -1,0 +1,60 @@
+@startuml usecase
+title Terminplaner der THM – Use-Case-Diagramm (Beschreibung 1)
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle hollow
+skinparam nodesep 25
+skinparam ranksep 80
+
+' Primäre Akteure
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariat" as Sekretariat
+
+' Externer Akteur (Sekundärsystem)
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Zeitfenster buchen\n--\nExtension Point:\nausgebucht" as UCBuchen
+  usecase "Auf Warteliste setzen" as UCWarteliste
+  usecase "Buchung stornieren" as UCStornieren
+  usecase "Buchung als iCal-Datei\nherunterladen" as UCIcal
+  usecase "Anmelden" as UCAnmelden
+  usecase "Lehrperson benachrichtigen" as UCLehrpersonBenachrichtigen
+  usecase "Sprechstunde absagen" as UCAbsagen
+  usecase "Buchende benachrichtigen" as UCBuchendeBenachrichtigen
+  usecase "Sprechstunde anlegen" as UCAnlegen
+}
+
+' Zuordnungen der Akteure zu den Use Cases
+Studierende -- UCBuchen
+Studierende -- UCStornieren
+Studierende -- UCIcal
+
+Lehrende -- UCAbsagen
+Lehrende -- UCAnlegen
+Sekretariat -- UCAnlegen
+
+UCAnmelden -right- Anmeldedienst
+' Beziehungen zwischen den Use Cases
+UCWarteliste .> UCBuchen : <<extend>>\n{Sprechstunde ist ausgebucht}
+
+UCAnlegen .> UCAnmelden : <<include>>
+UCBuchen .> UCAnmelden : <<include>>
+UCStornieren .> UCAnmelden : <<include>>
+UCAbsagen .> UCAnmelden : <<include>>
+
+UCAbsagen .> UCBuchendeBenachrichtigen : <<include>>
+UCStornieren .> UCLehrpersonBenachrichtigen : <<include>>
+
+note bottom of Sekretariat
+  Legt Sprechstunden für die
+  betreuten Lehrenden an.
+end note
+
+note right of Anmeldedienst
+  Prüft, ob die Anmeldung gilt.
+end note
+
+@enduml
