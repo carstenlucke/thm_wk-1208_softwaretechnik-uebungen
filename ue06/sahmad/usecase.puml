@@ -1,0 +1,26 @@
+@startuml
+actor "Lehrperson" as lehrperson
+actor "Student/in" as student
+actor "Sekretariat" as sekretariat
+actor "Anmeldedienst des Rechenzentrums" as anmeldedienst
+
+usecase "Sprechstunde anlegen" as uc_anlegen
+usecase "Sprechstunde absagen" as uc_absagen
+usecase "Sprechstunde buchen" as uc_buchen
+usecase "Buchung stornieren" as uc_stornieren
+usecase "Warteliste" as uc_warteliste
+usecase "iCal-Download" as uc_ical
+usecase "Benachrichtigungen" as uc_benachrichtigungen
+
+lehrperson -- uc_anlegen
+lehrperson -- uc_absagen
+student -- uc_buchen
+student -- uc_stornieren
+sekretariat -- uc_anlegen
+
+uc_buchen -<<include>>- anmeldedienst
+uc_stornieren -<<include>>- anmeldedienst
+uc_anlegen -<<include>>- anmeldedienst
+uc_absagen -<<include>>- anmeldedienst
+
+@enduml
