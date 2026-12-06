@@ -13,7 +13,7 @@
 ## Aufgabe 2 — Aktivitätsdiagramm
 
 
-- * *Reihenfolge und Struktur:* Im Diagramm vom Agenten stimmt die Reihenfolge genau mit dem Text überein (erst anmelden, dann freie Zeitfenster anzeigen). Auf meinem Blatt habe ich die freien Zeitfenster schon ganz oben rechts gezeichnet.
+ * *Reihenfolge und Struktur:* Im Diagramm vom Agenten stimmt die Reihenfolge genau mit dem Text überein (erst anmelden, dann freie Zeitfenster anzeigen). Auf meinem Blatt habe ich die freien Zeitfenster schon ganz oben rechts gezeichnet.
 * *Verzweigungen und Rückweg:* Der Agent schließt jede Verzweigung sauber mit einer Raute ab und führt den Pfeil bei „inzwischen vergeben“ klar zurück zu den freien Zeitfenstern. 
 * *Gleichzeitige Aktionen:* Beide Diagramme zeigen die drei Aktionen am Ende parallel (Bestätigung schicken, Lehrperson benachrichtigen, Zeitfenster vermerken). Der Agent nutzt dafür saubere Balken (Gabelung und Vereinigung) und ergänzt noch den Schritt „Die Buchung ist abgeschlossen“.
 
@@ -23,25 +23,25 @@ Wenn kein Zeitfenster mehr frei ist, bietet der Terminplaner die Warteliste an. 
 
 ## Aufgabe 3 — Klassendiagramm
 
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0| 0 |
+| technische statt fachlicher Datentypen | 0 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 1| 1 |
+| fehlende oder abweichende Multiplizitäten | 5 | 2 |
+| Assoziation statt Komposition | 1 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** …
-
+**Was die Regeln behoben haben und was nicht:**
+ Die Regeln haben id, technische Typen und die Komposition behoben, aber Vererbung und einige Details weichen noch ab.
+ 
 ### Meine Regeln für Datenmodelle
+- Nutze nur Klassen, Attribute und Beziehungen aus Beschreibung 3 (ohne Methoden und ohne id).
+- Nutze fachliche Typen (wie Kennung, Name, Datum, Uhrzeit, Raum, Zeitpunkt, Anliegen, Studiengang) statt String, int oder Date.
+- Schreibe an beide Seiten jeder Beziehung Multiplizitäten (z. B. 1, 0..1, 1..*, 0..*).
+- Nutze eine Komposition (ausgefüllte Raute) zwischen Sprechstunde und Zeitslot.
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
 
-- …
 
 ## Aufgabe 4 — Zustandsdiagramm
 
@@ -50,7 +50,8 @@ Wenn kein Zeitfenster mehr frei ist, bietet der Terminplaner die Warteliste an. 
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Fehlende Guard-Bedingung [bis zwei Stunden vor Beginn] am Übergang gebucht --> frei : stornieren (Beschreibung 4, ue06/fall.md, Z. 55–56; UML-Notation) | berechtigt | Ohne den Guard erlaubt das Modell das Stornieren auch noch innerhalb der letzten zwei Stunden vor Beginn, was Beschreibung 4 widerspricht. |
+
 
 ## Ein System, vier Sichten
 
