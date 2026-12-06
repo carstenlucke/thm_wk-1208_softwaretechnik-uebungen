@@ -1,0 +1,49 @@
+@startuml usecase
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as HRZ
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as UC_Anlegen
+  usecase "Zeitfenster buchen" as UC_Buchen
+  usecase "Buchung stornieren" as UC_Stornieren
+  usecase "Sprechstunde absagen" as UC_Absagen
+  usecase "Auf Warteliste setzen" as UC_Warteliste
+  usecase "iCal-Datei herunterladen" as UC_iCal
+  usecase "Am Hochschulkonto anmelden" as UC_Anmelden
+  usecase "Gebuchte benachrichtigen" as UC_Benachrichtigen
+  usecase "Lehrperson benachrichtigen" as UC_BenachrichtigenLehrperson
+  usecase "sich auf die Wartesliste setzen" as UC_WartelisteSetzen
+}
+
+Studierende --> UC_Buchen
+Studierende --> UC_Stornieren
+Studierende --> UC_iCal
+Studierende --> UC_WartelisteSetzen
+
+Lehrende --> UC_Anlegen
+Lehrende --> UC_Absagen
+
+Sekretariat --> UC_Anlegen
+
+UC_Buchen ..> UC_Anmelden : <<include>>
+UC_Stornieren ..> UC_Anmelden : <<include>>
+UC_Anlegen ..> UC_Anmelden : <<include>>
+UC_Absagen ..> UC_Anmelden : <<include>>
+
+UC_Anmelden --> HRZ
+
+UC_Warteliste ..> UC_Buchen : <<extend>>
+
+UC_Absagen ..> UC_Benachrichtigen : <<include>>
+UC_Stornieren ..> UC_BenachrichtigenLehrperson : <<include>>
+
+note right of UC_Warteliste
+  Bedingung: Sprechstunde ist ausgebucht
+end note
+
+@enduml
