@@ -1,0 +1,55 @@
+@startuml usecase
+' Use-Case-Diagramm zu Beschreibung 1 aus ue06/fall.md
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Lehrende" as L
+actor "Studierende" as S
+actor "Sekretariat" as Sek
+actor "Anmeldedienst\ndes Rechenzentrums" as AD <<System>>
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as UC_Anlegen
+  usecase "Sprechstunde absagen" as UC_Absagen
+  usecase "Zeitfenster buchen\n--\nextension points:\nSprechstunde ausgebucht" as UC_Buchen
+  usecase "Auf Warteliste setzen" as UC_Warteliste
+  usecase "Buchung stornieren" as UC_Stornieren
+  usecase "Buchung als iCal-Datei\nherunterladen" as UC_iCal
+  usecase "Mit Hochschulkonto anmelden" as UC_Anmelden
+}
+
+L   -- UC_Anlegen
+L   -- UC_Absagen
+Sek -- UC_Anlegen
+S   -- UC_Buchen
+S   -- UC_Stornieren
+S   -- UC_iCal
+
+UC_Anlegen    ..> UC_Anmelden : <<include>>
+UC_Absagen    ..> UC_Anmelden : <<include>>
+UC_Buchen     ..> UC_Anmelden : <<include>>
+UC_Stornieren ..> UC_Anmelden : <<include>>
+UC_Warteliste ..> UC_Buchen   : <<extend>>
+
+UC_Anmelden -- AD
+
+note right of UC_Anlegen
+  Der Terminplaner teilt die Sprechstunde
+  in Zeitfenster zu 15 Minuten.
+  Das Sekretariat legt nur für die
+  Lehrenden an, die es betreut.
+end note
+
+note right of UC_Absagen
+  Benachrichtigt alle, die ein
+  Zeitfenster gebucht haben.
+end note
+
+note right of UC_Stornieren
+  Benachrichtigt die Lehrperson.
+end note
+
+note bottom of UC_Warteliste
+  Bedingung: Sprechstunde ausgebucht
+end note
+@enduml
