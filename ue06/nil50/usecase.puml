@@ -1,0 +1,60 @@
+@startuml
+' Use-Case-Diagramm des Terminplaners nach Beschreibung 1 (ue06/fall.md)
+title Terminplaner der THM — Use-Case-Diagramm
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Student/in" as Studentin
+actor "Lehrperson" as Lehrperson
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as UCAnlegen
+  usecase "Sprechstunde ansehen" as UCAnsehen
+  usecase "Zeitfenster buchen" as UCBuchen
+  usecase "Auf Warteliste setzen" as UCWarteliste
+  usecase "Buchung stornieren" as UCStornieren
+  usecase "Sprechstunde absagen" as UCAbsagen
+  usecase "Benachrichtigung senden" as UCBenachrichtigen
+  usecase "iCal-Datei herunterladen" as UCIcal
+  usecase "Mit Hochschulkonto anmelden" as UCAnmelden
+  usecase "Anmeldung prüfen" as UCPruefen
+}
+
+Studentin --> UCBuchen
+Studentin --> UCStornieren
+Studentin --> UCIcal
+Studentin --> UCAnsehen
+
+Lehrperson --> UCAnlegen
+Lehrperson --> UCAbsagen
+
+Sekretariat --> UCAnlegen
+
+' Wer bucht, storniert, anlegt oder absagt, muss angemeldet sein.
+UCBuchen .> UCAnmelden : <<include>>
+UCStornieren .> UCAnmelden : <<include>>
+UCAnlegen .> UCAnmelden : <<include>>
+UCAbsagen .> UCAnmelden : <<include>>
+
+' Die Gültigkeit der Anmeldung prüft der Anmeldedienst des Rechenzentrums.
+UCAnmelden .> UCPruefen : <<include>>
+UCPruefen -- Anmeldedienst
+
+' Die Warteliste ergänzt das Buchen nur, wenn die Sprechstunde ausgebucht ist.
+UCWarteliste .> UCBuchen : <<extend>>\n[Sprechstunde ausgebucht]
+
+' Bei einer Absage werden alle mit Buchung benachrichtigt,
+' bei einer Stornierung die Lehrperson.
+UCAbsagen .> UCBenachrichtigen : <<include>>
+UCStornieren .> UCBenachrichtigen : <<include>>
+
+note bottom of UCBenachrichtigen
+  Absage: alle, die ein Zeitfenster
+  gebucht haben
+  Stornierung: die Lehrperson
+end note
+
+@enduml
