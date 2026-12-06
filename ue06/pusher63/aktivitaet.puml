@@ -1,0 +1,42 @@
+@startuml
+' Aufgabenstellung: ue06/fall.md, Beschreibung 2
+skinparam shadowing false
+title Ein Zeitfenster buchen – Aktivitätsdiagramm
+
+|Studentin|
+start
+:Wählt eine Sprechstunde;
+if (Noch nicht angemeldet?) then (ja)
+  :Meldet sich mit Hochschulkonto an;
+endif
+
+repeat
+  |Terminplaner|
+  :Zeigt freie Zeitfenster;
+  if (Noch ein freies Zeitfenster verfügbar?) then (nein)
+    :Bietet Warteliste an;
+    |Studentin|
+    if (Warteliste erwünscht?) then (ja)
+      |Terminplaner|
+      :Setzt Studentin auf Warteliste;
+    endif
+    stop
+  endif
+  |Studentin|
+  :Wählt ein Zeitfenster;
+  :Trägt Anliegen ein;
+  |Terminplaner|
+  :Prüft Verfügbarkeit erneut;
+repeat while (Zeitfenster inzwischen vergeben?) is (ja) not (nein)
+
+|Terminplaner|
+:Trägt Buchung ein;
+fork
+  :Sendet Bestätigung mit iCal-Datei an Studentin;
+fork again
+  :Benachrichtigt Lehrperson;
+fork again
+  :Markiert Zeitfenster als gebucht;
+end fork
+stop
+@enduml
