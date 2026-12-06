@@ -1,0 +1,44 @@
+@startuml usecase
+title Terminplaner — Use-Case-Diagramm
+
+left to right direction
+
+actor "Studierende" as Student
+actor "Lehrende" as Lehrend
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst\ndes Rechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Zeitfenster buchen" as Buchen
+  usecase "Auf Warteliste setzen" as Warteliste
+  usecase "Buchung stornieren" as Stornieren
+  usecase "Sprechstunde anlegen" as Anlegen
+  usecase "Sprechstunde absagen" as Absagen
+  usecase "Buchung als iCal-Datei\nherunterladen" as ICal
+  usecase "Anmelden mit\nHochschulkonto" as Anmelden
+  usecase "Anmeldung prüfen" as Pruefen
+  usecase "Gebuchte benachrichtigen" as BenachrichtigenAlle
+  usecase "Lehrperson benachrichtigen" as BenachrichtigenLehrperson
+}
+
+Student --> Buchen
+Student --> Stornieren
+Student --> ICal
+Lehrend --> Anlegen
+Sekretariat --> Anlegen
+Lehrend --> Absagen
+
+Warteliste .> Buchen : <<extend>>\n(wenn ausgebucht)
+
+Buchen ..> Anmelden : <<include>>
+Stornieren ..> Anmelden : <<include>>
+Anlegen ..> Anmelden : <<include>>
+Absagen ..> Anmelden : <<include>>
+Anmelden .. Pruefen : <<include>>
+
+Absagen ..> BenachrichtigenAlle : <<include>>
+Stornieren ..> BenachrichtigenLehrperson : <<include>>
+
+Pruefen -- Anmeldedienst
+
+@enduml
