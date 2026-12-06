@@ -1,0 +1,43 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Studierende" as Student
+actor "Lehrende" as Lehrende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst\n(Rechenzentrum)" as Anmeldedienst
+
+rectangle "Terminplaner" {
+    usecase "Sprechstunde anlegen" as UC_Anlegen
+    usecase "Zeitfenster buchen\n[ausgebucht]" as UC_Buchen
+    usecase "Auf Warteliste setzen" as UC_Warteliste
+    usecase "Buchung stornieren" as UC_Stornieren
+    usecase "Sprechstunde absagen" as UC_Absagen
+    usecase "iCal-Datei herunterladen" as UC_iCal
+    usecase "Anmelden" as UC_Anmelden
+    usecase "Benachrichtigen" as UC_Benachrichtigen
+}
+
+Student --> UC_Buchen
+Student --> UC_Stornieren
+Student --> UC_Warteliste
+Student --> UC_iCal
+
+Lehrende --> UC_Anlegen
+Lehrende --> UC_Absagen
+
+Sekretariat --> UC_Anlegen
+
+Anmeldedienst --> UC_Anmelden
+
+UC_Warteliste ..> UC_Buchen : <<extend>>
+
+UC_Buchen ..> UC_Anmelden : <<include>>
+UC_Stornieren ..> UC_Anmelden : <<include>>
+UC_Anlegen ..> UC_Anmelden : <<include>>
+UC_Absagen ..> UC_Anmelden : <<include>>
+
+UC_Absagen ..> UC_Benachrichtigen : <<include>>
+UC_Stornieren ..> UC_Benachrichtigen : <<include>>
+
+@enduml
