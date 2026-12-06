@@ -60,8 +60,6 @@ Use-Case „Auf Warteliste setzen“ andockt.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
@@ -75,14 +73,16 @@ Use-Case „Auf Warteliste setzen“ andockt.
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
-
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
+| Studierende | Akteur | Studentin | Studierende | — |
+| Lehrperson | Akteur |  — | Lehrperson | — |
+| Sprechstunde | Use-Case-Feld | Sprechstunde auswählen | Sprechstunde | — |
+| Zeitfenster | — | Zeitfenster auswählen | Zeitfenster | gebucht, gesperrt, abgesagt |
+| Buchung | Buchung buchen/stornieren/absagen | Buchen | Buchung | Buchung |
+| Anmeldung | Anmeldedienst | Anmeldung mit Hochschulkonto | Konto | — |
 
 ### Wo passt es nicht zusammen?
 
-- …
+- 
 
 ### Aus „Zeitfenster“ wird „Termin“
 
