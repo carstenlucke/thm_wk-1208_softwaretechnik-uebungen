@@ -17,6 +17,18 @@ label ZeitfensterAnzeigen
 |Terminplaner|
 :Freie Zeitfenster anzeigen;
 
+if (Freies Zeitfenster verfügbar?) then (Ja)
+else (Nein)
+  |Studentin|
+  if (Auf Warteliste setzen lassen?) then (Ja)
+    |Terminplaner|
+    :Studentin auf Warteliste eintragen;
+    stop
+  else (Nein)
+    stop
+  endif
+endif
+
 |Studentin|
 :Zeitfenster auswählen;
 :Anliegen eintragen;

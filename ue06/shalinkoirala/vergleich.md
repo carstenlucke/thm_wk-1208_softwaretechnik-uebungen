@@ -11,24 +11,21 @@
      Erfundenes und Fehlendes, Use-Case oder Schritt, «include» und
      «extend», den Anmeldedienst. -->
 
-- …
+- Im Agentendiagramm fehlte die Möglichkeit, sich beim Buchen auf eine Warteliste setzen zu lassen.
 
-**Meine Korrektur in `usecase.puml`:** …
+**Meine Korrektur in `usecase.puml`:**  
+Ich habe „Auf Warteliste setzen“ als Erweiterung von „Zeitfenster buchen“ mit `<<extend>>` ergänzt.
+
 
 <!-- Schritt 6: was Sie selbst im Text geändert haben und warum. -->
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
+- Der ursprüngliche Ablauf berücksichtigte nicht den Fall, dass kein freies Zeitfenster mehr verfügbar ist.
+- Die Verfügbarkeitsprüfung nach der Auswahl eines Zeitfensters war bereits vorhanden.
 
-- …
-
-**Die Änderung um die Warteliste:** …
-
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
-
+**Die Änderung um die Warteliste:**  
+Der Agent ergänzte nach der Anzeige der freien Zeitfenster eine Entscheidung, ob ein freies Zeitfenster verfügbar ist. Wenn keines verfügbar ist, kann die Studentin wählen, ob sie auf die Warteliste gesetzt werden möchte. Bei Zustimmung trägt der Terminplaner sie ein; anschließend endet der Ablauf. Bei Ablehnung endet er ebenfalls. Der bisherige Buchungsablauf bleibt unverändert.
 
 ## Aufgabe 3 — Klassendiagramm
 
