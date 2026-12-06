@@ -72,7 +72,16 @@
 
 ### Wo passt es nicht zusammen?
 
-- …
+- **Warteliste ohne Datenort.** `Auf Warteliste setzen` (Use-Case, erweitert `Zeitfenster buchen`) und die Aktion „Setzt die Studentin auf die Warteliste“ (Aktivität) haben im Klassendiagramm keine Entsprechung: Es gibt weder eine Klasse `Warteliste` noch eine Beziehung zwischen `Studierende` und `Sprechstunde`, an der ein Wartelistenplatz hängt.
+- **Sperren fehlt als Use-Case.** Das Zustandsdiagramm kennt `gesperrt` mit `sperren` und `freigeben`; im Use-Case-Diagramm gibt es dafür keinen Use-Case der Lehrenden. Im Klassendiagramm hat `Zeitfenster` außerdem kein Attribut, das diesen Zustand aufnimmt.
+- **Zustände ohne Ort im Klassendiagramm.** `Zeitfenster` ist dort eine leere Klasse; `frei`, `gebucht`, `gesperrt`, `abgesagt`, `wahrgenommen` und `verfallen` kommen nicht vor. `gebucht` lässt sich höchstens aus der 0..1-Buchung ableiten, die übrigen gar nicht. Besonders `abgesagt` betrifft laut Zustandsdiagramm das ganze Zeitfenster, im Klassendiagramm gibt es aber auch an `Sprechstunde` keinen Status.
+- **Löschen oder abgesagt?** Die Komposition `Sprechstunde *-- Zeitfenster` sagt, ein Zeitfenster wird mit seiner Sprechstunde gelöscht. Das Zustandsdiagramm führt abgesagte Zeitfenster dagegen in einen Endzustand `abgesagt`, in dem sie weiter existieren. Das Klassendiagramm kennt nur den ersten Weg; für den zweiten fehlt ein Status.
+- **iCal: herunterladen oder geschickt bekommen?** Im Use-Case-Diagramm ist `iCal-Datei herunterladen` ein eigener, von Studierenden ausgelöster Use-Case; in der Aktivität schickt der Terminplaner die iCal-Datei automatisch als Teil der Buchungsbestätigung. Außerdem bindet `Zeitfenster buchen` den iCal-Use-Case nicht per «include» ein.
+- **Benachrichtigung beim Buchen fehlt im Use-Case.** Die Aktivität benachrichtigt im Buchungsablauf die Lehrperson; im Use-Case-Diagramm ist `Benachrichtigen` nur von `Sprechstunde absagen` und `Buchung stornieren` eingebunden, nicht von `Zeitfenster buchen`.
+- **Anmeldung: prüfen oder nur behaupten?** Der Use-Case `Mit Hochschulkonto anmelden` hat den `Anmeldedienst` als Akteur, der die Anmeldung prüft. Die Aktivität enthält nur die Aktion der Studentin „Meldet sich mit dem Hochschulkonto an“, aber keine Prüfung durch den Anmeldedienst und keine Verzweigung „Anmeldung gültig?“.
+- **Sekretariat ohne Konto.** Im Use-Case-Diagramm legt das Sekretariat Sprechstunden an und muss dafür laut «include» angemeldet sein. Im Klassendiagramm ist `Sekretariat` keine `Person` und hat kein `Hochschulkonto`; damit fehlt die Datengrundlage für diese Anmeldung.
+- **15-Minuten-Zeitfenster ohne eigene Zeitangabe.** Der Use-Case nennt die Unterteilung in 15-Minuten-Fenster; im Zustandsdiagramm fehlt am Übergang `gebucht --> frei : stornieren` die Bedingung „nur bis zwei Stunden vor Beginn“, und `wahrgenommen` sowie `verfallen` hängen an `Beginn erreicht`. Im Klassendiagramm hat `Zeitfenster` weder Beginn noch Ende; nur `Sprechstunde` trägt `beginn` und `ende`. Damit fehlt die Zeitangabe, an der die Frist und der Zustandswechsel festgemacht werden.
+- **Namen laufen auseinander.** `Lehrende(r)` (Use-Case) heißt im Klassendiagramm `Lehrperson`; `Studierende(r)` heißt dort `Studierende` und in der Aktivität `Studentin`; der Use-Case `Zeitfenster buchen` heißt in der Aktivität `Ein Zeitfenster buchen`. Gemeint ist jeweils dasselbe, aber ein Modellwerkzeug würde daraus verschiedene Elemente machen.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
