@@ -54,25 +54,33 @@ Der Agent hat selbstständig entschieden, dass der Ablauf auch bei Ablehnung der
 
 ## Aufgabe 3 — Klassendiagramm
 
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
-
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | 0 |
+| technische statt fachlicher Datentypen | 0 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | 0 |
+| fehlende oder abweichende Multiplizitäten | 2 | 1 |
+| Assoziation statt Komposition | 0 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:** 
+
+Durch die Regeln wurde die fehlende Multiplizität an der Komposition zwischen Sprechstunde und Zeitfenster ergänzt.
+
+Die fehlerhafte Multiplizität zwischen Sekretariat und Lehrperson wurde jedoch nicht korrigiert. Der Agent hat im Diagramm weiterhin „1“ statt „0..1“ angegeben, obwohl er in seinen Erläuterungen die korrekte Multiplizität nennt.
+
+Die Regel ist eindeutig formuliert. Der Agent hat sie zwar verstanden, aber nicht konsequent umgesetzt.
 
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
+- Verwende ausschließlich fachlich begründete Schlüssel, die in der Beschreibung genannt werden.
+- Verwende fachliche Datentypen wie Kennung, Datum, Uhrzeit oder Raum.
+- Modelliere ausschließlich die in der Beschreibung genannten Klassen und Attribute.
+- Stelle das Datenmodell ohne Operationen dar.
+- Gib an beiden Enden jeder Assoziation und Komposition die fachlich korrekten Multiplizitäten an.
+- Verwende eine Komposition, wenn die Teile mit dem Ganzen gelöscht werden.
+- Verwende Generalisierungen für gemeinsame Eigenschaften verwandter Klassen.
 
-- …
+
 
 ## Aufgabe 4 — Zustandsdiagramm
 
