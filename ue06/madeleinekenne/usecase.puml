@@ -7,7 +7,7 @@ skinparam actorStyle awesome
 
 actor "Studierende" as Studierende
 actor "Lehrende" as Lehrende
-actor "Sekretariate" as Sekretariate
+actor "Sekretariate" as Sekretariate*
 actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst <<externes System>>
 
 rectangle "Terminplaner" {
