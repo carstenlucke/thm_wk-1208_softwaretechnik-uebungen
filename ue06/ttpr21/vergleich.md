@@ -22,11 +22,11 @@ Use-Case „Auf Warteliste setzen“ andockt.
 - zunächst gab es einen Syntaxfehler: |Studentin| war unter Start, aber PlantUML verlangt, dass die erste Bahn vor start definiert wird.
 - eigentlich kein Fehler, aber der Agent hat keine [] genutzt bei Entscheidungen.
 - das Diagramm hat sogar einiges was ich vergessen habe: Prüfen, ob das Zeitfenster noch frei ist und nach der Anmelde-Verzweigung laufen beide Wege in eine Raute zusammen, und vor „Freie Zeitfenster anzeigen“ sammelt eine Raute den normalen Ablauf und den Rückweg. Bei mir münden mehrere Kanten ohne Raute in dieselbe Aktion.
+- Der Rückweg „nein“ führt an die richtige Stelle (zu „Freie Zeitfenster anzeigen“), und „zugleich“ ist als Gabelung mit Vereinigung gezeichnet. Hier stimmte der Agent.
 
-**Die Änderung um die Warteliste:** …
+**Die Änderung um die Warteliste:** 
 
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+ Der Agent hat nach „Freie Zeitfenster anzeigen“ eine Verzweigung eingefügt: Ist kein Zeitfenster mehr frei, bietet der Terminplaner die Warteliste an. Nimmt die Studentin an, wird sie auf die Warteliste gesetzt, und der Ablauf endet in einem Endknoten. `git diff` zeigt 10 neue Zeilen und sonst keine Umstellung. Eine Annahme hat der Agent selbst ergänzt: Lehnt die Studentin ab, endet der Ablauf ebenfalls. Der Auftrag sagt dazu nichts. Außerdem liegt die Entscheidung „Warteliste annehmen?“ in der Bahn des Terminplaners, obwohl die Studentin sie trifft.
 
 ## Aufgabe 3 — Klassendiagramm
 
