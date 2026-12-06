@@ -1,0 +1,23 @@
+@startuml
+
+[*] --> Frei : Zeitfenster angelegt
+
+Frei --> Gebucht : Buchung
+Gebucht --> Frei : Buchung storniert\n[bis 2 Stunden vor Beginn]
+
+Frei --> Gesperrt : Lehrperson sperrt
+Gesperrt --> Frei : Lehrperson gibt frei
+
+Frei --> Abgesagt : Sprechstunde abgesagt
+Gebucht --> Abgesagt : Sprechstunde abgesagt
+Gesperrt --> Abgesagt : Sprechstunde abgesagt
+
+Gebucht --> Wahrgenommen : Beginn erreicht
+Frei --> Verfallen : Beginn erreicht
+Gesperrt --> Verfallen : Beginn erreicht
+
+Abgesagt --> [*]
+Wahrgenommen --> [*]
+Verfallen --> [*]
+
+@enduml

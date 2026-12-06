@@ -1,23 +1,12 @@
 # Von Hand und mit dem Agenten — Terminplaner für die THM
 
-<!-- Aufgaben 1 bis 4 des Übungsblatts und „Vor der nächsten Vorlesung“.
-     Ersetzen Sie jedes „…“ durch Ihre Angabe und fügen Sie so viele
-     Zeilen hinzu, wie Sie benötigen. Löschen Sie die Kommentare, sobald
-     Sie fertig sind. -->
-
 ## Aufgabe 1 — Use-Case-Diagramm
-
-<!-- Schritt 5: Was hat der Agent anders gemacht als Sie? Achten Sie auf
-     Erfundenes und Fehlendes, Use-Case oder Schritt, «include» und
-     «extend», den Anmeldedienst. -->
 
 - Im Agentendiagramm fehlte die Möglichkeit, sich beim Buchen auf eine Warteliste setzen zu lassen.
 
 **Meine Korrektur in `usecase.puml`:**  
 Ich habe „Auf Warteliste setzen“ als Erweiterung von „Zeitfenster buchen“ mit `<<extend>>` ergänzt.
 
-
-<!-- Schritt 6: was Sie selbst im Text geändert haben und warum. -->
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
@@ -53,30 +42,28 @@ Das erste Klassendiagramm enthielt bereits keine Verstöße gegen die Modellieru
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
-
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Übergänge von Abgesagt, Wahrgenommen und Verfallen zum Endzustand `[*]` | Nicht berechtigt | Die drei Zustände sind terminal und besitzen keine ausgehenden Übergänge. Der Übergang zum UML-Endzustand stellt das Ende des Zustandsablaufs korrekt dar. |
 
 ## Ein System, vier Sichten
-
-<!-- Vor der nächsten Vorlesung. -->
 
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
-
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
+| Sprechstunde | anlegen, absagen | auswählen | Sprechstunde | — |
+| Zeitfenster | buchen, stornieren | anzeigen, auswählen, Verfügbarkeit prüfen | Zeitfenster | Frei, Gebucht, Gesperrt |
+| Buchung | Zeitfenster buchen, Buchung stornieren | Buchung eintragen | Buchung | Gebucht, Wahrgenommen |
+| Hochschulkonto | Anmelden | Mit Hochschulkonto anmelden | — | — |
+| Warteliste | Auf Warteliste setzen | Studentin auf Warteliste eintragen | — | — |
 
 ### Wo passt es nicht zusammen?
 
-- …
+Die Warteliste kommt im Use-Case- und Aktivitätsdiagramm vor, wird aber im Klassendiagramm nicht als eigene Klasse dargestellt. Im Zustandsdiagramm gibt es ebenfalls keinen eigenen Wartelisten-Zustand. Die Warteliste wird dort als zusätzlicher Ablauf und nicht als Zustand eines Zeitfensters behandelt.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+Der Begriff „Zeitfenster“ kommt in den digitalen Modellen vor. Bei einer Umbenennung in „Termin“ müssten die Bezeichnungen in folgenden Dateien angepasst werden:
+
+**Stellen:** `usecase.puml`, `aktivitaet.puml`, `klassen.md`, `klassen-regeln.md` und `zustand.md` — insgesamt 5 Dateien.
