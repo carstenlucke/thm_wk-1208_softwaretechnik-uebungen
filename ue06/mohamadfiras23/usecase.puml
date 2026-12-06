@@ -1,0 +1,64 @@
+@startuml
+left to right direction
+title Terminplaner der THM – Use-Case-Diagramm (Beschreibung 1)
+
+actor Studierende
+actor Lehrende
+actor Sekretariate
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Mit Hochschulkonto\nanmelden" as Anmelden
+  usecase "Anmeldung prüfen" as Pruefen
+  usecase "Sprechstunde anlegen" as Anlegen
+  usecase "In Zeitfenster zu\n15 Minuten aufteilen" as Aufteilen
+  usecase "Freies Zeitfenster buchen\n--\nErweiterungspunkt:\nVerfügbarkeit prüfen" as Buchen
+  usecase "Auf Warteliste setzen lassen" as Warteliste
+  usecase "Buchung stornieren" as Stornieren
+  usecase "Lehrperson benachrichtigen" as LehrpersonBenachrichtigen
+  usecase "Sprechstunde absagen" as Absagen
+  usecase "Alle Personen mit\nBuchung benachrichtigen" as StudierendeBenachrichtigen
+  usecase "Buchung als iCal-Datei\nherunterladen" as Herunterladen
+}
+
+Studierende -- Anmelden
+Lehrende -- Anmelden
+Sekretariate -- Anmelden
+Anmeldedienst -- Pruefen
+Anmelden ..> Pruefen : <<include>>
+
+Lehrende -- Anlegen
+Sekretariate -- Anlegen
+Anlegen ..> Aufteilen : <<include>>
+
+Studierende -- Buchen
+Studierende -- Warteliste
+Warteliste ..> Buchen : <<extend>>\n[Sprechstunde ausgebucht]\nbei: Verfügbarkeit prüfen
+
+Studierende -- Stornieren
+Stornieren ..> LehrpersonBenachrichtigen : <<include>>
+Lehrende -- LehrpersonBenachrichtigen
+
+Lehrende -- Absagen
+Absagen ..> StudierendeBenachrichtigen : <<include>>
+Studierende -- StudierendeBenachrichtigen
+
+Studierende -- Herunterladen
+
+note bottom of Anmelden
+  Vorbedingung für Buchen, Stornieren,
+  Anlegen und Absagen:
+  gültige Anmeldung mit Hochschulkonto.
+end note
+
+note bottom of Anlegen
+  Angaben: Datum, Beginn, Ende und Ort.
+  Sekretariate legen Sprechstunden nur
+  für die von ihnen betreuten Lehrenden an.
+end note
+
+note bottom of Herunterladen
+  Jede Buchung kann als iCal-Datei
+  heruntergeladen werden.
+end note
+@enduml

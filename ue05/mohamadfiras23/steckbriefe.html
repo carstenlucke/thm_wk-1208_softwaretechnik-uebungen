@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Das durchsuchbare Steckbrief-Verzeichnis der Softwaretechnik an der THM.">
+  <title>Steckbriefe · Softwaretechnik · THM</title>
+  <style>
+    :root {
+      --thm-gruen: #80BA24;
+      --thm-grau: #4A5C66;
+      --thm-rot: #9C132E;
+      --thm-gelb: #F4AA00;
+      --thm-hellblau: #00B8E4;
+      --thm-blau: #002878;
+      --weiss: #FFFFFF;
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--thm-grau);
+      background: var(--weiss);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-size: 1rem; line-height: 1.6; }
+    button, input { font: inherit; border-radius: 0; }
+    button { cursor: pointer; }
+    a { color: var(--thm-blau); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .15em; }
+    :focus-visible { outline: 3px solid var(--thm-blau); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .sprunglink { position: absolute; left: 1rem; top: -8rem; padding: .6rem 1rem; background: var(--weiss); z-index: 2; }
+    .sprunglink:focus { top: 1rem; }
+    .kopf { border-top: .65rem solid var(--thm-gruen); border-bottom: 1px solid var(--thm-grau); }
+    .kopf-inhalt, main, footer { width: min(100% - 3rem, 78rem); margin-inline: auto; }
+    .kopf-inhalt { display: flex; align-items: center; gap: 1.5rem; padding-block: 1.25rem; }
+    .wortmarke { font-weight: 800; font-size: 2rem; letter-spacing: -.07em; border-left: .4rem solid var(--thm-gruen); padding-left: .7rem; }
+    .hochschule { line-height: 1.3; font-size: .9rem; }
+    .fach { margin-left: auto; text-align: right; font-size: .9rem; }
+    .einstieg { padding-block: 2.5rem 2rem; }
+    .rubrik { margin: 0 0 .4rem; font-size: .85rem; font-weight: bold; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.15; margin: 0 0 1rem; letter-spacing: -.03em; }
+    .einstieg > p:last-child { margin: 0; max-width: 65ch; }
+    .verzeichnis { display: grid; grid-template-columns: minmax(16rem, 21rem) minmax(0, 1fr); border: 1px solid var(--thm-grau); margin-bottom: 2rem; }
+    .auswahl { border-right: 1px solid var(--thm-grau); min-width: 0; }
+    .suche { padding: 1.3rem; border-bottom: 1px solid var(--thm-grau); }
+    h2 { margin: 0 0 .8rem; font-size: 1.3rem; line-height: 1.3; }
+    label { display: block; font-weight: bold; margin-bottom: .4rem; }
+    .suchfeld { display: flex; gap: .5rem; }
+    input { width: 100%; min-width: 0; padding: .65rem; border: 1px solid var(--thm-grau); color: var(--thm-grau); background: var(--weiss); }
+    input::placeholder { color: var(--thm-grau); opacity: 1; }
+    .zuruecksetzen { padding: .5rem .75rem; border: 1px solid var(--thm-grau); background: var(--weiss); color: var(--thm-grau); }
+    .zuruecksetzen:hover { border-color: var(--thm-blau); color: var(--thm-blau); }
+    .suchhilfe, .anzahl { font-size: .85rem; margin: .6rem 0 0; }
+    .anzahl { font-weight: bold; }
+    .liste { list-style: none; margin: 0; padding: .65rem; max-height: 38rem; overflow-y: auto; scrollbar-color: var(--thm-grau) var(--weiss); }
+    .liste li + li { margin-top: .25rem; }
+    .person { display: block; width: 100%; text-align: left; background: var(--weiss); color: var(--thm-grau); border: 1px solid var(--weiss); border-left: .35rem solid var(--weiss); padding: .65rem .75rem; overflow-wrap: anywhere; }
+    .person:hover { border-color: var(--thm-grau); }
+    .person[aria-current="true"] { border-color: var(--thm-grau); border-left-color: var(--thm-gruen); font-weight: bold; }
+    .person:focus-visible { outline-offset: -3px; }
+    .kein-treffer { padding: 1.3rem; margin: 0; }
+    .detail { min-width: 0; padding: clamp(1.3rem, 3vw, 2.5rem); }
+    .detail-kopf { border-bottom: .3rem solid var(--thm-gruen); padding-bottom: 1.3rem; margin-bottom: 1.5rem; }
+    .detail-kopf h2 { font-size: clamp(1.5rem, 3vw, 2rem); overflow-wrap: anywhere; margin-bottom: .65rem; }
+    .profil { display: inline-block; font-weight: bold; }
+    .quelle { font-size: .85rem; margin: .8rem 0 0; overflow-wrap: anywhere; }
+    .inhalt { overflow-wrap: anywhere; }
+    .inhalt h3 { font-size: 1.1rem; margin: 1.75rem 0 .6rem; }
+    .inhalt h3:first-child { margin-top: 0; }
+    .inhalt p { margin: 0 0 1rem; white-space: pre-wrap; }
+    .inhalt ul { padding-left: 1.4rem; }
+    .inhalt li { white-space: pre-wrap; margin-block: .3rem; }
+    .originaltitel { font-size: .9rem; }
+    .datenschutz { border-left: .3rem solid var(--thm-gelb); padding-left: .8rem; font-size: .85rem; }
+    .leer { padding-block: 1rem; }
+    noscript p { border-left: .3rem solid var(--thm-rot); padding: 1rem; }
+    footer { font-size: .85rem; padding-block: 0 2rem; }
+    footer p { margin: .5rem 0; }
+    @media (max-width: 44rem) {
+      .kopf-inhalt, main, footer { width: min(100% - 2rem, 78rem); }
+      .kopf-inhalt { flex-wrap: wrap; gap: .75rem; }
+      .fach { margin-left: 0; flex-basis: 100%; text-align: left; }
+      .einstieg { padding-block: 1.8rem; }
+      .verzeichnis { grid-template-columns: minmax(0, 1fr); }
+      .auswahl { border-right: 0; border-bottom: 1px solid var(--thm-grau); }
+      .liste { max-height: 16rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="sprunglink" href="#steckbrief">Zum gewählten Steckbrief</a>
+  <header class="kopf">
+    <div class="kopf-inhalt">
+      <span class="wortmarke" aria-label="THM">THM</span>
+      <span class="hochschule">Technische Hochschule<br>Mittelhessen</span>
+      <span class="fach">Softwaretechnik<br>Unser Steckbrief-Verzeichnis</span>
+    </div>
+  </header>
+  <main>
+    <section class="einstieg" aria-labelledby="seitentitel">
+      <p class="rubrik">Menschen im Modul</p>
+      <h1 id="seitentitel">Wer steckt dahinter?</h1>
+      <p>Benutzernamen entdecken, Studiengänge durchsuchen und die Menschen im Modul kennenlernen. Wähle einen Eintrag für den vollständigen Steckbrief.</p>
+    </section>
+    <noscript><p>Bitte aktiviere JavaScript, um die eingebetteten Steckbriefe anzuzeigen und zu durchsuchen. Eine Internetverbindung ist dafür nicht erforderlich.</p></noscript>
+    <div class="verzeichnis">
+      <section class="auswahl" aria-labelledby="listentitel">
+        <div class="suche">
+          <h2 id="listentitel">Alle Steckbriefe</h2>
+          <label for="suche">Benutzername oder Studiengang</label>
+          <div class="suchfeld">
+            <input id="suche" type="search" placeholder="z. B. Wirtschaftsinformatik" aria-describedby="suchhilfe anzahl" autocomplete="off" spellcheck="false">
+            <button id="zuruecksetzen" class="zuruecksetzen" type="button" aria-label="Suche zurücksetzen" title="Suche zurücksetzen">↺</button>
+          </div>
+          <p id="suchhilfe" class="suchhilfe">Mehrere Suchbegriffe grenzen die Treffer ein. Groß- und Kleinschreibung spielen keine Rolle.</p>
+          <p id="anzahl" class="anzahl" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <ul id="liste" class="liste" aria-label="Steckbrief auswählen"></ul>
+        <p id="kein-treffer" class="kein-treffer" hidden>Keine passenden Steckbriefe. Probiere einen anderen Suchbegriff.</p>
+      </section>
+      <article id="steckbrief" class="detail" aria-labelledby="detailtitel" tabindex="-1">
+        <div id="detail-kopf" class="detail-kopf">
+          <p class="rubrik">Ausgewählter Steckbrief</p>
+          <h2 id="detailtitel"></h2>
+          <a id="profil" class="profil" href="https://github.com/">GitHub-Profil ansehen ↗</a>
+          <p id="quelle" class="quelle"></p>
+        </div>
+        <div id="inhalt" class="inhalt"></div>
+        <p id="datenschutz" class="datenschutz" hidden>In dieser eingebetteten Kopie wurden Klarnamen gemäß den Repository-Regeln durch die Benutzerkennung ersetzt. Die Quelldatei bleibt unverändert.</p>
+        <p id="detail-leer" class="leer" hidden>Kein Steckbrief ausgewählt. Passe die Suche an, um wieder einen Eintrag anzuzeigen.</p>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <p>Quelle: ue01/steckbriefe/ · Vorlage und Beispiel sind nicht enthalten.</p>
+    <p>Die Steckbriefe sind lokal eingebettet. Nur ein Klick auf einen GitHub-Profillink führt ins Internet.</p>
+    <p>Benutzerkennungen entsprechen den Dateinamen; mf23 wird als mohamadfiras23 angezeigt. Gestaltung nach dem Skill thm-cd.</p>
+  </footer>
+  <!-- Datenstand aus den Quelldateien; keine externen Abhängigkeiten. -->
+  <script id="steckbrief-daten" type="application/json">
+[
+  {
+    "datei": "aalg.md",
+    "benutzername": "aalg",
+    "profil": "https://github.com/aalg",
+    "text": "# Steckbrief aalg\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 5. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nEinführung in die Programmierung absolviert. Auf IntelliJ gearbeitet mit Java.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nErklärungen so gut wie es geht zu übermitteln.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "aayd.md",
+    "benutzername": "aayd",
+    "profil": "https://github.com/aayd",
+    "text": "# Steckbrief aayd\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik, 5. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe bereits in Hochschulprojekten mit verschiedenen Programmiersprachen und Technologien gearbeitet und dabei Erfahrungen mit Git und GitHub gesammelt.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte meine Kenntnisse in der Softwareentwicklung erweitern und lernen, wie man Softwareprojekte strukturiert und erfolgreich umsetzt.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "adni.md",
+    "benutzername": "adni",
+    "profil": "https://github.com/adni",
+    "text": "# Steckbrief \u003cadni\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik und 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "AF.md",
+    "benutzername": "AF",
+    "profil": "https://github.com/AF",
+    "text": "# Steckbrief AF\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nSelbst bisher nicht wirklich programmiert. \r\nAktuell CS Managerin bei einem FinTech und betreue zwei Softwarelösungen für den öffentlichen Sektor mit.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch erhoffe mir einen tieferen Einblick in die Softwareentwicklung und wie ich Werkzeuge wie Git und GitHub sicher anwenden kann. \r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "agbr.md",
+    "benutzername": "agbr",
+    "profil": "https://github.com/agbr",
+    "text": "# Steckbrief agbr\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik B.Sc., 3. Semester \r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nIch habe im Studium erste Erfahrungen mit der Programmierung in Java sammeln können. Mit der Entwicklung größerer Softwareprojekte habe ich bisher noch wenig Erfahrung:)\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch möchte lernen wie Softwareprojekte geplant, entwickelt und umgesetzt werden und dabei praktische Erfahrungen sammeln.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "Agub.md",
+    "benutzername": "Agub",
+    "profil": "https://github.com/Agub",
+    "text": "# Steckbrief Agub\r\n\r\n## Studiengang und Semester\r\n\r\nOrganisation und IT-Sicherehit B.Sc \r\n3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nCode-Analyse\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nDas ich vieles neues lerne und mich weiterbilden kann.\r\n",
+    "datenschutz": true
+  },
+  {
+    "datei": "ahyi.md",
+    "benutzername": "ahyi",
+    "profil": "https://github.com/ahyi",
+    "text": "# Steckbrief \u003cahyi\u003e\r\n\r\n## Studiengang und Semester\r\n\r\n…\r\nWirtschaftsinformatik Semester 3\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "akyf.md",
+    "benutzername": "akyf",
+    "profil": "https://github.com/akyf",
+    "text": "# Steckbrief \u003ckürzel\u003e\r\n\r\n## Studiengang und Semester\r\n\r\n… Wirschaftsinformatik 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nIch wusste bisher sehr wenig über das Thema Softwareentwickung. je mehr ich lerne, worüber es im Allgemeinen geht, desto interessanter finde ich das Ganze.\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nvon der Veranstaltung erwarte ich noch mehr praktische und theoretische Kenntnisse rund um den Begriff Softwareentwickung zu erwerben.Zudem erwarte ich auch, dass der Dozent sich Zeit nimmt, um alles, insbesondere die für Studierende relevante Themen, möglichst ausführlich zu erklären. \r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "ale563.md",
+    "benutzername": "ale563",
+    "profil": "https://github.com/ale563",
+    "text": "# Steckbrief \u003cale563\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "Anas23088.md",
+    "benutzername": "Anas23088",
+    "profil": "https://github.com/Anas23088",
+    "text": "\r\n# Steckbrief Anas23088\r\nIch belege diese Semester das Modul Softwaretechnik\r\n## Studiengang und Semester\r\nIch studiere Wirtschaftsinformatik und bin im 5. Semester.\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nIch habe bisher erste Erfahrungen mit Softwareentwicklung gesammelt.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch möchte lernen, wie man mit Git und GitHub arbeitet und Softwareprojekte entwickelt.\r\nAußerdem möchte ich lernen, wie man gemeinsam an Softwareprojekte arbeitet.",
+    "datenschutz": true
+  },
+  {
+    "datei": "anddun.md",
+    "benutzername": "anddun",
+    "profil": "https://github.com/anddun",
+    "text": "Steckbrief anddun\r\n\r\nStudiengang und Semester\r\nWirtschaftsinformatik Bachelor im 3. Semester\r\n\r\nMeine bisherige Erfahrung mit Softwareentwicklung\r\nIch habe in der zweijährigen höheren Berufsfachschule für Informationsverarbeitung bereits Erfahrung durch Visual Basic in Softwareentwicklung gemacht \r\n\r\nDas erwarte ich von der Veranstaltung\r\nIch erwarte, dass ich neues Wissen erlange für die Zukunft",
+    "datenschutz": false
+  },
+  {
+    "datei": "andel0.md",
+    "benutzername": "andel0",
+    "profil": "https://github.com/andel0",
+    "text": "# Steckbrief andel0\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nHabe das Modul \"Einführung in die Programmierung\" an der THM absolviert und habe dort die Grundlagen von Java gelernt.\r\nAnsonsten habe ich ein paar kleine Bash Skripte geschrieben.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nDa ich mich für Cybersecurity interessiere, würde ich mich sehr für die Sicherheitsaspekte von Software interessieren und auch wünschen, dass diese auch behandelt werden. :-)\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "anpa.md",
+    "benutzername": "anpa",
+    "profil": "https://github.com/anpa",
+    "text": "# Steckbrief anpa\r\n\r\n## Studiengang und Semester\r\n\r\nIch studiere Wirtschaftsinformatik und bin im siebten Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe bereits erste Erfahrungen mit der Programmiersprache Java gesammelt und grundlegende Programmierkonzepte kennengelernt.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte lernen, wie man Git zur Versionsverwaltung nutzt und wie man gemeinsam an Softwareprojekten arbeitet. Außerdem möchte ich die einzelnen Schritte der Softwareentwicklung besser verstehen.\r\n\r\n\r\n\r\nIch freue mich darauf, das Gelernte praktisch anzuwenden.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "anushka.md",
+    "benutzername": "anushka",
+    "profil": "https://github.com/anushka",
+    "text": "# Steckbrief \u003canushka\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik Semester 3\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "AR.md",
+    "benutzername": "AR",
+    "profil": "https://github.com/AR",
+    "text": "\r\n# Steckbrief \u003cAR\u003e\r\n\r\n## Studiengang und Semester\r\n\r\n…Wirtschaftsinformatik und 5 Semester\r\n\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n… kleinere Websites mit html und css erstellt und mit Java Objektorientiert programmiert. \r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…Ich möchte lernen, wie man mit Git im Team arbeitet.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "asi.md",
+    "benutzername": "asi",
+    "profil": "https://github.com/asi",
+    "text": "# Steckbrief \u003ckürzel\u003e\r\n\r\n## Studiengang und Semester\r\n\r\n…Wirtschaftsinformatik, 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n…Bisher gar keine Erfahrungen\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…Ich erwarte eine gute Einführung in die Softwaretechnik und ggf. eigene Projekte bauen zu können. \r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "asng24.md",
+    "benutzername": "asng24",
+    "profil": "https://github.com/asng24",
+    "text": "# Steckbrief \u003casng24\u003e\r\n\r\n## Studiengang und Semester\r\n\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nich habe keine Erfahrung mit Softwareentwicklung\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…\r\nIch möchte lernen, wie man Softwareprojekte gemeinsam plant und mit Git und GitHub bearbeitet.",
+    "datenschutz": false
+  },
+  {
+    "datei": "athr.md",
+    "benutzername": "athr",
+    "profil": "https://github.com/athr",
+    "text": "# Steckbrief athr\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik 3.Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nich habe github persönlich erfunden mit [Name ausgelassen]\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nwenig theorie mehr praxis, um sich mehr zu engagieren. mehr bonuspunkte für die Klausur ^^",
+    "datenschutz": true
+  },
+  {
+    "datei": "avon507.md",
+    "benutzername": "avon507",
+    "profil": "https://github.com/avon507",
+    "text": "# Steckbrief \u003cavon507\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik, 3.Semester \r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe Erfahrungen in kleinen Skripten und in den Grundlagen der Programmierung gesammelt.\r\nDer Schlüssel zum Erfolg liegt nicht in einmaligen Anstrengungen sondern in kontinuierlichen Praxis.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch erwarte einen tiefgründigen Einblick in die Methoden und Werkzeuge der Softwaretechnik.\r\nDie Grundlagen nachhaltig und zukunftsorientiert zu lernen, insbesondere im Hinblick auf den \r\nEinsatz von Künstlicher Intelligenz.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "Aza.md",
+    "benutzername": "Aza",
+    "profil": "https://github.com/Aza",
+    "text": "# Steckbrief Aza\r\n\r\n## Studiengang und Semester\r\n\r\nOrganisations und IT Sicherheit 3.Semester\r\nBeachlor\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe leider noch nicht so viel Erfahrung bisher gesammelt.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nDas ich in dem Modul was neues Lernen kann und lerne wie man eine Software entwickelt.\r\n",
+    "datenschutz": true
+  },
+  {
+    "datei": "azm96.md",
+    "benutzername": "azm96",
+    "profil": "https://github.com/azm96",
+    "text": "# Steckbrief azm96\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nProgrammieren 1 in Java. Mit Git habe ich bisher nicht gearbeitet.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte lernen, wie man im Team an Software arbeitet.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "Bblj09.md",
+    "benutzername": "Bblj09",
+    "profil": "https://github.com/Bblj09",
+    "text": "# Steckbrief Bblj09\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik (Bachelor), 5.Semester\r\n\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nIch habe im Studium erste Erfahrungen mit Java gesammelt. Dabei habe ich kleinere Programme und Übungsaufgaben bearbeitet.\r\n\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch möchte lernen, wie man Softwareprojekte strukturiert plant und gemeinsam mit Git und Github bearbeitet\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "bima.md",
+    "benutzername": "bima",
+    "profil": "https://github.com/bima",
+    "text": "# Steckbrief bima\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik (B.Sc.), 7. Semester, THM\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIm Studium habe ich ein Webtechnologien-Projekt umgesetzt, ein Buchungssystem für Lagerräume mit HTML, CSS, JavaScript, PHP, MariaDB und Docker, sowie ein DevOps-Projekt.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte Softwaretechnik gut verstehen und lernen, wie sie in der Praxis angewendet wird und wofür man sie einsetzt.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "bunter95.md",
+    "benutzername": "bunter95",
+    "profil": "https://github.com/bunter95",
+    "text": "# Steckbrief bunter95\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc. im dritten Semester.\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nNoch keine Erfahrungen sammeln können.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nNeues Wissen zu erlernen und dies strategisch einzusetzen.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "cms.md",
+    "benutzername": "cms",
+    "profil": "https://github.com/cms",
+    "text": "# Steckbrief \u003ccms\u003e\r\n\r\n## Studiengang  und Semester\r\n\r\n### Wirtschaftsinformatik 3. Semester\r\n\r\n\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n### Ich habe bisher kaum Erfahrung mit Softwareentwicklung. Meine bisherigen Erfahrungen liegen eher im Bereich Verkauf und sozialer Tätigkeiten. Meine Motivation, diesen Studiengang zu absolvieren, ist meine Faszination für technische Themen und Informationen. Ich möchte mehr darüber lernen, wie Software entwickelt wird und wie technische Lösungen entstehen.\r\n\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n### Ich erwarte von der Verantstaltungen, dass die Grundlagen der Softwareentwicklung besser verstehen, gleichzeitig möchte gerne die praktische Anwendung mit Git und Github Programm lernen und vor allem wie man gemeinsam an Sorfwareprojekt arbeitet,weil ich bisher noch keine Erfahrung damit habe.\r\n\r\n\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "datr03.md",
+    "benutzername": "datr03",
+    "profil": "https://github.com/datr03",
+    "text": "# Steckbrief datr03\r\n\r\n\u003c!-- Beispiel mit einem erfundenen Kürzel — so kann Ihr Steckbrief aussehen. --\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 5. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nProgrammieren vorallem mit Java, Flutter. Webbasierte Projekte mit JavaScript. WipeCoding von mehreren WebApps.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte die Grundlagen und wichitgsten Anforderungen für ein Softwareprojekt erlernen um in Zukunft auch für eigene Projekte das Knowledge zu haben.",
+    "datenschutz": false
+  },
+  {
+    "datei": "davn68.md",
+    "benutzername": "davn68",
+    "profil": "https://github.com/davn68",
+    "text": "# Steckbrief davn68\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 5. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nEinführung in die Programmierung bestanden\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\ndas ich dieses Modul bestehe!\r\n\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "dhfn1611.md",
+    "benutzername": "dhfn1611",
+    "profil": "https://github.com/dhfn1611",
+    "text": "# Steckbrief \u003ckürzel\u003e\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik 3. Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n…Projektmanagement bei Siemens \r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…Aktuelle Themen besprechen und ein tiefers verständnis für Software\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "div.md",
+    "benutzername": "div",
+    "profil": "https://github.com/div",
+    "text": "# Steckbrief \u003cdiv\u003e\r\n\r\n ## Studiengang und Semester\r\n \r\n Wirschaftinformatik 5. Semester\r\n\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n\r\nIm Rahmen meines Studiums konnte ich bereits praktische Erfahrungen in der Softwareentwicklung sammeln. Dabei habe ich mich insbesondere mit der Entwicklung von Webanwendungen, der Datenbankverwaltung und der strukturierten Umsetzung von Softwareprojekten beschäftigt.\r\n\r\nEin wichtiger Bestandteil meiner bisherigen Erfahrungen ist das Hochschulprojekt **SkillMatch**. Gemeinsam mit meinem Projektteam habe ich an der Entwicklung einer Webanwendung gearbeitet, die Unternehmen bei der passenden Zuordnung von Mitarbeitenden zu Projekten unterstützt. Mithilfe eines Matching-Scores werden die vorhandenen Kompetenzen der Mitarbeitenden mit den Anforderungen eines Projekts verglichen.\r\n\r\nWährend dieses Projekts konnte ich Erfahrungen mit verschiedenen Technologien und Werkzeugen sammeln, darunter **PHP, MariaDB, Docker, Git, GitHub und APIs**. Darüber hinaus habe ich mich mit der Analyse und Dokumentation von Softwareanforderungen, der Erstellung von Anwendungsfällen sowie der Modellierung von Softwarearchitekturen beschäftigt.\r\n\r\nNeben SkillMatch habe ich bereits eigene Webseiten erstellt und mich dabei mit den Grundlagen der Webentwicklung beschäftigt. Dazu gehören insbesondere die Strukturierung von Webseiten mit **HTML**, die Gestaltung mit **CSS** und die Umsetzung interaktiver Funktionen mit **JavaScript**.\r\n\r\nDurch diese praktischen Arbeiten konnte ich mein Verständnis für die Zusammenarbeit zwischen Frontend, Backend und Datenbanken erweitern.\r\n\r\nZusätzlich habe ich Erfahrungen mit der Planung und Dokumentation von Softwareprojekten gesammelt. Dazu zählen die Erstellung technischer Spezifikationen, die Beschreibung von Anwendungsfunktionen sowie die Darstellung von Systemabläufen durch Diagramme.\r\n\r\nMeine bisherigen Erfahrungen haben mir geholfen, sowohl meine technischen Fähigkeiten als auch mein Verständnis für die strukturierte Entwicklung von Softwarelösungen weiterzuentwickeln. Besonders interessiere ich mich für die Webentwicklung, die Entwicklung datenbankgestützter Anwendungen und die praktische Umsetzung neuer Softwareideen.\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nVon der Lehrveranstaltung Softwaretechnik erwarte ich, dass ich meine bisherigen praktischen Erfahrungen in der Softwareentwicklung erweitern und vertiefen kann. Besonders möchte ich lernen, wie komplexe Softwareprojekte strukturiert geplant, entwickelt und getestet werden. Außerdem möchte ich meine Kenntnisse in der Softwarearchitektur, der Qualitätssicherung und der Teamarbeit verbessern. Mein Ziel ist es, zukünftig nicht nur funktionierende Anwendungen zu entwickeln, sondern auch sauberen, wartbaren und professionell strukturierten Code zu schreiben.\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "dlm28.md",
+    "benutzername": "dlm28",
+    "profil": "https://github.com/dlm28",
+    "text": "# Steckbrief DLM28\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik 3.Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n… Java in der Oberstufe, Einführung in die Programmierung und AD \r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…Verbesserung der Programmierskills und Perspektiven durch Ki einsatz\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "dmal2004.md",
+    "benutzername": "dmal2004",
+    "profil": "https://github.com/dmal2004",
+    "text": "# Steckbrief dmal2004\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 3.Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nbisschen Java, aus dem ersten Semeste\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nErweiterung meines jetzigen Standes\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "dmmh1710.md",
+    "benutzername": "dmmh1710",
+    "profil": "https://github.com/dmmh1710",
+    "text": "# Steckbrief \u003cdmmh1710\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik Semester 3\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe keine bisherige Erfahrung.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nKommunikation und gute vorbereitung auf die Prüfung.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "dsc.md",
+    "benutzername": "dsc",
+    "profil": "https://github.com/dsc",
+    "text": "# Steckbrief \u003cdsc\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc. 3. Semester \r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nProgrammieren 1 mit Java. Entwicklungen in Microsoft Power Automate sowie Power Apps. Erstellen kleiner Javascript Scripte. Experiementieren mit Python. \r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch erhoffe mir, weitere Konzepte der Softwareentwicklung zu erlernen, sowie die ersten Versuche mit Github weiter zu vertiefen.\r\nEbenfalls hoffe ich auf eine angenehme Veranstaltung.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "dsch.md",
+    "benutzername": "dsch",
+    "profil": "https://github.com/dsch",
+    "text": "# Steckbrief dsch\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik, 12. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n   Praktische Erfahrung im DevOps-Umfeld, vor allem mit CI/CD-Pipelines, sowie Erfahrung mit Microsoft Azure. Git habe ich bisher eher nebenbei genutzt.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n   Ich möchte Git und GitHub sicher und sauber im Team einsetzen können und die Methoden der Softwaretechnik von Anforderungen bis Test strukturiert kennenlernen.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "dszp.md",
+    "benutzername": "dszp",
+    "profil": "https://github.com/dszp",
+    "text": "# Steckbrief dszp\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 5. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nEinführung in die Programmierung mit Java.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nVon der Veranstaltung erwarte ich, fundiertes und tieferes Wissen über Softwareentwicklung zu erlangen und den Umgang mit Git und GitHub zu lernen.",
+    "datenschutz": false
+  },
+  {
+    "datei": "ecib.md",
+    "benutzername": "ecib",
+    "profil": "https://github.com/ecib",
+    "text": "# Steckbrief ecib\r\n\r\n## Studiengang und Semester\r\n\r\nOrganisations \u0026 IT-Sicherheit\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nGrundkenntnisse Java durch IT-Fachabi und 1/2 Semester.\r\nGrundkenntnisse Webentwicklung (HTML, CSS, JS, PHP)\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte merh Technisches verständnis mir an eignen.",
+    "datenschutz": false
+  },
+  {
+    "datei": "ekes.md",
+    "benutzername": "ekes",
+    "profil": "https://github.com/ekes",
+    "text": "# Steckbrief ekes\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nProgrammieren 1 und 2 in Java, ein kleines Python-Skript für die Vereinskasse. Mit Git habe ich bisher nicht gearbeitet.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte verstehen, wie aus einer Idee ein Softwareprojekt wird, an dem\r\nmehrere Personen gleichzeitig arbeiten können.",
+    "datenschutz": false
+  },
+  {
+    "datei": "emalj.md",
+    "benutzername": "emalj",
+    "profil": "https://github.com/emalj",
+    "text": "# Steckbrief emalj\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 7. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n- Hochschulmodule PRG, AD, DevOps, kleinere Hobbyprojekte, unter anderem kleines Spiel in Unity programmiert\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n- Theoretisches und Praktisches Wissen in der Softwaretechnik erweitern\r\n- Klausur bestehen\r\n- Lernen, Beschreibungen und Anforderungen richtig zu lesen und zu verstehen.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "emrano.md",
+    "benutzername": "emrano",
+    "profil": "https://github.com/emrano",
+    "text": "# Steckbrief emrano\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nPG, BSR, AD, JS, PY\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nSpaß und erste Erfahrungen in der Softwareentwicklung sammeln. Zusätzlich wissen wie man gut organisierte Dokumentationen schreibt.\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "en7-mj.md",
+    "benutzername": "en7-mj",
+    "profil": "https://github.com/en7-mj",
+    "text": "# Steckbrief \u003cen7-mj\u003e\r\n\r\n## Studiengang und Semester\r\n\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nBisher keine Erfahrungen mit Softwareentwicklung \r\n\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nDie Grundlagen der Softwareentwicklung effizient zu lernen und das Gelernte als Softwareprojekt in einer selbst gewählten Gruppe umzusetzen.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "ezen.md",
+    "benutzername": "ezen",
+    "profil": "https://github.com/ezen",
+    "text": "# Steckbrief ezen\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik 3.Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nIch habe im ersten Semester Einführung in die Programmierung bestanden und bin jetzt dabei mich mit Git und GitHub anzufreunden\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nDass ich das Prinzip dahinter verstehe und selber anwenden kann ",
+    "datenschutz": false
+  },
+  {
+    "datei": "Fahm.md",
+    "benutzername": "Fahm",
+    "profil": "https://github.com/Fahm",
+    "text": "# Steckbrief FAhm\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc. im. Semester \r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe erste Grundkenntnisse in Java, HTML, CSS und SQL, möchte meine Kenntnisse aber noch weiter vertiefen\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte lernen, wie man Softwareprojekte strukturiert umsetzt und mit Git und GitHub im Team zusammenarbeitet.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "flk.md",
+    "benutzername": "flk",
+    "profil": "https://github.com/flk",
+    "text": "# Steckbrief flk\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch mache das bereits beruflich, angefangen mit Lua zu Java zu C# zu Python\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nGit korrekt kennenzulernen und in der Zukunft mit einem Team zu nutzen\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "fortnitepro.md",
+    "benutzername": "fortnitepro",
+    "profil": "https://github.com/fortnitepro",
+    "text": "# Steckbrief fortnitepro\r\n\r\n## Studiengang und Semester\r\nOrganisations- und IT-Sicherheit 3. Semester\r\n\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nAlgorithmen und Datenstrukturen und Einführung in die Programmierung,\r\nsowie ein kleines Python-Programm Programm zur Berechnung und optimierung meiner Fabriken in Satisfactory. (in zusammenarbeit mit Claude)\r\n\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nMehr verständnis dafür wie man Software-Systeme systematisch und effizient entwirft, entwickelt und wartet.\r\n\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "fpz.md",
+    "benutzername": "fpz",
+    "profil": "https://github.com/fpz",
+    "text": "# Steckbrief \u003cfpz\u003e\r\n\r\n## Studiengang und Semester\r\nIch studiere im 5. Semester Softwaretechnik.\r\n\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nIm Rahmen meines Studiums habe ich bereits erste Erfahrungen\r\nmit der Softwareentwicklung gesammelt. Ich habe mich mit\r\nverschiedenen Programmiersprachen und der Entwicklung\r\nkleiner Anwendungen beschäftigt.\r\n\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch möchte meine Kenntnisse in Git und GitHub vertiefen\r\nund die Zusammenarbeit in Softwareprojekten besser verstehen.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "hams.md",
+    "benutzername": "hams",
+    "profil": "https://github.com/hams",
+    "text": "# Steckbrief hams\r\n\r\n## Wirtschaftsinformatik, 3. Semester\r\n\r\n\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nnoch keine Erfahrung, nur die Grundlagen von Programmieren mit Java\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nEin besseres Verständnis von coden zu erlangen und vielleicht irgendwann in der Lage sein können eigene Games zu codieren\r\n\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "hfdr12.md",
+    "benutzername": "hfdr12",
+    "profil": "https://github.com/hfdr12",
+    "text": "# Steckbrief hfdr12\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nBisher habe ich erste Erfahrungen mit Java gesammelt. Ich habe einfache Programme geschrieben und dabei Grundlagen wie Variablen, Bedingungen, Schleifen, Methoden und Klassen kennengelernt. Mit Git und gemeinsamer Softwareentwicklung habe ich bisher noch wenig Erfahrung.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch erwarte, dass ich die Grundlagen der Softwareentwicklung besser verstehe und lerne, größere Programme strukturiert zu planen und umzusetzen. Außerdem möchte ich den Umgang mit Git und GitHub lernen und verstehen, wie mehrere Personen gemeinsam an einem Softwareprojekt arbeiten.\r\nIch möchte dabei auch lernen, Änderungen zuverlässig mit Git zu verwalten.\r\n\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "hjri.md",
+    "benutzername": "hjri",
+    "profil": "https://github.com/hjri",
+    "text": "# Steckbrief \u003chjri\u003e\r\n\r\n## Studiengang und Semester\r\n\r\n3 Semester Wirtschaftsinformatik\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "HussainButt7.md",
+    "benutzername": "HussainButt7",
+    "profil": "https://github.com/HussainButt7",
+    "text": "# Steckbrief \u003cHussainButt7\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik und Semester 3\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "iaa.md",
+    "benutzername": "iaa",
+    "profil": "https://github.com/iaa",
+    "text": "# Steckbrief iaa\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik, 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nVor dem Studium habe ich eine Ausbildung zum Informationstechnischen Assistenten abgeschlossen und davor Informatik studiert (nicht abgeschlossen). Neben Grundlagen in Java, SQL und Git baue ich vor allem  gerne eigene Projekte und erstelle Prototypen über Vibecoding.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nEine gute Einführung, sowie ggf kleine Projekte bauen zu können und mehr oder weniger ein tieferes Verständnis über die Softwareentwicklung zu erhalten. ",
+    "datenschutz": false
+  },
+  {
+    "datei": "iesp.md",
+    "benutzername": "iesp",
+    "profil": "https://github.com/iesp",
+    "text": "# Steckbrief iesp\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik im 3.Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe bisher nur in Java Erfahrungen gesammelt.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch habe keine besonderen Erwartungen, hoffe jedoch, dass mich die Veranstaltung ausreichend interessiert und mir somit das Lernen leichter fällt.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "ilias04j.md",
+    "benutzername": "ilias04j",
+    "profil": "https://github.com/ilias04j",
+    "text": "# Steckbrief \u003cilias04j\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik im 5.Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nKeine Erfahrung\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch erwarte von der Veranstaltung, dass mir die Grundlagen, aber auch weitere wichtige Aspekte der Softwareentwicklung vermittelt werden. Zudem das verstehen und gegebenenfalls vertiefen von GitHub.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "ivlbs.md",
+    "benutzername": "ivlbs",
+    "profil": "https://github.com/ivlbs",
+    "text": "# Steckbrief \u003cilbs\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nIch studiere Wirtschaftsinformatik im 3. Semester.…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe keine Erfahrung mit Softwareenticklung\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nDas es verständlich und machbar sein wird.\r\n\r\n\r\n\r\n\r\n\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "IY69.md",
+    "benutzername": "IY69",
+    "profil": "https://github.com/IY69",
+    "text": "# Steckbrief \u003cIY69\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik, 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nErste Erfahrungen in Java aus den Vorlesungen, Git ist noch neu für mich.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte lernen, wie man im Team Software entwickelt und Git richtig nutzt. \r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "janp.md",
+    "benutzername": "janp",
+    "profil": "https://github.com/janp",
+    "text": "# Steckbrief janp\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nIch habe etwas Erfahrung, aber nicht übermäßig.\r\nIch habe Vorkenntnisse in Java, Python, C, C++ und einige andere\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch erwarte die Grundlagen agiler Arbeitsmethoden wie Scrum und Kanban kennenzulernen und wie man im Team gemeinsam Softwareprojekte plant, entwickelt und umsetzt.\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "jat01.md",
+    "benutzername": "jat01",
+    "profil": "https://github.com/jat01",
+    "text": "# Steckbrief \u003ckürzel\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik 5. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nSchlechte (wirklich sehr schlechte...)\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nDie Softwareentwicklung von der Planung bis in die Praxis verstehen. Maybe sogar etwas lanfristig lernen, fingers crossed. \r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "javu.md",
+    "benutzername": "javu",
+    "profil": "https://github.com/javu",
+    "text": "# Steckbrief \u003cjavu\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik (M.Sc.) 1. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nMeine bisherige Erfahrungen sind eher im konzeptionellen und kommerziellen Bereich.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte ein technischen Verständnis für Softwareentwicklung aufbauen.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "jemy.md",
+    "benutzername": "jemy",
+    "profil": "https://github.com/jemy",
+    "text": "# Steckbrief EMLR55 (Jemy)\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 6. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nNoch keine: bisher habe ich Software nur benutzt und mich gelegentlich raigebaiten lassen. 😂\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n- Theoretische Grundlagen vertiefen und in praktischen Aufgaben anwenden.\r\n- Die Prfüung bestehen xD\r\n- Viel Spaß am lernen\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "jk04.md",
+    "benutzername": "jk04",
+    "profil": "https://github.com/jk04",
+    "text": "# Steckbrief \u003cjk04\u003e\r\n\r\n## Studiengang und Semester\r\nWitschaftsinformatik, 3\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nHab unteranderem MacOS, Windows und Linux entwickelt falls ihnen das etwas sagt,\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nviel spaß und freude!!\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "jp26.md",
+    "benutzername": "jp26",
+    "profil": "https://github.com/jp26",
+    "text": "# Steckbrief \u003cjp26\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nich studiere Wirtschaftsinformatik im 3. Semester\r\n\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nprogrammier Erfahrung mit Java\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nich erwarte spannende Einblicke in die Softwareentwicklung und viel Praxis",
+    "datenschutz": false
+  },
+  {
+    "datei": "jsug.md",
+    "benutzername": "jsug",
+    "profil": "https://github.com/jsug",
+    "text": "# Steckbrief jsug\r\n\r\n## Studiengang und Semester\r\nOrganisations- und IT-Sicherheit B.Sc., 1, Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nEin bisschen Python, ein kleines bisschen Haskell\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch möchte mehr über Git lernen.\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "jvng.md",
+    "benutzername": "jvng",
+    "profil": "https://github.com/jvng",
+    "text": "# Steckbrief \u003cjvng\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nNur einfürung in die Programmierung.\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nTiefgreifenderes Wissen über SW und bessere Kenntnisse zu Github;-(",
+    "datenschutz": false
+  },
+  {
+    "datei": "kraz.md",
+    "benutzername": "kraz",
+    "profil": "https://github.com/kraz",
+    "text": "# Steckbrief kraz\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.sc\r\n3.semester\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nIch habe bisher kleinere Projekte in Python und Java umgesetzt und arbeite gerade an meiner ersten App mit Flutter.\r\n## Das erwarte ich von der Veranstaltung\r\nIch möchte lernen, wie man Software im Team strukturiert plant, testet und wartbar entwickelt.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "lebr.md",
+    "benutzername": "lebr",
+    "profil": "https://github.com/lebr",
+    "text": "# Steckbrief lebr\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc. 3 Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nLeider noch nicht viel Erfahrung gesammelt, aber das wird sich in Zukunft bestimmt ändern.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIn die Welt der Softwaretechnik eizutauchen.",
+    "datenschutz": false
+  },
+  {
+    "datei": "lkrs.md",
+    "benutzername": "lkrs",
+    "profil": "https://github.com/lkrs",
+    "text": "# Steckbrief lkrs\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik 3.Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nich habe bereits erste Erfahrungen mit der Programmiersprache Java sammeln können\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch würde gerne verstehen wollen, wie Softwareprojekte funktionieren und wie diese organisiert sind\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "lom.md",
+    "benutzername": "lom",
+    "profil": "https://github.com/lom",
+    "text": "# Mein Steckbrief\r\n\r\nName: lom\r\n\r\nStudiengang: Wirtschaftsinformatik\r\n\r\nSemester: 3\r\n\r\nHobbys:Fußball\r\nLieblingssport: Fußball\r\n",
+    "datenschutz": true
+  },
+  {
+    "datei": "Lpr.md",
+    "benutzername": "Lpr",
+    "profil": "https://github.com/Lpr",
+    "text": "# Steckbrief Lpr\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc \r\n3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nEntwichlungsabteilungsleiter bei der NASA\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nDas mich die Veranstaltung im Bereich der Softwaretechnik auf eine neue Ebene meines bisherigens Wissensstandes bringt.\r\n",
+    "datenschutz": true
+  },
+  {
+    "datei": "lpr2.md",
+    "benutzername": "lpr2",
+    "profil": "https://github.com/lpr2",
+    "text": "# Steckbrief leroghost\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc \r\n9. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nErfahrungen in der Cross-Platform-App-Entwicklung mit Flutter \u0026 Dart, Backend-Anbindungen (z. B. Firebase) sowie ABAP-Programmierung. Zudem fundierte Praxis im E-Commerce/Web-Bereich und Erstellung von Automatisierungs-Workflows. Erste Handgriffe mit Git und GitHub.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nDas mich die Veranstaltung im Bereich der Softwaretechnik auf eine neue Ebene meines bisherigens Wissensstandes bringt.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "lswl60.md",
+    "benutzername": "lswl60",
+    "profil": "https://github.com/lswl60",
+    "text": "# Steckbrief lswl60\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik B.Sc.\r\n3. Semester\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "mabl.md",
+    "benutzername": "mabl",
+    "profil": "https://github.com/mabl",
+    "text": "# Steckbrief mabl\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 7. Semester\r\n\r\n\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nJava kenne ich aus PG, Python habe ich in Projekten eingesetzt.\r\nÜber ein Wahlpflichtmodul habe ich außerdem erste Erfahrungen mit SAP gesammelt.\r\nGitHub habe ich in Projekt 1 und 2 sowie in weiteren Projekten bereits genutzt.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch wünsche mir durch die Veranstaltung ein besserer Verständnis darüber wie größere Softwareprojekte geplant und strukturiert werden\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "masalabyte.md",
+    "benutzername": "masalabyte",
+    "profil": "https://github.com/masalabyte",
+    "text": "# Steckbrief \u003cmasalabyte\u003e\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik, 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nVor dem Beginn des Studiengangs habe ich den Programmiervorkurs besucht und im 1. Semester das Modul \"Einführung in die Programmierung\" erfolgreich absolviert.\r\nIm 2. Semester habe ich mich im Modul \"Algorithmen und Datenstrukturen\" mit vertiefenden Konzepten der Porgrammierung auseinandergesetzt. \r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch möchte verstehen, wie man im Team Softwareprojekte entwickelt und wie man Tools wie Git und GitHub praxisnah nutzt.\r\n\r\n*Ergänzug im Browser :)*\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "maxbarrosschauer.md",
+    "benutzername": "maxbarrosschauer",
+    "profil": "https://github.com/maxbarrosschauer",
+    "text": "# Steckbrief \u003cmaxbarrosschauer\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "mbgrn04.md",
+    "benutzername": "mbgrn04",
+    "profil": "https://github.com/mbgrn04",
+    "text": "# Steckbrief \u003cmbgrn04\u003e\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik, 5. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nMeine bisherigen habe ich usschließlich im Studium gesammelt.\r\n\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch möchte meine Kenntnisse in der Softwareentwicklung erweitern. Dabei habe ich erste Grundlagen der Programmierung kennengelernt. Außerdem möchte ich praktische Erfahrungen in der Softwareentwicklung sammeln.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "mduc.md",
+    "benutzername": "mduc",
+    "profil": "https://github.com/mduc",
+    "text": "# Steckbrief mduc\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nGrundlagen der Programmierung aus dem Studium.\r\nErste Erfahrungen mit Git sammle ich in dieser Übung.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte lernen, wie Softwareprojekte im Team geplant und umgesetzt\r\nwerden, und Werkzeuge wie Git sicher im Alltag einsetzen können. Außerdem interessiert mich, wie aus Anforderungen fertige Software wird.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "meq.md",
+    "benutzername": "meq",
+    "profil": "https://github.com/meq",
+    "text": "# Steckbrief \u003cmeq\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nOrganisations- und IT-Sicherheit im 3. Semester\r\n\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch interessiere mich besonders für Cybersecurity, insbesondere SOC und Cloud Security. Ich beschäftige mich mit den Grundlagen und möchte mein technisches Wissen Schritt für Schritt erweitern. Praktische Erfahrungen in der Softwareentwicklung möchte ich im Rahmen der Veranstaltung sammeln.\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte lernen, wie man Softwareprojekte strukturiert bearbeitet. Ich möchte außerdem lernen, wie man Git in Softwareprojekten einsetzt.\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "mf23.md",
+    "benutzername": "mohamadfiras23",
+    "profil": "https://github.com/Mohamadfiras23",
+    "text": "# Steckbrief mf23\r\n\r\n## Studiengang und Semester\r\nIch studiere Oragnisations-und It-Sicherheit (B.A.) an der THM und befinde mich im 3. Fachsemester.\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nBisher habe ich erste Kenntnisse in der Informatik durch die Module Programmieren 1, Technische Informatik 1 und Praktische Informatik 1 erworben. Mit Git und GitHub habe ich bisher noch keine Erfahrung.\r\n## Das erwarte ich von der Veranstaltung\r\nIch wünsche mir, dass die Vorlesung genauso interessant, abwechslungsreich und unterhaltsam weitergeht wie heute. Die heutige Vorlesung war mit Abstand eine der unterhaltsamsten Vorlesungen, die ich bisher an der THM besucht habe.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "mjab.md",
+    "benutzername": "mjab",
+    "profil": "https://github.com/mjab",
+    "text": "# Steckbrief mjab\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik 3.Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe im Rahmen des Studiums an der THM Erfahrungen sammeln können.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte meine Programmierkenntnisse vertiefen und lernen, wie man gemeinsam im Team Softwareprojekte entwickelt.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "mjas.md",
+    "benutzername": "mjas",
+    "profil": "https://github.com/mjas",
+    "text": "# Steckbrief mjas\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik, 5. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe in Studienprojekten an Webanwendungen gearbeitet und dabei Erfahrungen mit Git, GitHub, PHP und Docker gesammelt.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte lernen, Softwareprojekte besser zu planen und gemeinsam im Team zu entwickeln. Außerdem möchte ich sicherer im Umgang mit Git und GitHub werden.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "MK.md",
+    "benutzername": "MK",
+    "profil": "https://github.com/MK",
+    "text": "# Steckbrief \u003cMK\u003e\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik B.sc. 3. Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "mken.md",
+    "benutzername": "mken",
+    "profil": "https://github.com/mken",
+    "text": "# Steckbrief mken\r\n\r\n## Studiengang und Semester\r\nwirtschaftsinformatik, 3. semester ,Thm Friedberg\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nerste grundlagen der Programmierung(java) aus den ersten Semestern\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nzu lernen, wie theoretische konzepte der wirtschaftsinformatik in echten projekten angewendet werden \r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "mkon.md",
+    "benutzername": "mkon",
+    "profil": "https://github.com/mkon",
+    "text": "# Steckbrief \u003cmkon\u003e\r\n\r\n## Studiengang und Semester\r\nStudiengang: Wirtschaftsinformatik B.Sc\r\nSemester: 3\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nIch habe erste Erfahrungen mit der Programmierung in Java gesammelt.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch erwarte von der Veranstaltung, Kenntnisse in der Softwareentwicklung zu sammeln und zu erweitern.",
+    "datenschutz": false
+  },
+  {
+    "datei": "mks24.md",
+    "benutzername": "mks24",
+    "profil": "https://github.com/mks24",
+    "text": "# Steckbrief \u003cmks24\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nOrganisations- und IT-Sicherheit 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nEinführung in die Programmierung\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte lernen, wie man die Softwareprojekte umsetzt\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "mnag.md",
+    "benutzername": "mnag",
+    "profil": "https://github.com/mnag",
+    "text": "# Steckbrief mnag\r\n\r\n## Studiengang und Semester\r\n\r\nOrganisations \u0026 IT-Sicherheit\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nGrundkenntnisse Java durch IT-Fachabi und 1/2 Semester.\r\nGrundkenntnisse Webentwicklung (HTML, CSS, JS, PHP)\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nDas erlernen der allgemeinen Handhabung von Softwareprojekten. Kenntniserweiterung in diesem Gebiet.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "mosm.md",
+    "benutzername": "mosm",
+    "profil": "https://github.com/mosm",
+    "text": "# Steckbrief mosm\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik und ich bin im 5. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nBackend Entwicklung mit Java-Spring(Rest-Api und andere kleine Projekte)\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nlernen wie man effektiv im Team aufgaben delegiert und bewältigt. wie man ein Projekt von vorne bis hinten gestaltet.\r\nMeine Kenntnisse in Github vertiefen und eine professionelle Arbeitsweise anlernen.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "mpal.md",
+    "benutzername": "mpal",
+    "profil": "https://github.com/mpal",
+    "text": "# Steckbrief mpal\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nAusbildung in Java, C#, Phyton.\r\nBeruflich in PL/SQL, Java.\r\nSVN als Versionsverwaltung.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nNeues theoretisches Wissen\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "mskk15.md",
+    "benutzername": "mskk15",
+    "profil": "https://github.com/mskk15",
+    "text": "# Steckbrief \u003cmskk155\u003e\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik, 3.Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nKeine erfahrungen in der Softwareentwicklung.Erste Grundlagen im Programmieren habe ich bereits in Java kennengelernt.\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nDie Grundlagen der Softwareentwichlung besser verstehen und lernen.\r\nUmgang mit Git, GitHub ubd Visual Studio Code lernen.\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "mu.md",
+    "benutzername": "mu",
+    "profil": "https://github.com/mu",
+    "text": "## Steckbrief mu\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc\r\n3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nErfahrungen im Kurs von Einführung in die Programmierung im 1. Semester\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nNeues Wissen zum Thema Softwaretechnik erlangen.",
+    "datenschutz": true
+  },
+  {
+    "datei": "mw.md",
+    "benutzername": "mw",
+    "profil": "https://github.com/mw",
+    "text": "# Steckbrief mw\r\n\r\n## Studiengang und Semester\r\n\r\nIch studiere Wirtschaftsinformatik im Bachelor im 5. Semester.\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe bisher erste Erfahrungen mit der Programmierung im Studium gesammelt und möchte meine Kenntnisse in der Softwareentwicklung weiter vertiefen.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch erwarte von der Veranstaltung, dass ich lerne, wie Softwareprojekte geplant, entwickelt und organisiert werden. Außerdem möchte ich meine praktischen Kenntnisse verbessern und den Umgang mit Git und GitHub besser verstehen.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "my55.md",
+    "benutzername": "my55",
+    "profil": "https://github.com/my55",
+    "text": "# Steckbrief my55\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nKleine anwendungsaufgaben implementieren und code lesen sowie verstehen \r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nMeine unsicherheit in der in der Programmierungen loswerden \r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "nblh.md",
+    "benutzername": "nblh",
+    "profil": "https://github.com/nblh",
+    "text": "# Steckbrief nblh\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc \r\n3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nDie Entwicklung mehrerer Applikationen. \r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nDas Lernen von besserer Strukturierung von Software(-projekten) und Themen / Punkte, die ich persoenlich nicht kenne / mir fehlen.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "ngh.md",
+    "benutzername": "ngh",
+    "profil": "https://github.com/ngh",
+    "text": "# Steckbrief ngh\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik, 5. Semester\r\n\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n- Gruppenprojekt „Restitut“ (App zur Katastrophenkoordination):\r\n  Next.js im Frontend, PostgreSQL, Docker. Organisiert über GitLab und Jira.\r\n  Meine Rolle war Qualitätssicherung; dabei habe ich vor allem an API-Design,\r\n  Schnittstellendokumentation und Anforderungsdokumenten (Volere) gearbeitet.\r\n- DevOps-Modul: Aufbau einer CI/CD-Pipeline im 5er-Team, meine Rolle war\r\n  Softwareentwicklung mit Java/Spring Boot im Backend.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n- Git und GitHub sicher anwenden, also Branches, Commits und Pull Requests,\r\n  sodass ich im Team ohne Unsicherheit damit arbeiten kann.\r\n- Verstehen, wie Softwareprojekte strukturiert geplant und umgesetzt werden,\r\n  von den Anforderungen über Entwurf und Modellierung bis zum Testen.\r\n- Methoden kennenlernen, die ich als Wirtschaftsinformatiker in der Schnittstelle\r\n  zwischen Fachseite und Entwicklung einsetzen kann.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "nicolino.md",
+    "benutzername": "nicolino",
+    "profil": "https://github.com/nicolino",
+    "text": "# Steckbrief nicolino\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nPG, AD, BSRN\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nNeue Erfahrung\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "nko.md",
+    "benutzername": "nko",
+    "profil": "https://github.com/nko",
+    "text": "# Steckbrief nko\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik 3. Semester \r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch kenne erste Grundlagen der Programmierung aus der Schule oder dem ersten Semester\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nDie Grundlagen von Git, GitHub und noch mehr über Softwaretechnik\r\nich bin daran schon gespannt\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "nly50.md",
+    "benutzername": "nly50",
+    "profil": "https://github.com/nly50",
+    "text": "# Steckbrief nly50\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik, 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe bisher wenig Erfahrung mit Softwareentwicklung und möchte die Grundlagen kennenlernen und lernen, eigene Programme zu entwickeln.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte lernen, wie Softwareentwicklung in der Praxis funktioniert und wie man gemeinsam an Projekten arbeitet. Außerdem möchte ich den Umgang mit Git und GitHub besser verstehen.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "NN.md",
+    "benutzername": "NN",
+    "profil": "https://github.com/NN",
+    "text": "# Steckbrief \u003ckürzel\u003e\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik B.sc. 3. Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nWar sehr spannend ich freue mich auf mehr\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nGanz viel Input\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "nohl.md",
+    "benutzername": "nohl",
+    "profil": "https://github.com/nohl",
+    "text": "# Steckbrief nohl\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik 3.Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nJava\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nDanach ein besseres Designverständnis von Software haben",
+    "datenschutz": false
+  },
+  {
+    "datei": "NUAli.md",
+    "benutzername": "NUAli",
+    "profil": "https://github.com/NUAli",
+    "text": "# Steckbrief NUAli\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc \r\n3 Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nKeine bisherige Erfahrung\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte die Funktionen und Features von Git und Github kennenlernen und wie man sie am besten bedient.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "onzj.md",
+    "benutzername": "onzj",
+    "profil": "https://github.com/onzj",
+    "text": "# Steckbrief onzj\r\n## Studiengang und Semester \r\nIch studiere Wirtschaftsinformatik an der Technischen Hochschule Mittelhessen im 3. Semester.\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nIch habe bereits erste Erfahrungen mit der Programmiersprache Java und der Entwicklungsumgebung Intellij IDEA gesammelt. Mit Git und GitHub habe ich bisher wenig Erfahrung.\r\n## Das erwarte ich von der Veranstaltung\r\nIch möchte lernen, wie Softwareprojekte entwickelt und organisiert werden. Besonders interessiert mich, wie man im Team arbeitet und Werkzeuge wie Git und GitHub in der Praxis verwendet.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "oubou.md",
+    "benutzername": "oubou",
+    "profil": "https://github.com/oubou",
+    "text": "# Steckbrief \u003coubou.md\u003e\r\n\r\n## Studiengang und Semester \r\nWirtschaftsinformatik 3 Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwaretechnik \r\nIch habe im Studium erste Programmiererfahrung in Übungen gesammelt, vor allem mit Java.\r\nMit Git und GitHub habe ich noch nicht gearbeitet, deshalb ist diese Übung mein erster Einstieg in Versionsverwaltung.\r\n\r\n\r\n\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch möchte lernen, wie Softwareprojekte geplant und umgesetzt werden.\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "pdam.md",
+    "benutzername": "pdam",
+    "profil": "https://github.com/pdam",
+    "text": "# Steckbrief pdam\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc \r\n3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nEntwichlungsabteilungsleiter bei der NASA.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nDas mich die Veranstaltung im Bereich der Softwaretechnik auf eine neue Ebene meines bisherigens Wissensstandes bringt.\r\n\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "peng.md",
+    "benutzername": "peng",
+    "profil": "https://github.com/peng",
+    "text": "# Steckbrief peng\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik 3.Semester Bachelorg\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nmein Onkel hat mir programmieren beigebracht\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\ndas [Name ausgelassen] sachen zeigt\r\n",
+    "datenschutz": true
+  },
+  {
+    "datei": "pgml.md",
+    "benutzername": "pgml",
+    "profil": "https://github.com/pgml",
+    "text": "# Steckbrief pgml\r\n\r\n## Studiengang und Semester\r\n\r\nIch studiere Wirtschaftsinformatik an der Technischen Hochschule Mittelhessen (THM) am Campus Friedberg und befinde mich derzeit im fünften Fachsemester.\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe bereits umfangreiche Erfahrungen in der Softwareentwicklung gesammelt. Während meines Studiums und verschiedener Praxisprojekte habe ich Anwendungen mit Java, Python und JavaScript entwickelt. Darüber hinaus habe ich an der Entwicklung datenbasierter Anwendungen mitgewirkt und erste Erfahrungen im Bereich Machine Learning gesammelt.\r\n\r\nBesonders interessant finde ich die Entwicklung skalierbarer Softwaresysteme sowie die Arbeit mit Cloud-Technologien. Außerdem bin ich mit agilen Entwicklungsmethoden wie Scrum und der Versionsverwaltung mit Git vertraut.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nVon der Veranstaltung Softwaretechnik erwarte ich, dass ich meine Kenntnisse über die systematische Planung, Entwicklung und Wartung komplexer Softwaresysteme vertiefen kann.\r\n\r\nBesonders interessieren mich moderne Softwarearchitekturen, agile Entwicklungsmethoden sowie die Qualitätssicherung durch automatisierte Tests. Darüber hinaus möchte ich lernen, wie Softwareprojekte effizient organisiert und im Team erfolgreich umgesetzt werden können.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "pz01.md",
+    "benutzername": "pz01",
+    "profil": "https://github.com/pz01",
+    "text": "# Steckbrief pz01\r\n\r\n## Studiengang und Semester\r\n\r\nIch studiere Wirtschaftsinformatik an der THM in Friedberg und befinde mich im 3. Semester.\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe bisher erste Grundlagen der Programmierung im Studium kennengelernt. Meine praktischen Erfahrungen mit Softwareentwicklung sind noch begrenzt, aber ich möchte meine Kenntnisse weiter ausbauen.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch erwarte von der Veranstaltung, dass ich die Grundlagen der Softwareentwicklung besser verstehe und lerne, wie Softwareprojekte geplant und umgesetzt werden. Besonders möchte ich praktische Erfahrungen sammeln und den Umgang mit Git und GitHub verbessern.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "qdb.md",
+    "benutzername": "qdb",
+    "profil": "https://github.com/qdb",
+    "text": "# Steckbrief \u003cqdb\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc \r\n3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "qho.md",
+    "benutzername": "qho",
+    "profil": "https://github.com/qho",
+    "text": "# Steckbrief \u003cqho\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nIch studiere Wirtschaftsinformatik im 3. Semester an der THM am Campus Friedberg.\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe bereits Erfahrungen in Java und SQL machen können, möchte jedoch mein Wissen in der praktischen Softwaretechnik erweitern. \r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch erwarte, dass ich meine praktischen Kenntnisse in Softwareentwicklung vertiefen kann und lernen kann Softwareprojekte umzusetzen. \r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "real.md",
+    "benutzername": "real",
+    "profil": "https://github.com/real",
+    "text": "# Steckbrief \u003creal\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik, 3.Semseter\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe bisher wenig Erfahrung mit Softwareentwicklung und lerne die grundlagen im Studuim.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte in der Veranstaltung neue Erfahrungen sammeln, mein Wissen erweitern und mehr über Softwareentwicklung lernen. Außerdem möchte ich lernen, wie man gemeinsam an Softwareprojekten arbeitet.\r\n \r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "renn.md",
+    "benutzername": "renn",
+    "profil": "https://github.com/renn",
+    "text": "# Steckbrief renn\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik, 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe bisher keine Erfahrung mit Softwareentwicklung und Programmieren. Ich freue mich darauf, die Grundlagen kennenzulernen und erste praktische Erfahrungen zu sammeln. \r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte lernen, wie man Software entwickelt und mit Git und GitHub arbeitet. Außerdem möchte ich verstehen, wie man gemeinsam an Projekten arbeitet und Änderungen speichert. \r\nIch erwarte, dass ich durch praktische Übungen meine Programmierkenntnisse erweitere und lerne, selbständig an Softwareprojekten zu arbeiten.",
+    "datenschutz": false
+  },
+  {
+    "datei": "sahmad.md",
+    "benutzername": "sahmad",
+    "profil": "https://github.com/sahmad",
+    "text": "# Steckbrief sahmad\r\n\r\n## Studiengang und Semester\r\n\r\nIch studiere Wirtschaftsinformatik (B.Sc.) an der THM am Campus Friedberg und befinde mich aktuell im 3. Semester.\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe im Studium erste Grundlagen der Programmierung\r\nkennengelernt und bereits einfache Programme geschrieben.\r\nMit der professionellen Softwareentwicklung und der\r\nZusammenarbeit über Git und GitHub habe ich bisher\r\nwenig Erfahrung.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte in dieser Veranstaltung lernen, wie Softwareprojekte\r\nprofessionell geplant, entwickelt und umgesetzt werden.\r\nBesonders interessiert mich die Zusammenarbeit im Team\r\nsowie der praktische Umgang mit Git und GitHub.\r\nAußerdem möchte ich meine Programmierkenntnisse erweitern.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "sahmed.md",
+    "benutzername": "sahmed",
+    "profil": "https://github.com/sahmed",
+    "text": "# Steckbrief \u003cS_Ahmed\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik / 3.Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…\r\n\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "sam.md",
+    "benutzername": "sam",
+    "profil": "https://github.com/sam",
+    "text": "# Steckbrief sam\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik, 3. Semester \r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nBisher keine wirklichen, nur etwas Java im ersten Semester.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch erwarte, dass ich mehr Kenntnisse in dem Bereich erlange, mein Können erweitere und ggf. auch eigene Projekte damit bauen kann.",
+    "datenschutz": false
+  },
+  {
+    "datei": "sazy1.md",
+    "benutzername": "sazy1",
+    "profil": "https://github.com/sazy1",
+    "text": "Steckbrief sazy1\r\n\r\nStudiengang und Semester\r\n\r\nIch studiere Wirtschaftsinformatik und bin im dritten Semester.\r\n\r\nMeine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe bisher wenig Erfahrung mit Softwareentwicklung. Ich möchte lernen, wie man mit Git und GitHub arbeitet.\r\n\r\nDas erwarte ich von der Veranstaltung\r\n\r\nIch möchte die Grundlagen der Softwareentwicklung lernen und sicher mit Git und GitHub umgehen können.\r\n## Aufgabe 3\r\n\r\nDiese Änderung habe ich direkt im GitHub-Browser gemacht.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "sd99.md",
+    "benutzername": "sd99",
+    "profil": "https://github.com/sd99",
+    "text": "# Steckbrief \u003csd99\u003e\r\n\r\n## Studiengang und Semester\r\n- Studiengang: Wirtschaftsinformatik B.Sc\r\n- Semester: 7\r\n\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nMeine ersten Erfahrungen mit der Softwareentwicklung habe ich mit Flutter und Dart gesammelt. Angefangen hat alles mit einer einfachen To-do-App im Rahmen einer Übung. Danach habe ich mich weiter mit Flutter beschäftigt und eine eigene Android-App entwickelt. Wenn ich heute an meinen damaligen Code denke, muss ich schmunzeln. Von einer richtigen Struktur war ich damals noch weit entfernt.\r\n\r\nIm Studium haben wir von Anfang an mit Java gearbeitet. Zwischendurch habe ich auch Python, JavaScript, HTML und CSS ausprobiert. Irgendwann habe ich gemerkt, dass es sinnvoller ist, sich erst einmal auf eine Programmiersprache zu konzentrieren, statt ständig zwischen verschiedenen Sprachen zu wechseln.\r\n\r\nAlso bin ich bei Java geblieben und habe mich intensiver damit beschäftigt. Zunächst habe ich eine To-do-Anwendung ohne grafische Oberfläche programmiert. Mittlerweile arbeite ich an einer eigenen Web-App mit Java, Spring Boot, MySQL, HTML und CSS.\r\n\r\nDabei lerne ich besonders viel über das Zusammenspiel von Frontend und Backend. Ich merke, dass ich durch die Arbeit an einem eigenen Projekt vieles besser verstehe.\r\n\r\nChatGPT nutze ich zusätzlich als Lernhilfe, um Fragen zu klären und Code besser zu verstehen. Ich muss zwar immer noch vieles nachschlagen, aber das gehört für mich zum Lernen dazu.\r\n\r\nIch bin noch lange kein Profi, aber mittlerweile macht mir das Programmieren richtig Spaß.\r\n\r\n\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte in dieser Veranstaltung vor allem lernen, wie man größere Softwareprojekte richtig plant und strukturiert. Bisher habe ich bei meinen eigenen Projekten vieles einfach ausprobiert und dabei gelernt. Jetzt würde ich gerne verstehen, wie man von Anfang an besser vorgeht und sauberen, übersichtlichen Code schreibt.\r\n\r\nBesonders interessiert mich die Softwarearchitektur. Ich möchte verstehen, wie man eine Anwendung so aufbaut, dass sie auch bei neuen Funktionen übersichtlich und leicht erweiterbar bleibt. Außerdem würde ich gerne lernen, wie ein Softwareprojekt von der ersten Idee über die Planung bis zur fertigen Anwendung entsteht.\r\n\r\nSpannend finde ich auch, wie Entwickler in Unternehmen zusammenarbeiten, zum Beispiel mit Git, GitHub und Code Reviews. Ich möchte lernen, mich besser in fremden Code einzuarbeiten, Software richtig zu testen und Fehler systematisch zu finden.\r\n\r\nWichtig ist mir außerdem, dass der Code langfristig verständlich und wartbar bleibt. Besonders freue ich mich auf praktische Übungen und echte Projekte, bei denen man das Gelernte direkt anwenden kann.\r\n\r\nMein Ziel ist es, die neuen Kenntnisse auch für meine eigene Web-App mit Java und Spring Boot zu nutzen.\r\n\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "shiva.md",
+    "benutzername": "shiva",
+    "profil": "https://github.com/shiva",
+    "text": "# Steckbrief \u003cshiva\u003e\r\n\r\n## Studiengang und Semester\r\n\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nkeine Ahnung\r\n\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nich will lernen\r\n\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "skrl78.md",
+    "benutzername": "skrl78",
+    "profil": "https://github.com/skrl78",
+    "text": "# Steckbrief skrl78\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik, 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe bereits erste Erfahrungen mit Java gesammelt und kenne einige grundlegende Syntaxelemente. Meine Kenntnisse sind noch nicht fortgeschritten, und ich möchte sie im Laufe des Studiums weiter ausbauen und praktische Erfahrungen in der Softwareentwicklung sammeln.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte die Grundlagen der Softwaretechnik besser verstehen und lernen, wie man Softwareprojekte strukturiert plant und umsetzt. Außerdem möchte ich meine praktischen Fähigkeiten im Umgang mit Git und GitHub verbessern und lernen, effektiv mit anderen an Softwareprojekten zu arbeiten. \r\n\r\nIch freue mich darauf, die Zusammenarbeit mit Git und GitHub praktisch zu lernen.\r\n\r\nIch möchte lernen, Änderungen nachvollziehbar zu dokumentieren und gemeinsam an Softwareprojekten zu arbeiten.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "skt435.md",
+    "benutzername": "skt435",
+    "profil": "https://github.com/skt435",
+    "text": "# Steckbrief skt435\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik im 3.Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nkeine Erfahrung mit Softwaretechnik.Möchte Erfahrung sammlen.\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nDas Basiswissen von Softwaretechnik erlernen und verstehen\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "slr63.md",
+    "benutzername": "slr63",
+    "profil": "https://github.com/slr63",
+    "text": "# Steckbrief \u003cslr63\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik, 7. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nBots in Python, Agenten in Go, Apps in C#, Webentwicklung, MySQL, ClickHouseDB, PostgreSQL\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nViel zu lernen\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "Smu.md",
+    "benutzername": "Smu",
+    "profil": "https://github.com/Smu",
+    "text": "# Steckbrief Smu\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nNicht wirklich\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte lernen, wie man professionell mit Git, GitHub, Branches und Pull Requests arbeitet und Softwareprojekte organisiert. // Ich teste etwas.\r\n",
+    "datenschutz": true
+  },
+  {
+    "datei": "snab.md",
+    "benutzername": "snab",
+    "profil": "https://github.com/snab",
+    "text": "# Steckbrief snab\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik Bachelor, 3. Semester\r\n\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nEinführung in die Programmierung und Algorithmen und Datenstrukturen als Module bisher im Studium. \r\n\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch erwarte, dass ich durch die Veranstaltung mich der Softwareentwicklung vertrauter mache und dass ich lerne, wie man in diesem Bereich vorgeht.\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "sngu.md",
+    "benutzername": "sngu",
+    "profil": "https://github.com/sngu",
+    "text": "# Steckbrief sngu\r\n\r\n## Studiengang und Semester \r\nWirtschaftsinformatik! 5. Semester\r\n\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nModul Einführung in die Programmierung und Algorithmen und Datenstrukturen\r\n\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch erwarte ein grundlegendes Verständnis für den professionellen Softwareentwicklungsprozess sowie den praktischen Umgang mit Git, GitHub und agilen Methoden.\r\n\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "sshj44.md",
+    "benutzername": "sshj44",
+    "profil": "https://github.com/sshj44",
+    "text": "# Steckbrief sshj44\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc. im 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nModule aus dem 1. \u0026 2. Semester der THM sowie 1 Semester Python an der Universität Frankfurt\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nRelevanz in der späteren Praxis sowie ein tiefes Verständnis für die Thematik \"Softwaretechnik\"\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "ssng61.md",
+    "benutzername": "ssng61",
+    "profil": "https://github.com/ssng61",
+    "text": "## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe schon mit java und SQL gearbeitet, aber mit Git hatte ich bis jetzt noch nie gearbeitet\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nich will wissen was der kern von SOftwaretechnik ist und wie es mir weiter helfen kann in deer zukunft.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "stmx.md",
+    "benutzername": "stmx",
+    "profil": "https://github.com/stmx",
+    "text": "# Steckbrief stmx\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik 3. Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nKleine Programme mit Java\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nGithub verstehen und benutzen können sowie eine gute Note\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "TariqK2004.md",
+    "benutzername": "TariqK2004",
+    "profil": "https://github.com/TariqK2004",
+    "text": "# Steckbrief TariqK2004\r\n\r\n## Studiengang und Semester\r\n\r\n…Organisations- und IT-Sicherheit B.SC 3.te Semester\r\n\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n… Bisher habe ich keine Erfahrung damit gemacht \r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n… Das ich die Veranstaltung mit mehr Wissen verlasse \r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "tcam.md",
+    "benutzername": "tcam",
+    "profil": "https://github.com/tcam",
+    "text": "# Steckbrief \u003ctcam\u003e\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nAbsoluter noob\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch will am Ende des Semesters verstehen, wie man Software anständig baut.",
+    "datenschutz": false
+  },
+  {
+    "datei": "thng.md",
+    "benutzername": "thng",
+    "profil": "https://github.com/thng",
+    "text": "# Steckbrief thng\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc. in 5. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nObjektorientierte Programmierung in Java, Web-Entwicklung mit html, javascript und php. Durch das Modul GUI, sowie Projekt I und Web-Technologie habe ein bisschen Git-Erkenntnisse gesammelt. \r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte lernen, Software strukturiert zu entwickeln und meine bisherigen Programmier- und Git-Kenntnisse zu vertiefen.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "Tiger.md",
+    "benutzername": "Tiger",
+    "profil": "https://github.com/Tiger",
+    "text": "# Steckbrief Tiger\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nPG, AD, BSRN\r\n\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nNeue Erfahrungen, Neues Wissen für Software\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "tnd.md",
+    "benutzername": "tnd",
+    "profil": "https://github.com/tnd",
+    "text": "# Steckbrief \u003ctnd\u003e\r\n\r\n## Studiengang und Semester\r\n\r\n…B. Sc. Wirtschaftsinformatik 3.Semester \r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n…Beim [Name ausgelassen] erste Java Erfahrungen gemacht.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\n…Von Noobie auf Beginner Level zu kommen\r\n",
+    "datenschutz": true
+  },
+  {
+    "datei": "tngan.md",
+    "benutzername": "tngan",
+    "profil": "https://github.com/tngan",
+    "text": "# Steckbrief tngan\r\n\r\n## Studiengang und Semester \r\n\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nAm Anfang meines Studiums habe ich das Modul „Einführung in die Programmierung” belegt und dort die Grundlagen von Java gelernt.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte lernen, wie Software im Team geplant und entwickelt wird, und sicher mit Git und GitHub arbeiten \r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "trry.md",
+    "benutzername": "trry",
+    "profil": "https://github.com/trry",
+    "text": "# Steckbrief \u003ctrry\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc\r\n3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n\"Hello World\" schreiben\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nDass man vielleicht auch ein paar praktische Einblicke bekommt, die man im Studium verwenden kann.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "ttpr21.md",
+    "benutzername": "ttpr21",
+    "profil": "https://github.com/ttpr21",
+    "text": "# Steckbrief ttpr21\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., \r\n3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nKleine Projekte in Java. Mit Git habe ich schon gearbeitet.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch erwarte, dass ich nach der Veranstaltung verstehe, wie große Softwaresysteme im Team professionell geplant und umgesetzt werden. Dazu muss gelehrt werden, wie man mit Git arbeitet.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "tyfncc.md",
+    "benutzername": "tyfncc",
+    "profil": "https://github.com/tyfncc",
+    "text": "# Steckbrief \u003ctyfncc\u003e\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik 7. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nPrivat kaum bis jetzt\r\nUni Java, Python und weitere Module\r\nNoch nichts richtig handfestes.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nGrundlagen der Softwaretechnik\r\nErfahrung mit GitHUB\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "uk.md",
+    "benutzername": "uk",
+    "profil": "https://github.com/uk",
+    "text": "# Steckbrief uk\r\n\r\n## Studiengang und Semester\r\n    Wirtschaftsinformatik B.Sc. , 5. Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n   PG, GUI\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n    Ich möchte lernen, wie Software entsteht und wie man langfristig an die Software arbeitet.\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "uwar.md",
+    "benutzername": "uwar",
+    "profil": "https://github.com/uwar",
+    "text": "# Steckbrief uwar\r\n\r\n## Studiengang und Semester\r\n\r\nBSc Wirtschaftsinformatik, 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nGrundkenntnisse in Java aus dem Studium, SQL baue ich gerade aus.\r\nBeruflich hatte ich vorher mit Zahlungsverkehrssystemen zu tun —\r\ndort eher aus Anwender- und Prozesssicht als selbst entwickelnd.\r\nMit Git arbeite ich seit dieser Übung zum ersten Mal richtig.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte verstehen, wie Softwareprojekte strukturiert ablaufen,\r\nstatt nur einzelne Programme zu schreiben. Konkret interessieren\r\nmich Anforderungen und Architektur — also was vor dem Code passiert.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "val.md",
+    "benutzername": "val",
+    "profil": "https://github.com/val",
+    "text": "# Steckbrief val\r\n\r\n\u003c!-- Beispiel mit einem erfundenen Kürzel — so kann Ihr Steckbrief aussehen. --\u003e\r\n\r\n## Studiengang und Semester\r\n\r\nOrganisation und IT Sicherheit B.Sc., 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nSehr einfaches Programmieren in Java. Mit Git habe ich bisher nicht gearbeitet.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nDas ich mehr über Softwaretechnik lerne.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "vic26.md",
+    "benutzername": "vic26",
+    "profil": "https://github.com/vic26",
+    "text": "# Steckbrief vic26\r\n\r\n## Studiengang und Semester\r\n- Wirtschaftsinformatik 3. Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nIch habe bereits mit Java, Python und SQL gearbeitet. Außerdem habe ich eine eigene Webseite mit Unterstützung von KI entwickelt und dabei erste praktische Erfahrungen mit der Softwareentwicklung gesammelt\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch möchte lernen wie größere Softwareprojekte strukturiert geplant und entwickelt werden",
+    "datenschutz": false
+  },
+  {
+    "datei": "virus.md",
+    "benutzername": "virus",
+    "profil": "https://github.com/virus",
+    "text": "# Steckbrief virus\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\n5 Semester Geoinformatik und 2 Semester Wirtschaftsinformatik\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nPraxisnähe\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "vkab.md",
+    "benutzername": "vkab",
+    "profil": "https://github.com/vkab",
+    "text": "# Steckbrief \u003cvkab\u003e\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik B.Sc. 3. Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nProgrammieren 1 mit Java\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nViel neues zu lernen\r\n…\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "wnga.md",
+    "benutzername": "wnga",
+    "profil": "https://github.com/wnga",
+    "text": "# Steckbrief wnga\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik B.Sc., 5. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nProgrammierung in Java, PHP, CSS, HTML sowie JavaScript und Dart. Mit Datenbanken wie MySQL und MariaDB habe ich bereits gearbeitet. \r\nIch habe auch schon ein Webanwendungen nämlich Skill-Match und ein Lernraum-Buchungssystem sowie eine To-Do-Liste entwickelt. Dazu habe ich Git einsetzen müssen.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte konkret nachvollziehen, wie die Softwareentwicklung läuft. Das heißt wie der Prozess aufgebaut ist und was oder welche Aufgaben bei jedem Schritt zu erledigen ist.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "yamekk.md",
+    "benutzername": "yamekk",
+    "profil": "https://github.com/yamekk",
+    "text": "# Steckbrief \u003cyamekk\u003e\r\n\r\n## Studiengang und Semester\r\nB. Sc. Organisations und IT-Sicherheit, 3.Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nJa\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nnicht Hardwaretechnik :D",
+    "datenschutz": false
+  },
+  {
+    "datei": "ygue.md",
+    "benutzername": "ygue",
+    "profil": "https://github.com/ygue",
+    "text": "# Steckbrief ygue\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik (B.Sc.) im 3. Semester an der THM in Friedberg.\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nIch habe bisher Grundlagen im Studium gelernt und erste Erfahrungen mit dem Programmieren gemacht. Das möchte ich hier weiter vertiefen.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch erwarte einen guten Einblick in die Planung und Entwicklung von Softwareprojekten. Besonders interessieren mich agile Methoden, die Arbeit mit Git und GitHub sowie gutes Arbeiten im Team.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "ykar.md",
+    "benutzername": "ykar",
+    "profil": "https://github.com/ykar",
+    "text": "# Steckbrief ykar\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik, 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch stehe am Anfang meiner Reise in der Softwareentwicklung und bringe eine ausgeprägte Begeisterung für IT-Lösungen und Automatisierung mit. Sowohl im beruflichen Umfeld als auch in privaten Projekten sammle ich kontinuierlich praktische Erfahrung. Mein Schwerpunkt liegt derzeit auf der Automatisierung von Prozessen mittels PowerShell sowie dem Entwickeln, Konfigurieren und Optimieren von KI-Agenten. Mich reizt es, wiederkehrende Aufgaben effizienter zu gestalten und modernste Technologien zielgerichtet einzusetzen.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch erhoffe mir von der Veranstaltung vor allem praktische Einblicke und konkrete Lösungsansätze, die ich direkt in meinen Alltag integrieren kann. Da ich bereits erste Erfahrungen mit PowerShell und KI-Agenten gesammelt habe, möchte ich mein Verständnis vertiefen und lernen, wie ich Workflows noch strukturierter und effizienter aufbaue.\r\n\r\nBesonders wichtig ist mir der Austausch mit den Referenten und anderen Teilnehmenden, um neue Impulse zu erhalten, typische Stolpersteine in der Entwicklung frühzeitig zu vermeiden und meine Kenntnisse auf das nächste Level zu heben.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "yoibr42.md",
+    "benutzername": "yoibr42",
+    "profil": "https://github.com/yoibr42",
+    "text": "# Steckbrief \u003cyoibr42\u003e\r\nyoibr42\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik \r\n3.Semester\r\n\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nLeider habe ich kein Erfahrung mir Softwareentwicklung\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nIch erhoffe mir mehr in dem Bereich zu Lernen um dies dann auch Zukünftig verwenden zu können.\r\n\r\n…\r\n",
+    "datenschutz": true
+  },
+  {
+    "datei": "ysbi82.md",
+    "benutzername": "ysbi82",
+    "profil": "https://github.com/ysbi82",
+    "text": "# Steckbrief ysbi82\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik, 3 Semester \r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe erste Erfahrungen mit Java und SQL gesammelt.Ich möchte meine Programmierkenntnisse verbessern\r\n\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte lernen,wie man Softwareprojekte entwickelt und Git und GitHub richtig verwendet",
+    "datenschutz": false
+  },
+  {
+    "datei": "Z-266.md",
+    "benutzername": "Z-266",
+    "profil": "https://github.com/Z-266",
+    "text": "# Steckbrief Z-266\r\n\r\n## Studiengang und Semester\r\n\r\nwirtschaftinformatik B.sc\r\ndritte semester \r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nhabe schon beim appel und lenovo gearbeitet\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nalle oder fast alle  software verstehen zu koennen \r\n\r\n",
+    "datenschutz": true
+  },
+  {
+    "datei": "ZahraGit12.md",
+    "benutzername": "ZahraGit12",
+    "profil": "https://github.com/ZahraGit12",
+    "text": "# Steckbrief ZahraGit12\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik, 3 Semester \r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe vor diesem Semester keine einzigen Erfahrungen in dem Bereich kennengelernt.\r\n\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nDass ich in dem Thema vertraut bin und dadurch die Klausur meistere.\r\n\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "zc.md",
+    "benutzername": "zc",
+    "profil": "https://github.com/zc",
+    "text": "# Steckbrief zc\r\n\r\n## Studiengang und Semester\r\n\r\nWirtschaftsinformatik Bachelor 3. Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nkeine\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\ndas mich die Veranstaltung im Bereich der Softwaretechnik auf eine neue Ebene bringt.\r\n",
+    "datenschutz": true
+  },
+  {
+    "datei": "zcbn.md",
+    "benutzername": "zcbn",
+    "profil": "https://github.com/zcbn",
+    "text": "# Steckbrief zcbn\r\n\r\n## Studiengang und Semester\r\n\r\nIch studiere Wirtschaftsinformatik im 7. Semester.\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\n\r\nIch habe bereits erste Erfahrungen mit der Programmierung und Softwareentwicklung im Studium gesammelt. Dabei habe ich grundlegende Kenntnisse erworben und möchte diese weiter vertiefen.\r\n\r\n## Das erwarte ich von der Veranstaltung\r\n\r\nIch möchte in dieser Veranstaltung meine Kenntnisse in der Softwareentwicklung vertiefen und neue Methoden kennenlernen. Außerdem möchte ich lernen, wie Softwareprojekte strukturiert geplant und im Team umgesetzt werden.\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "zcoel.md",
+    "benutzername": "zcoel",
+    "profil": "https://github.com/zcoel",
+    "text": "# Steckbrief zcoel\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik 3.Semester\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nLeider Keine \r\n\r\n## Das erwarte ich von der Veranstaltung\r\nInteraktives und spannende Vorlesungen mit Integration von Studierenden\r\n",
+    "datenschutz": false
+  },
+  {
+    "datei": "zomj.md",
+    "benutzername": "zomj",
+    "profil": "https://github.com/zomj",
+    "text": "# Steckbrief \u003czomj\u003e\r\n\r\n## Studiengang und Semester\r\nWirtschaftsinformatik B.sc. 3. Semester\r\n…\r\n\r\n## Meine bisherige Erfahrung mit Softwareentwicklung\r\nanspruchsvolle Übung\r\n…\r\n\r\n## Das erwarte ich von der Veranstaltung\r\nDas es lustig wird.\r\n…\r\n",
+    "datenschutz": false
+  }
+]
+  </script>
+  <script>
+    'use strict';
+
+    const daten = JSON.parse(document.getElementById('steckbrief-daten').textContent);
+    const suche = document.getElementById('suche');
+    const liste = document.getElementById('liste');
+    const anzahl = document.getElementById('anzahl');
+    const titel = document.getElementById('detailtitel');
+    const inhalt = document.getElementById('inhalt');
+    const profil = document.getElementById('profil');
+    let ausgewaehlt = null;
+
+    function normalisieren(text) {
+      return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('de').replace(/ß/g, 'ss');
+    }
+
+    function zeilentext(zeile) {
+      return zeile.trim().replace(/^#{1,6}\s+/, '').replace(/\*\*/g, '');
+    }
+
+    // Auch Steckbriefe ohne Markdown-Überschriften und mit abweichenden Feldern
+    // werden berücksichtigt. Gesucht wird nicht in Erfahrung oder Erwartungen.
+    function studiengang(text) {
+      const zeilen = text.split(/\r?\n/);
+      const start = zeilen.findIndex(zeile => /^Studiengang\s+und\s+Semester\s*$/i.test(zeilentext(zeile)));
+      if (start !== -1) {
+        const abschnitt = [];
+        for (const zeile of zeilen.slice(start + 1)) {
+          const klar = zeilentext(zeile);
+          if (/^(Meine bisherige|Das erwarte|Aufgabe\s)/i.test(klar) || /^\s*#{1,2}\s/.test(zeile)) break;
+          abschnitt.push(klar);
+        }
+        return abschnitt.join(' ');
+      }
+      return zeilen.map(zeilentext).filter(zeile => /^Studiengang\s*:/i.test(zeile) || /^(Wirtschaftsinformatik|Organisations|Organisation\s|Softwaretechnik)/i.test(zeile)).join(' ');
+    }
+
+    // Ausschließlich DOM-Knoten und textContent: Inhalte werden nie als HTML
+    // ausgeführt. Ungewöhnliche Schreibweisen bleiben inhaltlich erhalten.
+    function textMitBetonung(element, text) {
+      for (const teil of text.split(/(\*\*[^*]+\*\*)/g)) {
+        if (teil.startsWith('**') && teil.endsWith('**') && teil.length > 4) {
+          const stark = document.createElement('strong');
+          stark.textContent = teil.slice(2, -2);
+          element.append(stark);
+        } else {
+          element.append(document.createTextNode(teil));
+        }
+      }
+    }
+
+    function steckbriefDarstellen(text) {
+      const fragment = document.createDocumentFragment();
+      let absatz = [];
+      let aufzaehlung = null;
+      function absatzAbschliessen() {
+        if (!absatz.length) return;
+        const p = document.createElement('p');
+        textMitBetonung(p, absatz.join('\n'));
+        fragment.append(p);
+        absatz = [];
+      }
+      for (const zeile of text.replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)) {
+        const klar = zeilentext(zeile);
+        if (!klar) {
+          absatzAbschliessen();
+          aufzaehlung = null;
+        } else if (/^Steckbrief\b/i.test(klar) || /^Mein Steckbrief$/i.test(klar)) {
+          absatzAbschliessen();
+          aufzaehlung = null;
+          const p = document.createElement('p');
+          p.className = 'originaltitel';
+          p.textContent = klar;
+          fragment.append(p);
+        } else if (/^\s*#{1,2}\s/.test(zeile) || /^(Studiengang\s+und\s+Semester|Meine bisherige Erfahrung mit Softwareentwicklung|Das erwarte ich von der Veranstaltung)\s*$/i.test(klar)) {
+          absatzAbschliessen();
+          aufzaehlung = null;
+          const h = document.createElement('h3');
+          h.textContent = klar;
+          fragment.append(h);
+        } else if (/^\s*[-*]\s+/.test(zeile)) {
+          absatzAbschliessen();
+          if (!aufzaehlung) {
+            aufzaehlung = document.createElement('ul');
+            fragment.append(aufzaehlung);
+          }
+          const li = document.createElement('li');
+          textMitBetonung(li, zeile.trim().replace(/^[-*]\s+/, ''));
+          aufzaehlung.append(li);
+        } else if (aufzaehlung && /^\s{2,}\S/.test(zeile)) {
+          aufzaehlung.lastElementChild.append(document.createTextNode('\n' + zeile.trim()));
+        } else {
+          aufzaehlung = null;
+          absatz.push(zeile.replace(/^\s*#{3,6}\s+/, ''));
+        }
+      }
+      absatzAbschliessen();
+      return fragment;
+    }
+
+    const eintraege = daten.map(person => ({
+      ...person,
+      suchtext: normalisieren(person.benutzername + ' ' + studiengang(person.text))
+    })).sort((a, b) => a.benutzername.localeCompare(b.benutzername, 'de', { sensitivity: 'base', numeric: true }));
+
+    function auswaehlen(person) {
+      ausgewaehlt = person ? person.benutzername : null;
+      document.getElementById('detail-kopf').hidden = !person;
+      document.getElementById('detail-leer').hidden = Boolean(person);
+      document.getElementById('datenschutz').hidden = !person || !person.datenschutz;
+      inhalt.replaceChildren();
+      if (person) {
+        titel.textContent = person.benutzername;
+        profil.href = person.profil;
+        profil.setAttribute('aria-label', 'GitHub-Profil von ' + person.benutzername + ' ansehen');
+        document.getElementById('quelle').textContent = 'Quelldatei: ue01/steckbriefe/' + person.datei;
+        inhalt.append(steckbriefDarstellen(person.text));
+      }
+      for (const button of liste.querySelectorAll('button')) {
+        if (button.dataset.benutzername === ausgewaehlt) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+      }
+    }
+
+    function filtern() {
+      const begriffe = normalisieren(suche.value.trim()).split(/\s+/).filter(Boolean);
+      const treffer = eintraege.filter(person => begriffe.every(begriff => person.suchtext.includes(begriff)));
+      const fragment = document.createDocumentFragment();
+      for (const person of treffer) {
+        const li = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'person';
+        button.dataset.benutzername = person.benutzername;
+        button.textContent = person.benutzername;
+        button.setAttribute('aria-controls', 'steckbrief');
+        button.addEventListener('click', () => auswaehlen(person));
+        li.append(button);
+        fragment.append(li);
+      }
+      liste.replaceChildren(fragment);
+      liste.hidden = !treffer.length;
+      document.getElementById('kein-treffer').hidden = Boolean(treffer.length);
+      anzahl.textContent = treffer.length + ' von ' + eintraege.length + ' Steckbriefen';
+      auswaehlen(treffer.find(person => person.benutzername === ausgewaehlt) || treffer[0] || null);
+    }
+
+    suche.addEventListener('input', filtern);
+    document.getElementById('zuruecksetzen').addEventListener('click', () => {
+      suche.value = '';
+      filtern();
+      suche.focus();
+    });
+    liste.addEventListener('keydown', event => {
+      const buttons = Array.from(liste.querySelectorAll('button'));
+      const index = buttons.indexOf(document.activeElement);
+      if (index < 0) return;
+      let ziel;
+      if (event.key === 'ArrowDown') ziel = buttons[Math.min(index + 1, buttons.length - 1)];
+      if (event.key === 'ArrowUp') ziel = buttons[Math.max(index - 1, 0)];
+      if (event.key === 'Home') ziel = buttons[0];
+      if (event.key === 'End') ziel = buttons[buttons.length - 1];
+      if (ziel) {
+        event.preventDefault();
+        ziel.focus();
+      }
+    });
+    filtern();
+  </script>
+</body>
+</html>

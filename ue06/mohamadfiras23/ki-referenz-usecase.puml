@@ -1,0 +1,59 @@
+@startuml
+left to right direction
+
+actor "Lehrende" as Lehrende
+actor "Studierende" as Studierende
+actor "Sekretariate" as Sekretariate
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as Anlegen
+  usecase "In Zeitfenster zu\n15 Minuten aufteilen" as Aufteilen
+  usecase "Zeitfenster buchen\n--\nErweiterungspunkt:\nSprechstunde ausgebucht" as Buchen
+  usecase "Auf Warteliste setzen lassen" as Warteliste
+  usecase "Buchung stornieren" as Stornieren
+  usecase "Lehrperson benachrichtigen" as LehrpersonBenachrichtigen
+  usecase "Sprechstunde absagen" as Absagen
+  usecase "Alle Personen mit gebuchtem\nZeitfenster benachrichtigen" as BuchendeBenachrichtigen
+  usecase "Mit Hochschulkonto anmelden" as Anmelden
+  usecase "Gültigkeit der Anmeldung prüfen" as Pruefen
+  usecase "Buchung als iCal-Datei\nherunterladen" as Herunterladen
+}
+
+Lehrende -- Anlegen
+Lehrende -- Absagen
+Lehrende -- LehrpersonBenachrichtigen
+Sekretariate -- Anlegen
+Studierende -- Buchen
+Studierende -- Warteliste
+Studierende -- Stornieren
+Studierende -- Herunterladen
+Studierende -- BuchendeBenachrichtigen
+Anmeldedienst -- Pruefen
+
+Anlegen ..> Aufteilen : <<include>>
+Anlegen ..> Anmelden : <<include>>
+Buchen ..> Anmelden : <<include>>
+Stornieren ..> Anmelden : <<include>>
+Absagen ..> Anmelden : <<include>>
+Anmelden ..> Pruefen : <<include>>
+Stornieren ..> LehrpersonBenachrichtigen : <<include>>
+Absagen ..> BuchendeBenachrichtigen : <<include>>
+
+Warteliste ..> Buchen : <<extend>>\n[Sprechstunde ausgebucht]\nbei: Sprechstunde ausgebucht
+
+note right of Anlegen
+  Angaben: Datum, Beginn, Ende und Ort.
+  Sekretariate legen Sprechstunden nur
+  für die von ihnen betreuten Lehrenden an.
+end note
+
+note right of Buchen
+  Gebucht wird ein freies Zeitfenster.
+end note
+
+note right of Herunterladen
+  Jede Buchung lässt sich als
+  iCal-Datei herunterladen.
+end note
+@enduml

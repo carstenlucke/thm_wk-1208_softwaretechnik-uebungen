@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farbprobe – THM Corporate Design</title>
+  <style>
+    :root {
+      --thm-gruen: #80BA24;
+      --thm-grau: #4A5C66;
+      --thm-rot: #9C132E;
+      --thm-gelb: #F4AA00;
+      --thm-hellblau: #00B8E4;
+      --thm-blau: #002878;
+      --weiss: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--weiss);
+      color: var(--thm-grau);
+      font-family: Arial, Helvetica, sans-serif; 
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 54rem;
+      margin: 3rem auto;
+      padding: 1.5rem;
+      border-top: 0.75rem solid var(--thm-gruen);
+    }
+
+    h1 { line-height: 1.2; }
+    a { color: var(--thm-blau); text-underline-offset: 0.2em; }
+    a:hover { text-decoration-thickness: 0.15em; }
+
+    button {
+      display: block;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1.25rem;
+      border: 2px solid var(--thm-grau);
+      background: var(--thm-gruen);
+      color: var(--thm-blau);
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover { border-color: var(--thm-blau); }
+    :focus-visible { outline: 3px solid var(--thm-blau); outline-offset: 4px; }
+    .tabelle { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    caption { text-align: left; font-weight: bold; margin-bottom: 0.75rem; }
+    th, td { padding: 0.75rem; border: 1px solid var(--thm-grau); text-align: left; }
+    thead { background: var(--thm-grau); color: var(--weiss); }
+    code { font-size: 1rem; }
+    .farbfeld { display: inline-block; width: 3rem; height: 1.5rem; vertical-align: middle; }
+    .gruen { background: var(--thm-gruen); }
+    .grau { background: var(--thm-grau); }
+    .rot { background: var(--thm-rot); }
+    .gelb { background: var(--thm-gelb); }
+    .hellblau { background: var(--thm-hellblau); }
+    .blau { background: var(--thm-blau); }
+    #bestaetigung { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Farbprobe im Corporate Design der THM</h1>
+    <p>Diese Seite zeigt die sechs THM-Farben. Grauer Fließtext auf Weiß sorgt für
+      gute Lesbarkeit, Grün setzt Akzente und Blau kennzeichnet Links.</p>
+    <a href="https://www.thm.de/">Zur Website der Technischen Hochschule Mittelhessen</a>
+    <button type="button" id="probeschaltflaeche">Farbprobe bestätigen</button>
+    <p id="bestaetigung" role="status"></p>
+
+    <div class="tabelle">
+      <table>
+        <caption>THM-Farben und ihre Verwendung</caption>
+        <thead>
+          <tr><th scope="col">Farbe</th><th scope="col">Hex-Wert</th><th scope="col">Farbprobe</th><th scope="col">Verwendung</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">THM Grün</th><td><code>#80BA24</code></td><td><span class="farbfeld gruen" aria-hidden="true"></span></td><td>Schaltflächen und Akzente</td></tr>
+          <tr><th scope="row">THM Grau</th><td><code>#4A5C66</code></td><td><span class="farbfeld grau" aria-hidden="true"></span></td><td>Fließtext</td></tr>
+          <tr><th scope="row">THM Rot</th><td><code>#9C132E</code></td><td><span class="farbfeld rot" aria-hidden="true"></span></td><td>Wichtige Hervorhebungen</td></tr>
+          <tr><th scope="row">THM Gelb</th><td><code>#F4AA00</code></td><td><span class="farbfeld gelb" aria-hidden="true"></span></td><td>Hinweise und Infografiken</td></tr>
+          <tr><th scope="row">THM Hellblau</th><td><code>#00B8E4</code></td><td><span class="farbfeld hellblau" aria-hidden="true"></span></td><td>Infografiken</td></tr>
+          <tr><th scope="row">THM Blau</th><td><code>#002878</code></td><td><span class="farbfeld blau" aria-hidden="true"></span></td><td>Links und Hervorhebungen</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <script>
+    document.getElementById('probeschaltflaeche').addEventListener('click', function () {
+      document.getElementById('bestaetigung').textContent = 'Die Farbprobe wurde bestätigt.';
+    });
+  </script>
+</body>
+</html>
