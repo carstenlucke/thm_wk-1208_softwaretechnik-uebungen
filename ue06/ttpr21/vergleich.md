@@ -32,11 +32,11 @@ Use-Case „Auf Warteliste setzen“ andockt.
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | 0 | … |
-| technische statt fachlicher Datentypen | 0 | … |
-| Erfundenes (Attribute, Klassen, Operationen) | 0 | … |
-| fehlende oder abweichende Multiplizitäten | 2 | … |
-| Assoziation statt Komposition | 0 | … |
+| künstliche Schlüssel | 0 | 0|
+| technische statt fachlicher Datentypen | 0 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | 0 |
+| fehlende oder abweichende Multiplizitäten | 2 | 0 |
+| Assoziation statt Komposition | 0 | 0|
 
 **Was die Regeln behoben haben und was nicht:** 
 
@@ -60,30 +60,44 @@ Use-Case „Auf Warteliste setzen“ andockt.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Zustand „gesperrt“ fehlt | berechtigt | Beschreibung 4: „sperren und wieder freigeben“ |
+| Zustand „verfallen“ fehlt | berechtigt | Beschreibung 4: „ein freies oder gesperrtes verfällt“ |
+| „buchbar“ statt „frei“ | berechtigt | Beschreibung 4 durchgehend „frei“ |
+| „absagen“ nur aus „gebucht“ | berechtigt | Beschreibung 4: „frei, gebucht oder gesperrt“ |
+| „(>=2h)“ in runden statt eckigen Klammern | berechtigt | UML-Guards stehen in eckigen Klammern [...], so auch im Übungsblatt |
+| „lehrender sagt ab“ statt „absagen“ | nicht berechtigt | gleicher Vorgang, Akteur im Ereignisnamen ist in UML erlaubt |
 
 ## Ein System, vier Sichten
-
-<!-- Vor der nächsten Vorlesung. -->
 
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
 | Studierende | Akteur | Studentin | Studierende | — |
-| Lehrperson | Akteur |  — | Lehrperson | — |
-| Sprechstunde | Use-Case-Feld | Sprechstunde auswählen | Sprechstunde | — |
-| Zeitfenster | — | Zeitfenster auswählen | Zeitfenster | gebucht, gesperrt, abgesagt |
-| Buchung | Buchung buchen/stornieren/absagen | Buchen | Buchung | Buchung |
-| Anmeldung | Anmeldedienst | Anmeldung mit Hochschulkonto | Konto | — |
+| Lehrperson | Akteur | Aktion „Lehrperson benachrichtigen“ | Lehrende | — |
+| Sprechstunde | in „Sprechstunde anlegen“ und „Sprechstunde absagen“ | Sprechstunde auswählen | Sprechstunde | — |
+| Zeitfenster | in „Zeitfenster buchen“ | Zeitfenster auswählen | Zeitfenster | frei, gebucht, gesperrt, abgesagt, wahrgenommen, verfallen |
+| Buchung | „Zeitfenster buchen“, „Buchung stornieren“ | Buchen | Buchung | — |
+| Anmeldung | Anmeldedienst | Anmeldung mit Hochschulkonto | — | — |
 
 ### Wo passt es nicht zusammen?
 
-- 
+1. „Anmelden“: Im Use-Case-Diagramm ist es ein Use-Case mit «include» an „Zeitfenster buchen“, „Buchung stornieren“, „Sprechstunde anlegen“ und „Sprechstunde absagen“. Im Aktivitätsdiagramm gibt es nur die Aktion „Mit dem Hochschulkonto anmelden“. Der „Anmeldedienst (Rechenzentrum)“ ist im Use-Case-Diagramm ein Akteur und taucht im Aktivitätsdiagramm gar nicht auf.
+2. Zwei Namen für dieselbe Rolle: „Lehrende“ (Akteur im Use-Case-Diagramm, Klasse im Klassendiagramm) und „Lehrperson“ (Aktion „Lehrperson benachrichtigen“ im Aktivitätsdiagramm).
+3. Die Zustände haben keinen Ort im Klassendiagramm: Das Zustandsdiagramm modelliert sechs Zustände des Zeitfensters, aber die Klasse Zeitfenster hat keine Attribute. In welchem Zustand ein Zeitfenster ist, steht im Datenmodell nirgends.
+4. Die Warteliste kommt als Use-Case („Auf Warteliste setzen“) und als Verzweigung im Aktivitätsdiagramm vor, hat aber im Klassendiagramm keinen Ort, weder als Klasse noch als Attribut.
+5. iCal: Im Use-Case-Diagramm lädt die Studentin die iCal-Datei aktiv herunter („iCal-Datei herunterladen“). Im Aktivitätsdiagramm schickt der Terminplaner sie als Teil des Buchens an die Studentin. Das sind zwei verschiedene Formen desselben.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 12 Stellen in 5 Dateien (4 davon mit Treffern):
+
+| Datei | Stellen |
+|---|---|
+| `usecase.puml` | 1 („Zeitfenster buchen“) |
+| `aktivitaet.puml` | 5 (anzeigen, „Noch freie Zeitfenster?“, auswählen, prüfen, vermerken) |
+| `klassen.md` | 3 (Klasse + 2 Assoziationen) |
+| `klassen-regeln.md` | 3 (Klasse + 2 Assoziationen) |
+| `zustand.md` | 0 im Text, aber alle Zustände gehören zum Zeitfenster |
