@@ -45,13 +45,10 @@ Wenn kein Zeitfenster mehr frei ist, bietet der Terminplaner die Warteliste an. 
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
 
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
 | Fehlende Guard-Bedingung [bis zwei Stunden vor Beginn] am Übergang gebucht --> frei : stornieren (Beschreibung 4, ue06/fall.md, Z. 55–56; UML-Notation) | berechtigt | Ohne den Guard erlaubt das Modell das Stornieren auch noch innerhalb der letzten zwei Stunden vor Beginn, was Beschreibung 4 widerspricht. |
-
 
 ## Ein System, vier Sichten
 
