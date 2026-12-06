@@ -63,7 +63,7 @@ Gab nur 3 Abweichungen und alle drei beziehen sich auf die Eckige Klammer.
 
 Die Endzustände sind immer etwas anders. Bei dem Zustandsdiagramm endet es mit offen stehenden Zeitfenstern. Bei der Sprechstunde geht es gar nicht so weit, da wir nur die Buchung uns anschauen. Use-Case und Klassendiagramm stellen diese gar nicht dar.
 
-An sich sind die ehere Ergänzend zueinander als austauschbar. 
+An sich sind die ehere Ergänzend zueinander als austauschbar.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
