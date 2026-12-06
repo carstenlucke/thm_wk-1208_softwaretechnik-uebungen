@@ -32,5 +32,5 @@ classDiagram
     Sprechstunde "1" *-- "1..*" Zeitfenster : besteht aus
     Zeitfenster "1" -- "0..1" Buchung : hat
     Studierende "1" -- "0..*" Buchung : tätigt
-    Sekretariat "0..1" -- "0..*" Lehrperson : betreut
+    Sekretariat "0..1" -- "1..*" Lehrperson : betreut
 ```

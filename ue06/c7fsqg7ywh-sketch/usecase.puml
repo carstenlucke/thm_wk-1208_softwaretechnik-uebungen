@@ -8,7 +8,6 @@ actor "Anmeldedienst des\nRechenzentrums" as AuthService
 
 rectangle "Terminplaner" {
   usecase "Sprechstunde anlegen" as CreateOfficeHour
-  usecase "Zeitfenster zu 15 Minuten\nerzeugen" as CreateSlots
   usecase "Sprechstunde absagen" as CancelOfficeHour
   usecase "Freies Zeitfenster buchen" as BookSlot
   usecase "Auf Warteliste setzen" as JoinWaitlist
@@ -16,7 +15,6 @@ rectangle "Terminplaner" {
   usecase "Buchung als iCal-Datei\nherunterladen" as DownloadICal
   usecase "Gebuchte Studierende\nbenachrichtigen" as NotifyStudents
   usecase "Lehrperson benachrichtigen" as NotifyLecturer
-  usecase "Mit Hochschulkonto anmelden" as Authenticate
 }
 
 Lecturer -- CreateOfficeHour
@@ -25,17 +23,25 @@ Lecturer -- CancelOfficeHour
 Student -- BookSlot
 Student -- CancelBooking
 Student -- DownloadICal
-Student -- Authenticate
-Lecturer -- Authenticate
-Secretariat -- Authenticate
-AuthService -- Authenticate : Anmeldung prüfen
+AuthService -- CreateOfficeHour : Anmeldung prüfen
+AuthService -- CancelOfficeHour : Anmeldung prüfen
+AuthService -- BookSlot : Anmeldung prüfen
+AuthService -- CancelBooking : Anmeldung prüfen
 
-CreateOfficeHour ..> CreateSlots : <<include>>
 CancelOfficeHour ..> NotifyStudents : <<include>>
 CancelBooking ..> NotifyLecturer : <<include>>
-JoinWaitlist <.. BookSlot : <<extend>>\n[ausgebucht]
+JoinWaitlist ..> BookSlot : <<extend>>
 
-note right of Authenticate
+note right of BookSlot
+  Erweiterungspunkt: ausgebucht
+end note
+
+note bottom of CreateOfficeHour
+  Beim Anlegen erzeugt der Terminplaner
+  Zeitfenster zu 15 Minuten.
+end note
+
+note bottom of CancelBooking
   Vor dem Anlegen oder Absagen einer Sprechstunde
   sowie vor dem Buchen oder Stornieren ist eine
   Anmeldung mit dem Hochschulkonto erforderlich.

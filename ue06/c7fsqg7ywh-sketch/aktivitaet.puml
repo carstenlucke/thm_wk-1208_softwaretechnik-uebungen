@@ -8,7 +8,7 @@ if (Ist sie noch nicht angemeldet?) then (Ja)
 endif
 |Terminplaner|
 :Freie Zeitfenster der Sprechstunde anzeigen;
-if (Freie Zeitfenster vorhanden?) then (Ja)
+while (Freie Zeitfenster vorhanden?) is (Ja)
   |Studentin|
   :Wähle ein Zeitfenster;
   :Trage das Anliegen ein;
@@ -24,19 +24,16 @@ if (Freie Zeitfenster vorhanden?) then (Ja)
       :Zeitfenster als gebucht vermerken;
     end merge
     :Buchung abgeschlossen;
+    stop
   else (Nein)
     :Erneut freie Zeitfenster anzeigen;
   endif
-else (Nein)
-  :Warteliste anbieten;
-  |Studentin|
-  if (Warteliste annehmen?) then (Ja)
-    |Terminplaner|
-    :Studentin auf Warteliste setzen;
-    stop
-  else (Nein)
-    stop
-  endif
+endwhile (Nein)
+:Warteliste anbieten;
+|Studentin|
+if (Warteliste annehmen?) then (Ja)
+  |Terminplaner|
+  :Studentin auf Warteliste setzen;
 endif
 stop
 @enduml

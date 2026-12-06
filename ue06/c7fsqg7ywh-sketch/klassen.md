@@ -2,29 +2,29 @@
 classDiagram
     class Person {
         <<abstract>>
-        kennung
-        name
+        Kennung kennung
+        Name name
     }
     class Lehrperson {
-        titel
+        Titel titel
     }
     class Studierende {
-        studiengang
+        Studiengang studiengang
     }
     class Sekretariat {
-        bezeichnung
-        raum
+        Bezeichnung bezeichnung
+        Raum raum
     }
     class Sprechstunde {
-        datum
-        beginn
-        ende
-        ort
+        Datum datum
+        Uhrzeit beginn
+        Uhrzeit ende
+        Ort ort
     }
     class Zeitfenster
     class Buchung {
-        zeitpunkt
-        anliegen
+        Zeitpunkt zeitpunkt
+        Anliegen anliegen
     }
 
     Person <|-- Lehrperson
