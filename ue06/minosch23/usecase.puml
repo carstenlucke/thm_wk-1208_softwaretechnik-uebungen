@@ -1,0 +1,44 @@
+@startuml
+left to right direction
+
+actor Studierende
+actor Lehrende
+actor Sekretariate
+actor "Anmeldedienst des\nRechenzentrums" as RZ
+
+rectangle "Terminplaner der THM" {
+  usecase "Sprechstunde anlegen" as Anlegen
+  usecase "15-Minuten-Zeitfenster\nerzeugen" as Aufteilen
+  usecase "Zeitfenster buchen\n--\nErweiterungspunkte:\nVerfügbarkeit prüfen" as Buchen
+  usecase "Auf Warteliste setzen lassen" as Warten
+  usecase "Eigene Buchung stornieren" as Stornieren
+  usecase "Sprechstunde absagen" as Absagen
+  usecase "Lehrperson über Stornierung\nbenachrichtigen" as Stornomeldung
+  usecase "Alle Studierenden mit Buchung\nüber Absage benachrichtigen" as Absagemeldung
+  usecase "Buchung als iCal-Datei\nherunterladen" as Download
+  usecase "Mit Hochschulkonto anmelden" as Anmelden
+}
+
+Lehrende -- Anlegen
+Sekretariate -- Anlegen : für betreute Lehrende
+note top of Anlegen : Angaben: Datum, Beginn, Ende und Ort
+Anlegen ..> Aufteilen : <<include>>
+
+Studierende -- Buchen
+Warten ..> Buchen : <<extend>>\n[Sprechstunde ausgebucht]
+Studierende -- Download
+
+Studierende -- Stornieren
+Stornieren ..> Stornomeldung : <<include>>
+Stornomeldung -- Lehrende
+
+Lehrende -- Absagen
+Absagen ..> Absagemeldung : <<include>>
+Absagemeldung -- Studierende
+
+Anlegen ..> Anmelden : <<include>>
+Buchen ..> Anmelden : <<include>>
+Stornieren ..> Anmelden : <<include>>
+Absagen ..> Anmelden : <<include>>
+Anmelden -- RZ : prüft die Anmeldung
+@enduml
