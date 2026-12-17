@@ -1,0 +1,57 @@
+@startuml
+left to right direction
+
+actor Studierende
+actor Lehrende
+actor Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner für die THM" {
+  usecase "Sprechstunde anlegen" as Anlegen
+  usecase "Sprechstunde absagen" as Absagen
+  usecase Buchen as "Zeitfenster buchen
+  --
+  Erweiterungspunkt: Verfügbarkeit prüfen"
+  usecase "Auf die Warteliste setzen lassen" as Warteliste
+  usecase "Buchung stornieren" as Stornieren
+  usecase "Buchung als iCal-Datei herunterladen" as Herunterladen
+  usecase "Studierende mit Buchung benachrichtigen" as StudierendeBenachrichtigen
+  usecase "Lehrperson benachrichtigen" as LehrpersonBenachrichtigen
+  usecase "Mit Hochschulkonto anmelden" as Anmelden
+
+  note right of Anlegen
+    Angaben: Datum, Beginn, Ende und Ort.
+    Der Terminplaner teilt die Sprechstunde
+    in Zeitfenster zu je 15 Minuten.
+    Sekretariate legen Sprechstunden nur
+    für die von ihnen betreuten Lehrenden an.
+  end note
+
+  note right of Anmelden
+    Eine gültige Anmeldung ist Vorbedingung
+    für Buchen, Stornieren, Anlegen und Absagen.
+    Der Anmeldedienst prüft die Anmeldung.
+  end note
+}
+
+Studierende -- Buchen
+Studierende -- Warteliste
+Studierende -- Stornieren
+Studierende -- Herunterladen
+Studierende -- StudierendeBenachrichtigen
+Studierende -- Anmelden
+
+Lehrende -- Anlegen
+Lehrende -- Absagen
+Lehrende -- LehrpersonBenachrichtigen
+Lehrende -- Anmelden
+
+Sekretariat -- Anlegen
+Sekretariat -- Anmelden
+Anmelden -- Anmeldedienst
+
+Warteliste ..> Buchen : <<extend>>\n[Sprechstunde ausgebucht und\nStudierende wünschen Wartelisteneintrag]\nErweiterungspunkt: Verfügbarkeit prüfen
+Absagen ..> StudierendeBenachrichtigen : <<include>>
+Stornieren ..> LehrpersonBenachrichtigen : <<include>>
+
+@enduml
