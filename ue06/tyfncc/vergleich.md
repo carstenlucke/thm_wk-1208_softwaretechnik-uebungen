@@ -91,25 +91,42 @@ frei ist, fehlt lediglich die Beschriftung „nein“.
 
 ## Aufgabe 3 — Klassendiagramm
 
-<!-- Schritte 4 und 7: Zahl der Verstöße je Art, ohne und mit Ihren
-     Regeln. -->
+Der Agent hat bereits ohne zusätzliche Regeln ein fachlich
+korrektes Datenmodell erstellt. Auch die Generalisierung
+und die Komposition wurden korrekt umgesetzt.
 
 | Verstoß | ohne Regeln | mit Regeln |
 |---|---|---|
-| künstliche Schlüssel | … | … |
-| technische statt fachlicher Datentypen | … | … |
-| Erfundenes (Attribute, Klassen, Operationen) | … | … |
-| fehlende oder abweichende Multiplizitäten | … | … |
-| Assoziation statt Komposition | … | … |
+| künstliche Schlüssel | 0 | 0 |
+| technische statt fachlicher Datentypen | 0 | 0 |
+| Erfundenes (Attribute, Klassen, Operationen) | 0 | 0 |
+| fehlende oder abweichende Multiplizitäten | 0 | 0 |
+| Assoziation statt Komposition | 0 | 0 |
 
-**Was die Regeln behoben haben und was nicht:** …
+**Was die Regeln behoben haben und was nicht:**
+
+Da bereits der erste Entwurf keine Verstöße aufwies,
+mussten durch die zusätzlichen Regeln keine Fehler
+behoben werden. Auch der zweite Entwurf erfüllt alle
+fünf Kriterien. Die Regeln haben die Anforderungen
+an das Datenmodell ausdrücklich festgelegt und der
+Agent hat diese bei der Erstellung berücksichtigt.
 
 ### Meine Regeln für Datenmodelle
 
-<!-- Schritt 5: knapp und eindeutig, als Liste. Der Agent liest diesen
-     Abschnitt in Schritt 6. -->
-
-- …
+- Verwende nur fachliche Schlüssel, die in der Beschreibung
+  genannt werden.
+- Verwende fachliche Datentypen wie Kennung, Uhrzeit oder Raum
+  statt technischer Datentypen.
+- Modelliere nur Klassen und Attribute, die sich aus der
+  Beschreibung ergeben.
+- Stelle das Datenmodell ohne Operationen dar.
+- Gib an beiden Enden jeder Assoziation die Multiplizitäten
+  entsprechend der Beschreibung an.
+- Verwende eine Komposition, wenn Teile mit ihrem Ganzen
+  gelöscht werden.
+- Verwende Generalisierung, um gemeinsame Eigenschaften
+  in einer Oberklasse zusammenzufassen.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
