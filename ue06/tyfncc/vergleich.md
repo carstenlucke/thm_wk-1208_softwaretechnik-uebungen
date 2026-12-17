@@ -48,10 +48,28 @@ Erweiterung stattfindet.
 
 ## Aufgabe 2 — Aktivitätsdiagramm
 
-<!-- Schritt 4: Was stimmte am Diagramm des Agenten nicht, und was haben
-     Sie verbessert? -->
+- Der Agent hat den Ablauf weitgehend genauso modelliert
+  wie ich. Die Aktionen sind den beiden Partitionen korrekt
+  zugeordnet.
 
-- …
+- Die Verzweigung bei der Anmeldung wird korrekt
+  zusammengeführt.
+
+- Ist das ausgewählte Zeitfenster inzwischen vergeben,
+  führt die Rückschleife korrekt zum erneuten Anzeigen
+  der freien Zeitfenster.
+
+- Die drei gleichzeitig ausgeführten Aktionen werden
+  durch eine Gabelung und eine anschließende Vereinigung
+  dargestellt.
+
+- Im Gegensatz zu meiner Handzeichnung hat der Agent
+  den Endknoten mit einem zusätzlichen Außenkreis
+  korrekt dargestellt.
+
+- Am Diagramm des Agenten waren keine fachlichen
+  Korrekturen erforderlich. Die Warteliste wurde
+  entsprechend Beschreibung 2 noch nicht berücksichtigt.
 
 **Die Änderung um die Warteliste:** …
 
