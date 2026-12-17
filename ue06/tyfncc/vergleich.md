@@ -71,10 +71,23 @@ Erweiterung stattfindet.
   Korrekturen erforderlich. Die Warteliste wurde
   entsprechend Beschreibung 2 noch nicht berücksichtigt.
 
-**Die Änderung um die Warteliste:** …
+**Die Änderung um die Warteliste:**
 
-<!-- Schritt 7: Hat der Agent nur ergänzt, was verlangt war? Ist die neue
-     Verzweigung richtig eingefügt? -->
+Der Agent hat laut `git diff` ausschließlich die neue Verzweigung ergänzt
+und den bisherigen Ablauf unverändert gelassen.
+
+Die Verzweigung wurde korrekt nach dem Anzeigen der
+freien Zeitfenster eingefügt. Die Studentin entscheidet,
+ob sie das Wartelistenangebot annimmt. Bei Annahme
+trägt der Terminplaner sie auf die Warteliste ein.
+
+Sowohl bei Annahme als auch bei Ablehnung endet der
+Ablauf in einem Endknoten. Das Beenden bei Ablehnung
+wurde vom Agenten sinnvoll ergänzt, obwohl es nicht
+ausdrücklich verlangt wurde.
+
+Am Nein-Zweig der Prüfung, ob kein Zeitfenster mehr
+frei ist, fehlt lediglich die Beschriftung „nein“.
 
 ## Aufgabe 3 — Klassendiagramm
 
