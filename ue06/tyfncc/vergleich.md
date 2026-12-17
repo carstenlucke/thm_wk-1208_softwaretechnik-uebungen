@@ -141,21 +141,39 @@ Agent hat diese bei der Erstellung berücksichtigt.
 
 ## Ein System, vier Sichten
 
-<!-- Vor der nächsten Vorlesung. -->
-
 ### Was kommt mehrfach vor?
 
 | Element | Use-Case | Aktivität | Klassen | Zustand |
 |---|---|---|---|---|
-| … | … | … | … | … |
-
-<!-- Je Zelle: unter welchem Namen und in welcher Form das Element dort
-     vorkommt (Akteur, Use-Case, Aktion, Klasse, Zustand …), oder „—“. -->
+| Zeitfenster | Zeitfenster buchen (Use-Case) | Zeitfenster auswählen, Verfügbarkeit prüfen (Aktionen) | Zeitfenster (Klasse) | Modelliertes Objekt mit seinen Zuständen |
+| Lehrperson | Lehrende (Akteur), Lehrperson benachrichtigen (Use-Case) | Lehrperson benachrichtigen (Aktion) | Lehrperson (Klasse) | — |
+| Studierende | Studierende (Akteur) | Studentin (Partition) | Studierende (Klasse) | — |
+| Sprechstunde | Sprechstunde anlegen und absagen (Use-Cases) | Sprechstunde auswählen (Aktion) | Sprechstunde (Klasse) | Sprechstunde absagen (Ereignis) |
+| Buchung | Zeitfenster buchen, Buchung stornieren (Use-Cases) | Buchung eintragen (Aktion) | Buchung (Klasse) | buchen, stornieren (Ereignisse), gebucht (Zustand) |
+| Hochschulkonto | Mit Hochschulkonto anmelden (Use-Case) | Mit dem Hochschulkonto anmelden (Aktion) | Hochschulkonto (Klasse) | — |
+| Sekretariat | Sekretariat (Akteur) | — | Sekretariat (Klasse) | — |
+| Warteliste | Auf die Warteliste setzen lassen (Use-Case) | Warteliste anbieten, Studentin auf die Warteliste setzen (Aktionen) | — | — |
+| Anliegen | — | Anliegen eintragen (Aktion) | anliegen (Attribut der Klasse Buchung) | — |
+| Terminplaner | Terminplaner für die THM (Systemgrenze) | Terminplaner (Partition) | — | — |
+| iCal-Datei | Buchung als iCal-Datei herunterladen (Use-Case) | Bestätigung mit iCal-Datei an die Studentin schicken (Aktion) | — | — |
 
 ### Wo passt es nicht zusammen?
 
-- …
+- Die Lehrperson wird im Use-Case-Diagramm als „Lehrende“ bezeichnet, im Aktivitäts- und Klassendiagramm dagegen als „Lehrperson“.
+- Studierende werden im Aktivitätsdiagramm als „Studentin“ bezeichnet, während im Use-Case- und Klassendiagramm „Studierende“ verwendet wird.
+- Im Klassendiagramm besitzt die Klasse Zeitfenster kein Attribut für ihren Zustand. Die im Zustandsdiagramm dargestellten Zustände können daher im Datenmodell nicht ausdrücklich gespeichert werden.
+- Die Warteliste kommt im Use-Case- und Aktivitätsdiagramm vor, wird aber im Klassendiagramm nicht modelliert.
+- Das Sperren und Freigeben eines Zeitfensters ist im Zustandsdiagramm enthalten, besitzt jedoch keine entsprechenden Use-Cases im Use-Case-Diagramm.
+
+Die Unterschiede sind teilweise darauf zurückzuführen, dass die vier Diagramme auf unterschiedlichen Beschreibungen desselben Systems basieren.
 
 ### Aus „Zeitfenster“ wird „Termin“
 
-**Stellen:** … in … Dateien
+**Stellen:** 12 in 3 Dateien
+
+- usecase.puml: 2 Stellen
+- aktivitaet.puml: 7 Stellen
+- klassen.md: 3 Stellen
+- zustand.md: 0 Stellen
+
+Da die Diagramme unabhängig voneinander in einzelnen Dateien gespeichert sind, müsste die Umbenennung an mehreren Stellen vorgenommen werden. Bei einem gemeinsamen Modell könnte das Element zentral umbenannt werden.
