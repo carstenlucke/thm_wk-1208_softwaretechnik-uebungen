@@ -130,12 +130,14 @@ Agent hat diese bei der Erstellung berücksichtigt.
 
 ## Aufgabe 4 — Zustandsdiagramm
 
-<!-- Schritt 5: jede Abweichung, welche der Agent gemeldet hat, mit Ihrem
-     Urteil (berechtigt / nicht berechtigt) und einem Satz Begründung. -->
-
 | Abweichung laut Agent | Urteil | Begründung |
 |---|---|---|
-| … | … | … |
+| Beim Sperren fehlt die Angabe der Lehrperson. | nicht berechtigt | Die Angabe des auslösenden Akteurs ist bei einem Zustandsübergang nicht zwingend erforderlich. |
+| Beim Freigeben fehlt die Angabe der Lehrperson. | nicht berechtigt | Das Ereignis „freigeben“ beschreibt den Zustandsübergang ausreichend. |
+| Beim Absagen der Sprechstunde fehlt die Angabe der Lehrperson. | nicht berechtigt | Die UML-Notation verlangt nicht zwingend die Angabe des auslösenden Akteurs. |
+| Übergang von gebucht zu wahrgenommen verwendet „Beginn erreicht“ statt at(Beginn). | berechtigt | Ein absolutes Zeitereignis wird in UML durch at(Zeitpunkt) dargestellt. |
+| Übergang von frei zu verfallen verwendet „Beginn erreicht“ statt at(Beginn). | berechtigt | Der Übergang wird durch das Erreichen eines festgelegten Zeitpunkts ausgelöst. |
+| Übergang von gesperrt zu verfallen verwendet „Beginn erreicht“ statt at(Beginn). | berechtigt | Auch hier ist die UML-Notation für absolute Zeitereignisse anzuwenden. |
 
 ## Ein System, vier Sichten
 
