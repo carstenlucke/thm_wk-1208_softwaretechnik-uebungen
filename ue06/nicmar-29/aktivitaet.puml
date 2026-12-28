@@ -1,0 +1,61 @@
+@startuml
+' Aktivitätsdiagramm zu Beschreibung 2: Ein Zeitfenster buchen
+title Ein Zeitfenster buchen
+
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam swimlane {
+BorderColor #3B6EA5
+TitleBackgroundColor #E8F0FA
+TitleFontColor #1F3B5C
+}
+skinparam activity {
+BackgroundColor #F5F9FF
+BorderColor #3B6EA5
+FontColor #1F3B5C
+}
+skinparam activityDiamond {
+BackgroundColor #FFFFFF
+BorderColor #3B6EA5
+FontColor #1F3B5C
+}
+
+|Studentin|
+start
+:Sprechstunde auswählen;
+if () then ([nicht angemeldet])
+  :Mit dem Hochschulkonto anmelden;
+else ([angemeldet])
+endif
+
+|Terminplaner|
+repeat
+  :Freie Zeitfenster der Sprechstunde anzeigen;
+  if () then ([kein Zeitfenster frei])
+    :Warteliste anbieten;
+    if () then ([nimmt an])
+      :Auf die Warteliste setzen;
+    else ([nimmt nicht an])
+    endif
+    stop
+  else ([Zeitfenster frei])
+  endif
+  |Studentin|
+  :Zeitfenster auswählen;
+  :Anliegen eintragen;
+  |Terminplaner|
+  :Prüfen, ob das Zeitfenster noch frei ist;
+repeat while () is ([inzwischen vergeben]) not ([noch frei])
+
+:Buchung eintragen;
+fork
+  :Bestätigung mit iCal-Datei an die Studentin senden;
+fork again
+  :Lehrperson benachrichtigen;
+fork again
+  :Zeitfenster als gebucht vermerken;
+end fork
+:Buchung abschließen;
+stop
+
+@enduml
