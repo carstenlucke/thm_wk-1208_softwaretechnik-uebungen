@@ -1,0 +1,49 @@
+@startuml usecase-terminplaner
+' Use-Case-Diagramm des Terminplaners nach Beschreibung 1 in fall.md.
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Am Terminplaner\nanmelden" as UC_Anmelden
+  usecase "Sprechstunde anlegen" as UC_Anlegen
+  usecase "Zeitfenster buchen" as UC_Buchen
+  usecase "Buchung stornieren" as UC_Stornieren
+  usecase "Auf Warteliste setzen" as UC_Warteliste
+  usecase "Sprechstunde absagen" as UC_Absagen
+  usecase "Buchung als iCal-Datei\nherunterladen" as UC_Ical
+}
+
+Studierende -- UC_Buchen
+Studierende -- UC_Stornieren
+Studierende -- UC_Ical
+Lehrende -- UC_Anlegen
+Lehrende -- UC_Absagen
+Sekretariat -- UC_Anlegen
+
+' Anmeldung ist Voraussetzung fuer Buchen, Stornieren, Anlegen und Absagen.
+UC_Buchen ..> UC_Anmelden : <<include>>
+UC_Stornieren ..> UC_Anmelden : <<include>>
+UC_Anlegen ..> UC_Anmelden : <<include>>
+UC_Absagen ..> UC_Anmelden : <<include>>
+
+' Die Warteliste erweitert das Buchen nur fuer den Fall einer ausgebuchten Sprechstunde.
+UC_Warteliste .> UC_Buchen : <<extend>>\n(Sprechstunde ausgebucht)
+UC_Ical .> UC_Buchen : <<extend>>\n(optional)
+UC_Ical .> UC_Anlegen : <<extend>>\n(optional)
+
+' Der Anmeldedienst prueft, ob die Anmeldung gilt.
+UC_Anmelden -- Anmeldedienst
+
+note bottom of UC_Buchen
+  Benachrichtigungen und die Einteilung in
+  15-Minuten-Zeitfenster sind Schritte innerhalb
+  der Use Cases, keine eigenen Use Cases.
+end note
+
+@enduml
