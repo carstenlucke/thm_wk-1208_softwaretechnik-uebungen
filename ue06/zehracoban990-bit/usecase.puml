@@ -1,0 +1,61 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+title Terminplaner der THM – Use-Case-Diagramm (Beschreibung 1)
+
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Mit Hochschulkonto\nanmelden" as Anmelden
+  usecase "Anmeldung prüfen" as AnmeldungPruefen
+  usecase "Sprechstunde anlegen" as Anlegen
+  usecase "In 15-Minuten-Zeitfenster\naufteilen" as Aufteilen
+  usecase "Freies Zeitfenster buchen\n--\nErweiterungspunkt:\nVerfügbarkeit prüfen" as Buchen
+  usecase "Auf Warteliste\nsetzen lassen" as Warteliste
+  usecase "Eigene Buchung stornieren" as Stornieren
+  usecase "Lehrperson benachrichtigen" as LehrpersonBenachrichtigen
+  usecase "Sprechstunde absagen" as Absagen
+  usecase "Alle Personen mit Buchung\nbenachrichtigen" as GebuchteBenachrichtigen
+  usecase "Buchung als iCal-Datei\nherunterladen" as Herunterladen
+}
+
+Studierende -- Anmelden
+Lehrende -- Anmelden
+Sekretariat -- Anmelden
+Anmeldedienst -- AnmeldungPruefen
+Anmelden ..> AnmeldungPruefen : <<include>>
+
+Lehrende -- Anlegen
+Sekretariat -- Anlegen
+Anlegen ..> Aufteilen : <<include>>
+
+Studierende -- Buchen
+Studierende -- Warteliste
+Warteliste ..> Buchen : <<extend>>\n[Sprechstunde ausgebucht]
+
+Studierende -- Stornieren
+Stornieren ..> LehrpersonBenachrichtigen : <<include>>
+Lehrende -- LehrpersonBenachrichtigen
+
+Lehrende -- Absagen
+Absagen ..> GebuchteBenachrichtigen : <<include>>
+Studierende -- GebuchteBenachrichtigen
+
+Studierende -- Herunterladen
+
+note right of Anlegen
+  Angaben: Datum, Beginn, Ende und Ort.
+  Sekretariate legen Sprechstunden nur für
+  die von ihnen betreuten Lehrenden an.
+end note
+
+note "Vorbedingung für Buchen, Stornieren, Anlegen und Absagen:\nEine gültige Anmeldung mit dem Hochschulkonto liegt vor.\nDie Anmeldung erfolgt zuvor über den Anmeldedienst." as Anmeldungsvoraussetzung
+Anmeldungsvoraussetzung .. Buchen
+Anmeldungsvoraussetzung .. Stornieren
+Anmeldungsvoraussetzung .. Anlegen
+Anmeldungsvoraussetzung .. Absagen
+
+@enduml
