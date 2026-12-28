@@ -1,0 +1,53 @@
+' Use-Case-Diagramm des Terminplaners
+' Grundlage: Beschreibung 1 in ue06/fall.md
+'
+' Modelliert ist nur, was in der Beschreibung steht. Nicht modelliert sind
+' reine Ablaufschritte (z. B. das Einteilen in 15-Minuten-Zeitfenster).
+' Das Anmelden ist kein eigenständiger Nutzen, sondern eine Vorbedingung;
+' es wird deshalb von den betroffenen Use-Cases per «include» eingebunden.
+' Der Anmeldedienst des Rechenzentrums ist ein Akteur außerhalb des Systems.
+
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst <<System>>
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as UC_SprechstundeAnlegen
+  usecase "Buchung als iCal-Datei\nherunterladen" as UC_iCalHerunterladen
+  usecase "Zeitfenster buchen" as UC_ZeitfensterBuchen
+  usecase "Auf Warteliste setzen" as UC_Warteliste
+  usecase "Buchung stornieren" as UC_BuchungStornieren
+  usecase "Sprechstunde absagen" as UC_SprechstundeAbsagen
+  usecase "Anmelden" as UC_Anmelden
+}
+
+Studierende --> UC_ZeitfensterBuchen
+Studierende --> UC_BuchungStornieren
+
+Lehrende --> UC_SprechstundeAnlegen
+Lehrende --> UC_SprechstundeAbsagen
+
+Sekretariat --> UC_SprechstundeAnlegen
+
+' Nur wenn die Sprechstunde ausgebucht ist; Zeitfenster buchen ist auch
+' ohne diesen Use-Case vollständig.
+' neu:
+UC_iCalHerunterladen .> UC_ZeitfensterBuchen : <<extend>>\nErweiterungspunkt: bei Bedarf
+UC_Warteliste .> UC_ZeitfensterBuchen : <<extend>>\nErweiterungspunkt: ausgebucht
+
+
+' Wer bucht, storniert, anlegt oder absagt, muss angemeldet sein.
+UC_ZeitfensterBuchen ..> UC_Anmelden : <<include>>
+UC_BuchungStornieren ..> UC_Anmelden : <<include>>
+UC_SprechstundeAnlegen ..> UC_Anmelden : <<include>>
+UC_SprechstundeAbsagen ..> UC_Anmelden : <<include>>
+
+' Der Terminplaner arbeitet beim Anmelden mit dem Anmeldedienst zusammen.
+UC_Anmelden -- Anmeldedienst
+
+@enduml

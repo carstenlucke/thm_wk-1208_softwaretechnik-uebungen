@@ -1,0 +1,54 @@
+@startuml
+' Aktivitätsdiagramm des Terminplaners
+' Grundlage: Beschreibung 2 ("Ein Zeitfenster buchen") in ue06/fall.md
+'
+' Die beiden Bahnen sind die Studentin und der Terminplaner. Das Anmelden
+' ist eine Station im Ablauf, weil die Beschreibung es ausdrücklich als
+' ersten Schritt nennt, wenn noch keine Anmeldung vorliegt. Nach dem
+' Eintragen der Buchung laufen drei Tätigkeiten gleichzeitig; erst wenn
+' alle drei erledigt sind, ist die Buchung abgeschlossen.
+
+title Ein Zeitfenster buchen
+
+|Studentin|
+start
+:Sprechstunde auswählen;
+if (Bereits angemeldet?) then (nein)
+  :Mit dem Hochschulkonto anmelden;
+endif
+
+|Terminplaner|
+repeat
+  :Freie Zeitfenster der Sprechstunde anzeigen;
+  if (Ist noch ein Zeitfenster frei?) then (nein)
+    :Warteliste anbieten;
+    |Studentin|
+    if (Warteliste annehmen?) then (ja)
+      |Terminplaner|
+      :Auf die Warteliste setzen;
+    endif
+    ' Ohne freies Zeitfenster ist der Ablauf hier zu Ende – gleich, ob die
+    ' Studentin die Warteliste annimmt oder nicht.
+    stop
+  endif
+  |Studentin|
+  :Ein freies Zeitfenster auswählen;
+  :Anliegen eintragen;
+  |Terminplaner|
+  :Prüfen, ob das Zeitfenster noch frei ist;
+repeat while (Zeitfenster inzwischen vergeben?) is (ja) not (nein)
+
+:Buchung eintragen;
+
+fork
+  :Bestätigung mit iCal-Datei an die Studentin schicken;
+fork again
+  :Lehrperson benachrichtigen;
+fork again
+  :Zeitfenster als gebucht vermerken;
+end fork
+
+:Buchung abgeschlossen;
+stop
+
+@enduml
