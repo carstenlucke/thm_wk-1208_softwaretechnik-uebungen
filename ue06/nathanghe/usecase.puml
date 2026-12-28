@@ -1,0 +1,45 @@
+@startuml
+title Use-Case-Diagramm — Terminplaner
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst\ndes Rechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as UCAnlegen
+  usecase "Sprechstunde absagen" as UCAbsagen
+  usecase "Zeitfenster buchen" as UCBuchen
+  usecase "Auf Warteliste setzen" as UCWarteliste
+  usecase "Buchung stornieren" as UCStornieren
+  usecase "Benachrichtigen" as UCBenachrichtigen
+  usecase "Anmeldung prüfen" as UCAnmeldung
+  usecase "Buchung als iCal-Datei\nherunterladen" as UCIcal
+}
+
+Studierende -- UCBuchen
+Studierende -- UCStornieren
+Studierende -- UCIcal
+
+Lehrende -- UCAnlegen
+Lehrende -- UCAbsagen
+Sekretariat -- UCAnlegen
+
+UCAnlegen .> UCAnmeldung : <<include>>
+UCAbsagen .> UCAnmeldung : <<include>>
+UCBuchen .> UCAnmeldung : <<include>>
+UCStornieren .> UCAnmeldung : <<include>>
+
+UCAbsagen .> UCBenachrichtigen : <<include>>
+UCStornieren .> UCBenachrichtigen : <<include>>
+
+UCWarteliste .> UCBuchen : <<extend>>\nErweiterungspunkt:\nSprechstunde ausgebucht
+Studierende -- UCWarteliste
+
+Anmeldedienst -- UCAnmeldung
+
+@enduml
