@@ -1,0 +1,56 @@
+@startuml usecase-terminplaner
+' Use-Case-Diagramm des Terminplaners nach Beschreibung 1 in ue06/fall.md.
+
+title Use-Case-Diagramm — Terminplaner (Beschreibung 1)
+
+left to right direction
+
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as UC_Anlegen
+  usecase "Zeitfenster buchen" as UC_Buchen
+  usecase "Auf Warteliste setzen" as UC_Warteliste
+  usecase "Buchung stornieren" as UC_Stornieren
+  usecase "Sprechstunde absagen" as UC_Absagen
+  usecase "Buchung als iCal-Datei\nherunterladen" as UC_ICal
+  usecase "Anmelden mit\nHochschulkonto" as UC_Anmelden
+  usecase "Beteiligte\nbenachrichtigen" as UC_Benachrichtigen
+
+  UC_Anlegen ..> UC_Anmelden : <<include>>
+  UC_Buchen ..> UC_Anmelden : <<include>>
+  UC_Stornieren ..> UC_Anmelden : <<include>>
+  UC_Absagen ..> UC_Anmelden : <<include>>
+
+  UC_Warteliste .> UC_Buchen : <<extend>>\n(Sprechstunde ausgebucht)
+  UC_Stornieren ..> UC_Benachrichtigen : <<include>>
+  UC_Absagen ..> UC_Benachrichtigen : <<include>>
+
+  note right of UC_Anlegen
+    Der Terminplaner teilt die Sprechstunde
+    automatisch in Zeitfenster zu 15 Minuten.
+  end note
+
+  note bottom of UC_Benachrichtigen
+    Stornierung: die Lehrperson
+    Absage: alle mit gebuchten Zeitfenstern
+  end note
+}
+
+Studierende --> UC_Buchen
+Studierende --> UC_Warteliste
+Studierende --> UC_Stornieren
+Studierende --> UC_ICal
+
+Lehrende --> UC_Anlegen
+Lehrende --> UC_Absagen
+Lehrende --> UC_Buchen
+
+Sekretariat --> UC_Anlegen
+
+UC_Anmelden --> Anmeldedienst
+
+@enduml
