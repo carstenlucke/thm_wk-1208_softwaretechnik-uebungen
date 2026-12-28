@@ -1,0 +1,38 @@
+@startuml
+' Aktivitätsdiagramm des Terminplaners nach Beschreibung 2 (ue06/fall.md)
+title Terminplaner der THM — Ein Zeitfenster buchen
+
+skinparam swimlaneTitleFontStyle bold
+
+|Studentin|
+start
+:Sprechstunde auswählen;
+if (Bereits angemeldet?) then (nein)
+  :Mit dem Hochschulkonto anmelden;
+endif
+repeat
+  |Terminplaner|
+  :Freie Zeitfenster der Sprechstunde anzeigen;
+  if (Freie Zeitfenster verfügbar?) then (nein)
+    |Studentin|
+    :Auf die Warteliste setzen lassen;
+    stop
+  endif
+  |Studentin|
+  :Freies Zeitfenster auswählen;
+  :Anliegen eingeben;
+  |Terminplaner|
+  :Prüfen, ob das Zeitfenster noch frei ist;
+repeat while (Zeitfenster inzwischen vergeben?) is (ja) not (nein)
+:Buchung eintragen;
+fork
+  :Bestätigung mit iCal-Datei\nan die Studentin senden;
+fork again
+  :Lehrperson\nbenachrichtigen;
+fork again
+  :Zeitfenster als\ngebucht markieren;
+end fork
+:Buchung abgeschlossen;
+stop
+
+@enduml
