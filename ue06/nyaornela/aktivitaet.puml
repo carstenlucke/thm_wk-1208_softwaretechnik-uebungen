@@ -1,0 +1,43 @@
+@startuml aktivitaet
+' Aktivitätsdiagramm zu Beschreibung 2 (Ein Zeitfenster buchen) aus ue06/fall.md
+
+|Studentin|
+start
+:Eine Sprechstunde auswählen;
+if (Noch nicht angemeldet?) then (ja)
+  :Mit dem Hochschulkonto anmelden;
+endif
+
+repeat
+  |Terminplaner|
+  :Freie Zeitfenster der Sprechstunde anzeigen;
+  if (Kein Zeitfenster mehr frei?) then (ja)
+    :Warteliste anbieten;
+    |Studentin|
+    if (Warteliste annehmen?) then (ja)
+      |Terminplaner|
+      :Auf die Warteliste setzen;
+      stop
+    else (nein)
+      stop
+    endif
+  endif
+  |Studentin|
+  :Ein freies Zeitfenster auswählen;
+  :Das Anliegen eintragen;
+  |Terminplaner|
+  :Prüfen, ob das Zeitfenster noch frei ist;
+repeat while (Zeitfenster inzwischen vergeben?) is (ja)
+-> nein;
+
+:Die Buchung eintragen;
+fork
+  :Der Studentin eine Bestätigung mit iCal-Datei schicken;
+fork again
+  :Die Lehrperson benachrichtigen;
+fork again
+  :Das Zeitfenster als gebucht vermerken;
+end fork
+:Buchung abgeschlossen;
+stop
+@enduml
