@@ -1,0 +1,61 @@
+@startuml
+title Use-Case-Diagramm — Terminplaner (Beschreibung 1)
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Studierende(r)" as Studierender
+actor "Lehrende(r)" as Lehrender
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen\n(Datum, Beginn, Ende, Ort;\n15-Minuten-Zeitfenster)" as UC_Anlegen
+  usecase "Zeitfenster buchen\n--\n<i>extension points:</i> ausgebucht" as UC_Buchen
+  usecase "Auf Warteliste setzen" as UC_Warteliste
+  usecase "Buchung stornieren" as UC_Stornieren
+  usecase "Sprechstunde absagen" as UC_Absagen
+  usecase "Gebuchte Studierende benachrichtigen" as UC_BenachrichtigenBuchende
+  usecase "Lehrperson benachrichtigen" as UC_BenachrichtigenLehrperson
+  usecase "Buchung als iCal-Datei\nherunterladen" as UC_iCal
+  usecase "Anmelden mit Hochschulkonto" as UC_Anmelden
+}
+
+' Akteure und Use-Cases
+Studierender --> UC_Buchen
+Studierender --> UC_Stornieren
+Studierender --> UC_iCal
+Studierender --> UC_BenachrichtigenBuchende
+Lehrender --> UC_Anlegen
+Lehrender --> UC_Absagen
+Lehrender --> UC_BenachrichtigenLehrperson
+Sekretariat --> UC_Anlegen
+Anmeldedienst --> UC_Anmelden : prüft Anmeldung
+
+' «include»: gilt immer bzw. wird immer genutzt
+UC_Buchen ..> UC_Anmelden : <<include>>
+UC_Stornieren ..> UC_Anmelden : <<include>>
+UC_Anlegen ..> UC_Anmelden : <<include>>
+UC_Absagen ..> UC_Anmelden : <<include>>
+UC_Absagen ..> UC_BenachrichtigenBuchende : <<include>>
+UC_Stornieren ..> UC_BenachrichtigenLehrperson : <<include>>
+
+' «extend»: nur wenn die Sprechstunde ausgebucht ist
+UC_Warteliste ..> UC_Buchen : <<extend>>
+note right on link
+  <i>condition:</i> Sprechstunde ausgebucht
+  <i>extension point:</i> ausgebucht
+end note
+
+note right of UC_Anlegen
+  Das Sekretariat legt nur für die
+  Lehrenden an, die es betreut.
+end note
+
+note bottom of UC_Anmelden
+  Laut Beschreibung „zuvor“: Vorbedingung
+  für Buchen, Stornieren, Anlegen und Absagen.
+end note
+
+@enduml
+
