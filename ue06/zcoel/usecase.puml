@@ -1,0 +1,53 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Lehrende" as Lehrende
+actor "Studierende" as Studierende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst\ndes Rechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner für die THM" {
+  usecase "Sprechstunde anlegen" as UC_Anlegen
+  usecase "Zeitfenster buchen" as UC_Buchen
+  usecase "Buchung stornieren" as UC_Stornieren
+  usecase "Auf Warteliste setzen lassen" as UC_Warteliste
+  usecase "Sprechstunde absagen" as UC_Absagen
+  usecase "iCal-Datei herunterladen" as UC_iCal
+}
+
+Lehrende -- UC_Anlegen
+Lehrende -- UC_Absagen
+
+Studierende -- UC_Buchen
+Studierende -- UC_Stornieren
+Studierende -- UC_iCal
+
+Sekretariat -- UC_Anlegen
+
+UC_Anlegen -- Anmeldedienst
+UC_Buchen -- Anmeldedienst
+UC_Stornieren -- Anmeldedienst
+UC_Absagen -- Anmeldedienst
+
+UC_Warteliste .> UC_Buchen : <<extend>>\n[Sprechstunde ausgebucht]
+
+note right of UC_Anlegen
+  Beim Anlegen werden Datum, Beginn,
+  Ende und Ort angegeben. Der
+  Terminplaner teilt die Sprechstunde
+  in Zeitfenster zu 15 Minuten.
+end note
+
+note right of UC_Absagen
+  Nach dem Absagen benachrichtigt
+  der Terminplaner alle, die ein
+  Zeitfenster gebucht haben.
+end note
+
+note bottom of UC_Stornieren
+  Beim Stornieren wird die
+  Lehrperson benachrichtigt.
+end note
+
+@enduml
