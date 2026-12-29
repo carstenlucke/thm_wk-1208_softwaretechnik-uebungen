@@ -1,0 +1,53 @@
+@startuml
+' Aufgabenstellung: ue06/fall.md, Beschreibung 1
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+title Terminplaner THM – Anwendungsfalldiagramm
+
+actor "Studierende" as Stud
+actor "Lehrende" as Lehr
+actor "Sekretariat" as Sek
+actor "Anmeldedienst\ndes Rechenzentrums" as Login
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as Anlage
+  usecase "Sprechstunde absagen" as Absage
+  usecase "Zeitfenster buchen\n--\nErweiterungspunkt: ausgebucht" as Buchen
+  usecase "Buchung stornieren" as Storno
+  usecase "Auf Warteliste setzen" as Warteliste
+  usecase "iCal-Datei herunterladen" as Kalender
+  usecase "Anmelden" as Anmeldung
+  usecase "Gebuchte Studierende benachrichtigen" as NachrichtStud
+  usecase "Lehrperson benachrichtigen" as NachrichtLehr
+}
+
+Stud -- Buchen
+Stud -- Storno
+Stud -- Kalender
+Stud -- Warteliste
+Lehr -- Anlage
+Lehr -- Absage
+Sek -- Anlage
+Login -- Anmeldung
+
+Buchen ..> Anmeldung : <<include>>
+Storno ..> Anmeldung : <<include>>
+Anlage ..> Anmeldung : <<include>>
+Absage ..> Anmeldung : <<include>>
+Warteliste ..> Buchen : <<extend>>\n[ausgebucht]
+
+Absage ..> NachrichtStud : <<include>>
+Storno ..> NachrichtLehr : <<include>>
+
+note bottom of Anlage
+  Datum, Beginn, Ende und Ort erfassen;
+  in Zeitfenster zu 15 Minuten aufteilen.
+  Sekretariate handeln nur für betreute Lehrende.
+end note
+note bottom of Anmeldung
+  Der externe Anmeldedienst prüft die Anmeldung.
+  Eine gültige Sitzung genügt; keine erneute
+  Anmeldung bei jedem Schritt erforderlich.
+end note
+@enduml
