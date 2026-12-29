@@ -1,0 +1,44 @@
+@startuml
+
+start
+
+:Studentin wählt eine Sprechstunde;
+
+if (Angemeldet?) then
+  : weiter
+else
+  :Anmeldung mit Hochschulkonto
+  : weiter
+endif
+
+:Freie Zeitfenster anzeigen;
+
+:Studentin wählt ein Zeitfenster;
+
+:Studentin trägt ihr Anliegen ein;
+
+:Terminplaner prüft Verfügbarkeit;
+
+if (Zeitfenster noch frei?) then
+  :Buchung eintragen
+else
+  :Freie Zeitfenster erneut anzeigen
+  :Studentin wählt ein Zeitfenster
+  :Studentin trägt ihr Anliegen ein
+  :Terminplaner prüft Verfügbarkeit
+  :Buchung eintragen
+endif
+
+fork
+  :Bestätigung mit iCal-Datei an Studentin senden
+fork again
+  :Lehrperson benachrichtigen
+fork again
+  :Zeitfenster als gebucht markieren
+end fork
+
+:Buchung abgeschlossen;
+
+stop
+
+@enduml
