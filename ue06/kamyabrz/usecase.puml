@@ -1,0 +1,51 @@
+@startuml
+' Aufgabe 1: Use-Case-Diagramm zum Terminplaner (Beschreibung 1)
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Lehrende" as L
+actor "Studierende" as S
+actor "Sekretariat" as Sek
+actor "Anmeldedienst\ndes Rechenzentrums" as AD <<System>>
+
+rectangle "Terminplaner" {
+  usecase "Sprechstunde anlegen" as UC_Anlegen
+  usecase "Sprechstunde absagen" as UC_Absagen
+  usecase "Zeitfenster buchen\n--\nextension points:\nausgebucht" as UC_Buchen
+  usecase "Auf Warteliste setzen" as UC_Warteliste
+  usecase "Buchung stornieren" as UC_Stornieren
+  usecase "Buchung als iCal-Datei\nherunterladen" as UC_iCal
+  usecase "Beteiligte benachrichtigen" as UC_Benachrichtigen
+}
+
+L --> UC_Anlegen
+L --> UC_Absagen
+Sek --> UC_Anlegen
+
+S --> UC_Buchen
+S --> UC_Stornieren
+S --> UC_iCal
+
+UC_Anlegen --> AD
+UC_Absagen --> AD
+UC_Buchen --> AD
+UC_Stornieren --> AD
+
+UC_Warteliste ..> UC_Buchen : <<extend>>
+note right of UC_Warteliste
+  Bedingung: Sprechstunde
+  ist ausgebucht
+end note
+
+UC_Absagen ..> UC_Benachrichtigen : <<include>>
+UC_Stornieren ..> UC_Benachrichtigen : <<include>>
+
+note bottom of UC_Anlegen
+  Der Terminplaner teilt die Sprechstunde
+  in Zeitfenster zu 15 Minuten.
+  Das Sekretariat legt nur für die
+  von ihm betreuten Lehrenden an.
+end note
+
+note "Vorbedingung aller Anwendungsfälle:\nangemeldet mit Hochschulkonto\n(geprüft vom Anmeldedienst)" as N_Anmeldung
+@enduml
